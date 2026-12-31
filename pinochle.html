@@ -1054,9 +1054,13 @@
             state.tricksWon = [0, 0];
             state.message = `${state.seats[state.dealer].name} is dealing...`;
 
+            if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; aiTimerKey = ''; }
+            if (trickTimer) { clearTimeout(trickTimer); trickTimer = null; }
+
             renderAll();
             pushState();
             playDealAnimation(state.dealer, () => {
+                if (state.phase !== 'dealing') return;
                 state.phase = 'bidding';
                 state.turn = (state.dealer + 1) % 4;
                 state.highBidder = state.turn;
@@ -1148,7 +1152,7 @@
             // Hide the speech bubble after 2 seconds
             const speechText = state.bidSpeech[seat];
             setTimeout(() => {
-                if (state.bidSpeech[seat] === speechText) {
+                if (state.phase === 'bidding' && state.bidSpeech[seat] === speechText) {
                     state.bidSpeech[seat] = '';
                     renderAll();
                 }
@@ -1424,7 +1428,10 @@
                 pushState();
 
                 const trickDelay = SPEED_PRESETS[settings.speed]?.trick || 1200;
-                setTimeout(() => {
+                if (trickTimer) clearTimeout(trickTimer);
+                trickTimer = setTimeout(() => {
+                    trickTimer = null;
+                    if (state.phase !== 'playing') return;
                     if (isLastTrick) {
                         finishRound();
                     } else {
@@ -1507,6 +1514,7 @@
         // ============================================================
         let aiTimer = null;
         let aiTimerKey = '';
+        let trickTimer = null;
         function maybeTriggerAI() {
             const activeSeat = state.turn;
             if (!state.seats[activeSeat] || !state.seats[activeSeat].isAI) {
