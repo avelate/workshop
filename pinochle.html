@@ -270,19 +270,21 @@
 <body class="min-h-screen flex flex-col">
 
     <!-- Round Info Strip (with compact Scores & Menu Buttons) -->
-    <div id="infoStrip" class="w-full px-3 py-2.5 sm:py-3 bg-black/30 flex items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-200 border-b border-white/10">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 min-w-0">
-            <span class="font-bold text-blue-300">Blue: <strong id="scoreTeamA" class="text-white">0</strong></span>
-            <span class="font-bold text-red-300">Red: <strong id="scoreTeamB" class="text-white">0</strong></span>
-            <span class="hidden sm:inline text-slate-400">•</span>
-            <span>Bid: <strong id="currentBidDisplay" class="text-amber-300">—</strong></span>
-            <span>Trump: <strong id="trumpDisplay" class="text-amber-300">—</strong></span>
-            <span class="hidden md:inline">Phase: <strong id="phaseDisplay" class="text-emerald-300">Lobby</strong></span>
+    <div id="infoStrip" class="w-full px-3 sm:px-4 py-3 sm:py-3.5 bg-black/30 flex items-center justify-between gap-3 text-xs sm:text-sm text-slate-300 border-b border-white/10">
+        <div class="flex items-center gap-x-3 sm:gap-x-4 min-w-0 truncate">
+            <button id="scoreHistoryBtn" type="button" class="flex items-center gap-x-2.5 bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 px-3 py-1.5 rounded-xl min-h-[38px] shadow-sm transition cursor-pointer" title="View Game History">
+                <span class="font-semibold text-blue-300">Blue <strong id="scoreTeamA" class="text-white font-bold">0</strong></span>
+                <span class="text-white/25">•</span>
+                <span class="font-semibold text-red-300">Red <strong id="scoreTeamB" class="text-white font-bold">0</strong></span>
+            </button>
+            <span class="text-white/20">|</span>
+            <span>Bid <strong id="currentBidDisplay" class="text-slate-100 font-semibold">—</strong></span>
+            <span>Trump <strong id="trumpDisplay" class="text-slate-100 font-semibold">—</strong></span>
+            <span id="phaseDisplay" class="hidden">Lobby</span>
         </div>
-        <div class="flex items-center gap-1 shrink-0">
-            <button id="historyBtn" type="button" class="bg-white/10 hover:bg-white/20 text-slate-100 font-semibold px-2 py-1 rounded-lg transition" title="Game History">History</button>
-            <button id="settingsBtn" type="button" class="bg-white/10 hover:bg-white/20 text-slate-100 font-semibold px-2 py-1 rounded-lg transition" title="Settings">⚙️</button>
-            <button id="menuBtn" type="button" class="bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-amber-200 font-semibold px-2 py-1 rounded-lg transition" title="Lobby / Menu">Menu</button>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button id="menuBtn" type="button" class="bg-white/10 hover:bg-white/20 active:scale-95 text-slate-100 font-semibold px-3 py-2 rounded-xl min-h-[38px] min-w-[38px] flex items-center justify-center transition" title="Settings" aria-label="Settings">⚙️</button>
+            <button id="exitTopBtn" type="button" class="bg-white/10 hover:bg-rose-500/30 active:scale-95 text-slate-200 hover:text-rose-200 font-bold px-3 py-2 rounded-xl min-h-[38px] min-w-[38px] flex items-center justify-center transition" title="Exit Game" aria-label="Exit Game">✕</button>
         </div>
     </div>
 
@@ -401,21 +403,19 @@
 
     <!-- Lobby / Setup Modal -->
     <div id="lobbyModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="relative bg-slate-900 border border-white/10 rounded-3xl w-full max-w-sm p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
+        <div class="relative bg-slate-900 border border-white/10 rounded-3xl w-full max-w-xs p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
             <button id="resumeGameBtn" type="button" aria-label="Return to Game" title="Return to Game"
                 class="hidden absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold transition">
                 ✕
             </button>
-            <div class="text-center mb-5">
-                <div class="text-2xl tracking-widest mb-1">♠️ ♥️ ♣️ ♦️</div>
-                <h1 class="text-2xl font-extrabold text-amber-400">Pinochle</h1>
+            <div class="text-center mb-6">
+                <h1 class="text-2xl font-extrabold text-white tracking-tight">Pinochle</h1>
             </div>
 
             <!-- Player Name -->
-            <div class="mb-3">
-                <label class="block text-[11px] font-semibold uppercase tracking-wide text-slate-400 mb-1">Name</label>
-                <input id="playerNameInput" type="text" maxlength="14" value="Player"
-                    class="w-full bg-slate-800 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400">
+            <div class="mb-4">
+                <input id="playerNameInput" type="text" maxlength="14" value="" placeholder="Player name"
+                    class="w-full bg-slate-800 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white text-center focus:outline-none focus:border-slate-400">
             </div>
 
             <!-- Main Starting Menu: Two Paths -->
@@ -425,7 +425,7 @@
                     Play Solo vs AI
                 </button>
                 <button id="openMultiplayerBtn"
-                    class="w-full bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-slate-950 font-bold py-3 rounded-xl transition">
+                    class="w-full bg-slate-800 hover:bg-slate-700 active:scale-[0.99] border border-white/10 text-slate-100 font-semibold py-3 rounded-xl transition">
                     Multiplayer
                 </button>
             </div>
@@ -479,7 +479,7 @@
     <!-- Meld / Hand Summary Modal -->
     <div id="summaryModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-md p-5 shadow-2xl text-slate-100">
-            <h2 id="summaryTitle" class="text-xl font-extrabold text-amber-400 text-center mb-3">Hand Summary</h2>
+            <h2 id="summaryTitle" class="text-xl font-extrabold text-white text-center mb-3">Hand Summary</h2>
             <div id="summaryContent" class="space-y-2 text-sm mb-4"></div>
             <button id="summaryNextBtn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl transition">
                 Next Hand
@@ -489,47 +489,84 @@
 
     <!-- Settings Modal -->
     <div id="settingsModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-sm p-5 shadow-2xl text-slate-100">
+        <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-sm p-5 shadow-2xl text-slate-100 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-4">
-                <h2 class="text-lg font-extrabold text-amber-400">Game Settings</h2>
-                <button id="closeSettingsBtn" class="text-slate-400 hover:text-white text-sm bg-slate-800 px-2.5 py-1 rounded-lg">Done</button>
+                <h2 class="text-lg font-extrabold text-white">Settings</h2>
+                <button id="closeSettingsBtn" type="button" class="text-slate-300 hover:text-white text-sm bg-slate-800 px-2.5 py-1 rounded-lg">Done</button>
             </div>
 
             <div class="space-y-4 text-sm">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-2">Gameplay Speed (AI &amp; Trick Pace)</label>
-                    <div id="speedOptions" class="grid grid-cols-2 gap-2">
-                        <button data-speed="fast" class="speed-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Fast</button>
-                        <button data-speed="normal" class="speed-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Normal</button>
-                        <button data-speed="slow" class="speed-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Slow</button>
-                        <button data-speed="relaxed" class="speed-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Very Slow</button>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2">Gameplay Speed (AI &amp; Trick Pace)</label>
+                        <div id="speedOptions" class="grid grid-cols-2 gap-2">
+                            <button data-speed="fast" class="speed-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Fast</button>
+                            <button data-speed="normal" class="speed-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Normal</button>
+                            <button data-speed="slow" class="speed-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Slow</button>
+                            <button data-speed="relaxed" class="speed-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Very Slow</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2">Default Card Display</label>
+                        <div id="handViewOptions" class="grid grid-cols-2 gap-2">
+                            <button data-view="grouped" class="view-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Grouped</button>
+                            <button data-view="fan" class="view-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Condensed</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2">Play Advisor (! Tips)</label>
+                        <div id="advisorOptions" class="grid grid-cols-2 gap-2">
+                            <button data-advisor="on" class="advisor-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">On</button>
+                            <button data-advisor="off" class="advisor-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Off</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2">AI Difficulty</label>
+                        <div id="difficultyOptions" class="grid grid-cols-3 gap-2">
+                            <button data-difficulty="easy" class="difficulty-opt py-2 px-2 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Easy</button>
+                            <button data-difficulty="medium" class="difficulty-opt py-2 px-2 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Medium</button>
+                            <button data-difficulty="hard" class="difficulty-opt py-2 px-2 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Hard</button>
+                        </div>
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-2">Default Card Display</label>
-                    <div id="handViewOptions" class="grid grid-cols-2 gap-2">
-                        <button data-view="grouped" class="view-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Grouped</button>
-                        <button data-view="fan" class="view-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Condensed</button>
+                <!-- Lifetime Running Stats -->
+                <div class="pt-3 border-t border-white/10">
+                    <div class="text-xs font-semibold text-slate-300 mb-2">Your Stats</div>
+                    <div class="grid grid-cols-2 gap-2 text-center">
+                        <div class="bg-slate-800/70 border border-white/10 rounded-xl p-2.5">
+                            <div id="statTotalGames" class="text-base font-bold text-white">0</div>
+                            <div class="text-[10px] text-slate-400">Total Games</div>
+                        </div>
+                        <div class="bg-slate-800/70 border border-white/10 rounded-xl p-2.5">
+                            <div id="statTotalHands" class="text-base font-bold text-white">0</div>
+                            <div class="text-[10px] text-slate-400">Total Hands</div>
+                        </div>
+                        <div class="bg-slate-800/70 border border-white/10 rounded-xl p-2.5">
+                            <div id="statWinPct" class="text-base font-bold text-white">—</div>
+                            <div class="text-[10px] text-slate-400">Win %</div>
+                        </div>
+                        <div class="bg-slate-800/70 border border-white/10 rounded-xl p-2.5">
+                            <div id="statOptimalPct" class="text-base font-bold text-white">—</div>
+                            <div class="text-[10px] text-slate-400">Avg % Optimal</div>
+                        </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-2">Play Advisor (! Tips)</label>
-                    <div id="advisorOptions" class="grid grid-cols-2 gap-2">
-                        <button data-advisor="on" class="advisor-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">On</button>
-                        <button data-advisor="off" class="advisor-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Off</button>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-2">AI Difficulty</label>
-                    <div id="difficultyOptions" class="grid grid-cols-3 gap-2">
-                        <button data-difficulty="easy" class="difficulty-opt py-2 px-2 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Easy</button>
-                        <button data-difficulty="medium" class="difficulty-opt py-2 px-2 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Medium</button>
-                        <button data-difficulty="hard" class="difficulty-opt py-2 px-2 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Hard</button>
-                    </div>
-                </div>
+    <!-- Exit Game Confirmation Modal -->
+    <div id="exitConfirmModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-xs p-5 shadow-2xl text-slate-100 text-center">
+            <h2 class="text-base font-extrabold text-white mb-2">Exit Game?</h2>
+            <p class="text-xs text-slate-400 mb-5">Return to the main menu? You can resume your current game unless you start a new one.</p>
+            <div class="flex items-center gap-2">
+                <button id="cancelExitBtn" type="button" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-xs transition">Cancel</button>
+                <button id="confirmExitBtn" type="button" class="flex-1 bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/40 text-rose-200 font-bold py-2.5 rounded-xl text-xs transition">Exit</button>
             </div>
         </div>
     </div>
@@ -538,8 +575,8 @@
     <div id="historyModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-lg p-5 shadow-2xl text-slate-100 max-h-[85vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
-                <h2 class="text-lg font-extrabold text-amber-400">Game History</h2>
-                <button id="closeHistoryBtn" class="text-slate-400 hover:text-white text-sm bg-slate-800 px-2.5 py-1 rounded-lg">Close</button>
+                <h2 class="text-lg font-extrabold text-white">Game History</h2>
+                <button id="closeHistoryBtn" class="text-slate-300 hover:text-white text-sm bg-slate-800 px-2.5 py-1 rounded-lg">Close</button>
             </div>
             <div id="historyContent" class="overflow-y-auto space-y-2.5 pr-1 flex-1 text-xs">
                 <!-- Dynamically populated -->
@@ -555,8 +592,8 @@
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-2xl p-5 shadow-2xl text-slate-100 max-h-[88vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
                 <div>
-                    <h2 class="text-lg font-extrabold text-amber-400">Your Cards (Grouped by Suit)</h2>
-                    <p id="zoomHandHint" class="text-xs text-slate-400">Tap any highlighted card to play it when it's your turn.</p>
+                    <h2 class="text-lg font-extrabold text-white">Your Cards (Grouped by Suit)</h2>
+                    <p id="zoomHandHint" class="text-xs text-slate-400">Tap any card to play it when it's your turn.</p>
                 </div>
                 <button id="closeZoomHandBtn" class="text-slate-300 hover:text-white text-xs font-semibold bg-slate-800 px-3 py-1.5 rounded-xl">Close</button>
             </div>
@@ -580,13 +617,13 @@
     <div id="hintModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-xs p-5 shadow-2xl text-slate-100">
             <div class="flex items-center justify-between mb-2">
-                <h2 class="text-base font-extrabold text-amber-400 flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 inline-flex items-center justify-center text-xs font-black">!</span>
+                <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-slate-700 text-white inline-flex items-center justify-center text-xs font-black">!</span>
                     <span>Quick Tip</span>
                 </h2>
-                <button id="closeHintBtn" type="button" class="text-slate-400 hover:text-white text-xs bg-slate-800 px-2.5 py-1 rounded-lg">Close</button>
+                <button id="closeHintBtn" type="button" class="text-slate-300 hover:text-white text-xs bg-slate-800 px-2.5 py-1 rounded-lg">Close</button>
             </div>
-            <p id="hintText" class="text-xs text-slate-200 leading-relaxed"></p>
+            <p id="hintText" class="text-xs text-slate-300 leading-relaxed"></p>
         </div>
     </div>
 
@@ -594,10 +631,10 @@
     <div id="advisorReviewModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-sm p-5 shadow-2xl text-slate-100 max-h-[82vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
-                <h2 class="text-base font-extrabold text-amber-400">Hand Review</h2>
-                <button id="closeAdvisorReviewBtn" type="button" class="text-slate-400 hover:text-white text-xs bg-slate-800 px-2.5 py-1 rounded-lg">Close</button>
+                <h2 class="text-base font-extrabold text-white">Hand Review</h2>
+                <button id="closeAdvisorReviewBtn" type="button" class="text-slate-300 hover:text-white text-xs bg-slate-800 px-2.5 py-1 rounded-lg">Close</button>
             </div>
-            <div id="advisorReviewContent" class="overflow-y-auto space-y-2 text-xs text-slate-200 pr-1 flex-1"></div>
+            <div id="advisorReviewContent" class="overflow-y-auto space-y-2 text-xs text-slate-300 pr-1 flex-1"></div>
         </div>
     </div>
 
@@ -670,6 +707,50 @@
             playAdvisor: true,
             difficulty: 'hard' // 'easy' (25% mistakes) | 'medium' (15% mistakes) | 'hard' (0% mistakes)
         };
+
+        // Persistent lifetime user stats (saved to localStorage)
+        const STATS_STORAGE_KEY = 'pinochle_user_stats_v1';
+        let userStats = loadUserStats();
+
+        function loadUserStats() {
+            try {
+                const raw = localStorage.getItem(STATS_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        totalGames: Number(parsed.totalGames) || 0,
+                        wins: Number(parsed.wins) || 0,
+                        totalHands: Number(parsed.totalHands) || 0,
+                        totalDecisions: Number(parsed.totalDecisions) || 0,
+                        totalMistakes: Number(parsed.totalMistakes) || 0
+                    };
+                }
+            } catch (e) {}
+            return { totalGames: 0, wins: 0, totalHands: 0, totalDecisions: 0, totalMistakes: 0 };
+        }
+
+        function saveUserStats() {
+            try {
+                localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(userStats));
+            } catch (e) {}
+        }
+
+        function renderUserStatsUI() {
+            const gamesEl = document.getElementById('statTotalGames');
+            const handsEl = document.getElementById('statTotalHands');
+            const winEl = document.getElementById('statWinPct');
+            const optEl = document.getElementById('statOptimalPct');
+            if (!gamesEl || !handsEl || !winEl || !optEl) return;
+
+            gamesEl.textContent = userStats.totalGames;
+            handsEl.textContent = userStats.totalHands;
+            winEl.textContent = userStats.totalGames > 0
+                ? `${Math.round((userStats.wins / userStats.totalGames) * 100)}%`
+                : '—';
+            optEl.textContent = userStats.totalDecisions > 0
+                ? `${Math.round(((userStats.totalDecisions - userStats.totalMistakes) / userStats.totalDecisions) * 100)}%`
+                : '—';
+        }
 
         // Crisp standard emoji avatars for each seat
         function getAvatarSVG(seatIdx) {
@@ -1325,6 +1406,19 @@
             state.phase = (state.scores[0] >= WIN_SCORE || state.scores[1] >= WIN_SCORE)
                 ? 'gameOver'
                 : 'roundEnd';
+
+            // Update lifetime stats
+            userStats.totalHands += 1;
+            if (state.phase === 'gameOver') {
+                userStats.totalGames += 1;
+                const bothCrossed = state.scores[0] >= WIN_SCORE && state.scores[1] >= WIN_SCORE;
+                const winnerTeam = bothCrossed ? bidTeam : (state.scores[0] >= WIN_SCORE ? 0 : 1);
+                if (winnerTeam === SEAT_TEAMS[mySeat]) {
+                    userStats.wins += 1;
+                }
+            }
+            saveUserStats();
+
             state.message = `${bidTeam === 0 ? 'Team Blue' : 'Team Red'} chose to go set (-${state.highBid}).`;
 
             renderAll();
@@ -1333,7 +1427,7 @@
 
         // Legal card check (Follow suit -> Must head if able -> Must trump if void -> Else any card)
         function getLegalCards(seat) {
-            const hand = state.hands[seat];
+            const hand = state.hands[seat] || [];
             if (state.trick.length === 0) return hand;
 
             const leadSuit = state.trick[0].card.suit;
@@ -1431,7 +1525,7 @@
                 if (trickTimer) clearTimeout(trickTimer);
                 trickTimer = setTimeout(() => {
                     trickTimer = null;
-                    if (state.phase !== 'playing') return;
+                    if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; aiTimerKey = ''; }
                     if (isLastTrick) {
                         finishRound();
                     } else {
@@ -1501,6 +1595,21 @@
             state.phase = (state.scores[0] >= WIN_SCORE || state.scores[1] >= WIN_SCORE)
                 ? 'gameOver'
                 : 'roundEnd';
+
+            // Update lifetime stats
+            userStats.totalHands += 1;
+            userStats.totalDecisions += totalDec;
+            userStats.totalMistakes += mistakes;
+            if (state.phase === 'gameOver') {
+                userStats.totalGames += 1;
+                const bothCrossed = state.scores[0] >= WIN_SCORE && state.scores[1] >= WIN_SCORE;
+                const winnerTeam = bothCrossed ? bidTeam : (state.scores[0] >= WIN_SCORE ? 0 : 1);
+                if (winnerTeam === SEAT_TEAMS[mySeat]) {
+                    userStats.wins += 1;
+                }
+            }
+            saveUserStats();
+
             state.message = bidMade
                 ? `${bidTeam === 0 ? 'Team Blue' : 'Team Red'} made the bid of ${state.highBid}!`
                 : `${bidTeam === 0 ? 'Team Blue' : 'Team Red'} was set (-${state.highBid}).`;
@@ -1696,7 +1805,7 @@
             if (scoreAEl) scoreAEl.textContent = state.scores[0];
             if (scoreBEl) scoreBEl.textContent = state.scores[1];
             document.getElementById('currentBidDisplay').textContent = state.phase === 'lobby' ? '—' : `${state.highBid} (${state.seats[state.highBidder]?.name || ''})`;
-            document.getElementById('trumpDisplay').textContent = state.trump ? `${SUIT_SYMBOLS[state.trump]} ${state.trump.toUpperCase()}` : '—';
+            document.getElementById('trumpDisplay').textContent = state.trump ? SUIT_SYMBOLS[state.trump] : '—';
             document.getElementById('phaseDisplay').textContent = state.phase;
 
             // Show subtle trump suit watermark in the center of the table
@@ -1735,7 +1844,7 @@
                 if (nm) {
                     const isDealer = state.dealer === idx && state.phase !== 'lobby';
                     nm.className = `inline-flex items-center justify-center gap-1 font-semibold ${isTeamA ? 'text-blue-200' : 'text-red-200'} max-w-full`;
-                    nm.innerHTML = `<span class="truncate max-w-[56px]">${s.name}</span>${s.isAI ? '<span class="shrink-0 text-[9px] bg-black/35 text-amber-300 px-1 rounded">AI</span>' : ''}${isDealer ? '<span class="shrink-0 text-[9px] bg-amber-400 text-slate-950 font-extrabold px-1 rounded" title="Dealer">D</span>' : ''}`;
+                    nm.innerHTML = `<span class="truncate max-w-[56px]">${s.name}</span>${s.isAI ? '<span class="shrink-0 text-[9px] bg-black/35 text-slate-300 px-1 rounded">AI</span>' : ''}${isDealer ? '<span class="shrink-0 text-[9px] bg-amber-400 text-slate-950 font-extrabold px-1 rounded" title="Dealer">D</span>' : ''}`;
                 }
 
                 const info = document.getElementById(`seat${pos}Info`);
@@ -1744,10 +1853,10 @@
                         const latest = state.lastBid ? state.lastBid[idx] : '';
                         if (state.passed[idx]) {
                             info.textContent = 'Passed';
-                            info.className = 'seat-info-slot text-slate-400/80 text-[10px] font-medium';
+                            info.className = 'seat-info-slot text-slate-400 text-[10px] font-medium';
                         } else if (latest) {
                             info.textContent = latest;
-                            info.className = 'seat-info-slot text-amber-200/80 text-[10px] font-medium';
+                            info.className = 'seat-info-slot text-slate-200 text-[10px] font-medium';
                         } else {
                             info.innerHTML = '&nbsp;';
                             info.className = 'seat-info-slot text-[10px] font-medium';
@@ -1880,7 +1989,7 @@
             if (state.phase === 'bidding' && isMyTurn) {
                 const minBid = state.highBid + 1;
                 actionPanel.innerHTML = `
-                    <button id="bidPassBtn" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-4 py-2 rounded-xl text-xs">Pass</button>
+                    <button id="bidPassBtn" class="bg-slate-800 hover:bg-slate-700 border border-white/25 text-white font-bold px-4 py-2 rounded-xl text-xs shadow-md transition">Pass</button>
                     <button data-bid="${minBid}" class="bid-btn bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs">Bid ${minBid}</button>
                     <button data-bid="${minBid + 1}" class="bid-btn bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs">Bid ${minBid + 1}</button>
                     <button data-bid="${minBid + 4}" class="bid-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-xl text-xs">Bid ${minBid + 4}</button>
@@ -1901,7 +2010,7 @@
             } else if ((state.phase === 'passingToBidder' || state.phase === 'passingBack') && isMyTurn) {
                 actionPanel.innerHTML = `
                     <button id="confirmPassBtn" ${selectedPassCardIds.length === 4 ? '' : 'disabled'}
-                        class="bg-sky-500 disabled:bg-slate-700 disabled:text-slate-400 hover:bg-sky-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition">
+                        class="bg-sky-500 disabled:bg-slate-800 disabled:border disabled:border-white/20 disabled:text-slate-300 hover:bg-sky-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs shadow-md transition">
                         Pass Selected (${selectedPassCardIds.length}/4)
                     </button>
                 `;
@@ -2349,26 +2458,26 @@
             document.querySelectorAll('.speed-opt').forEach(btn => {
                 const active = btn.getAttribute('data-speed') === settings.speed;
                 btn.className = `speed-opt py-2 px-3 rounded-xl border text-xs font-semibold transition ${
-                    active ? 'border-amber-400 bg-amber-500/20 text-amber-200' : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500'
+                    active ? 'border-white/50 bg-white/15 text-white' : 'border-slate-700 bg-slate-800 text-slate-400 hover:border-slate-500'
                 }`;
             });
             document.querySelectorAll('.view-opt').forEach(btn => {
                 const active = btn.getAttribute('data-view') === settings.handView;
                 btn.className = `view-opt py-2 px-3 rounded-xl border text-xs font-semibold transition ${
-                    active ? 'border-amber-400 bg-amber-500/20 text-amber-200' : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500'
+                    active ? 'border-white/50 bg-white/15 text-white' : 'border-slate-700 bg-slate-800 text-slate-400 hover:border-slate-500'
                 }`;
             });
             document.querySelectorAll('.advisor-opt').forEach(btn => {
                 const isOn = btn.getAttribute('data-advisor') === 'on';
                 const active = isOn === settings.playAdvisor;
                 btn.className = `advisor-opt py-2 px-3 rounded-xl border text-xs font-semibold transition ${
-                    active ? 'border-amber-400 bg-amber-500/20 text-amber-200' : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500'
+                    active ? 'border-white/50 bg-white/15 text-white' : 'border-slate-700 bg-slate-800 text-slate-400 hover:border-slate-500'
                 }`;
             });
             document.querySelectorAll('.difficulty-opt').forEach(btn => {
                 const active = btn.getAttribute('data-difficulty') === settings.difficulty;
                 btn.className = `difficulty-opt py-2 px-2 rounded-xl border text-xs font-semibold transition ${
-                    active ? 'border-amber-400 bg-amber-500/20 text-amber-200' : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500'
+                    active ? 'border-white/50 bg-white/15 text-white' : 'border-slate-700 bg-slate-800 text-slate-400 hover:border-slate-500'
                 }`;
             });
         }
@@ -2618,6 +2727,21 @@
         // UI EVENT WIRING
         // ============================================================
         document.getElementById('menuBtn')?.addEventListener('click', () => {
+            updateSettingsUI();
+            renderUserStatsUI();
+            document.getElementById('settingsModal').classList.remove('hidden');
+        });
+
+        document.getElementById('exitTopBtn')?.addEventListener('click', () => {
+            document.getElementById('exitConfirmModal').classList.remove('hidden');
+        });
+
+        document.getElementById('cancelExitBtn')?.addEventListener('click', () => {
+            document.getElementById('exitConfirmModal').classList.add('hidden');
+        });
+
+        document.getElementById('confirmExitBtn')?.addEventListener('click', () => {
+            document.getElementById('exitConfirmModal').classList.add('hidden');
             const resumeBtn = document.getElementById('resumeGameBtn');
             if (resumeBtn) {
                 if (state.phase !== 'lobby') {
@@ -2651,7 +2775,7 @@
             document.getElementById('lobbyModal').classList.add('hidden');
         });
 
-        document.getElementById('historyBtn')?.addEventListener('click', () => {
+        document.getElementById('scoreHistoryBtn')?.addEventListener('click', () => {
             renderHistory();
             document.getElementById('historyModal').classList.remove('hidden');
         });
@@ -2659,10 +2783,6 @@
             document.getElementById('historyModal').classList.add('hidden');
         });
 
-        document.getElementById('settingsBtn')?.addEventListener('click', () => {
-            updateSettingsUI();
-            document.getElementById('settingsModal').classList.remove('hidden');
-        });
         document.getElementById('closeSettingsBtn').addEventListener('click', () => {
             document.getElementById('settingsModal').classList.add('hidden');
         });
