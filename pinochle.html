@@ -2809,6 +2809,11 @@
             showToast('Copied invite link!');
         });
 
+        document.getElementById('startOnlineGameBtn')?.addEventListener('click', () => {
+            document.getElementById('lobbyModal').classList.add('hidden');
+            startNewHand(true);
+        });
+
         document.getElementById('summaryNextBtn').addEventListener('click', () => {
             document.getElementById('summaryModal').classList.add('hidden');
             const isGameOver = state.phase === 'gameOver';
@@ -2893,4 +2898,4 @@
         renderAll();
     </script>
 </body>
-</html> 
+</html>
