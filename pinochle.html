@@ -1515,7 +1515,7 @@
             }
             if (mode === 'online' && !isHost) return;
 
-            const currentKey = `${state.phase}:${state.turn}:${state.trick.length}:${state.hands[activeSeat]?.length || 0}`;
+            const currentKey = `${state.phase}:${state.turn}:${state.highBid}:${state.trick.length}:${state.hands[activeSeat]?.length || 0}`;
             if (aiTimer && aiTimerKey === currentKey) return;
             if (aiTimer) clearTimeout(aiTimer);
             aiTimerKey = currentKey;
@@ -2820,6 +2820,7 @@
         });
 
         document.getElementById('startOnlineGameBtn')?.addEventListener('click', () => {
+            isHost = true;
             document.getElementById('lobbyModal').classList.add('hidden');
             startNewHand(true);
         });
