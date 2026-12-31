@@ -1506,11 +1506,19 @@
         // AI LOGIC
         // ============================================================
         let aiTimer = null;
+        let aiTimerKey = '';
         function maybeTriggerAI() {
-            if (aiTimer) clearTimeout(aiTimer);
             const activeSeat = state.turn;
-            if (!state.seats[activeSeat] || !state.seats[activeSeat].isAI) return;
+            if (!state.seats[activeSeat] || !state.seats[activeSeat].isAI) {
+                if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; aiTimerKey = ''; }
+                return;
+            }
             if (mode === 'online' && !isHost) return;
+
+            const currentKey = `${state.phase}:${state.turn}:${state.trick.length}:${state.hands[activeSeat]?.length || 0}`;
+            if (aiTimer && aiTimerKey === currentKey) return;
+            if (aiTimer) clearTimeout(aiTimer);
+            aiTimerKey = currentKey;
 
             const baseBidDelay = SPEED_PRESETS[settings.speed]?.bid || 1500;
             const baseAiDelay = SPEED_PRESETS[settings.speed]?.ai || 750;
@@ -1526,6 +1534,8 @@
             }
 
             aiTimer = setTimeout(() => {
+                aiTimer = null;
+                aiTimerKey = '';
                 if (!state.seats[state.turn]?.isAI) return;
                 if (state.phase === 'bidding') {
                     const best = evaluateAIBidStrength(state.turn);
