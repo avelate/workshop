@@ -1538,6 +1538,16 @@
                 aiTimerKey = '';
                 if (!state.seats[state.turn]?.isAI) return;
                 if (state.phase === 'bidding') {
+                    if (state.passed[state.turn]) {
+                        let next = (state.turn + 1) % 4;
+                        let guard = 0;
+                        while (state.passed[next] && guard < 4) { next = (next + 1) % 4; guard++; }
+                        state.turn = next;
+                        renderAll();
+                        pushState();
+                        maybeTriggerAI();
+                        return;
+                    }
                     const best = evaluateAIBidStrength(state.turn);
                     const nextBid = state.highBid + 1;
                     const partnerHasBid = SEAT_TEAMS[state.highBidder] === SEAT_TEAMS[state.turn] && state.highBidder !== state.turn;
@@ -1969,13 +1979,13 @@
                             showToast('You can only select 4 cards to pass.');
                         }
                         renderAll();
-                    } else if (isPlayingMyTurn) {
-                        if (settings.handView === 'fan') {
-                            if (!playableIds.has(cardId)) {
-                                showToast('You must follow suit / trump / head if possible!');
-                                return;
-                            }
-                            if (selectedPlayCardId === cardId) {
+            pushState();
+            playDealAnimation(state.dealer, () => {
+                if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+                aiTimerKey = '';
+                state.phase = 'bidding';
+                state.turn = (state.dealer + 1) % 4;
+                state.highBidder = state.turn;
                                 playCard(mySeat, cardId);
                             } else {
                                 selectedPlayCardId = cardId;
