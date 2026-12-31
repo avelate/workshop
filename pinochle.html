@@ -764,6 +764,11 @@
                 statusEl.textContent = 'Solo Mode';
                 createBtn.disabled = true;
                 joinBtn.disabled = true;
+                const errEl = document.getElementById('lobbyError');
+                if (errEl) {
+                    errEl.textContent = `Online error: ${err && err.message ? err.message : err}`;
+                    errEl.classList.remove('hidden');
+                }
             }
         }
 
