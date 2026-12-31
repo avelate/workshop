@@ -418,15 +418,24 @@
                     class="w-full bg-slate-800 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400">
             </div>
 
-            <!-- Solo Play Button -->
-            <button id="startSoloBtn"
-                class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold py-3 rounded-xl transition mb-5">
-                Play Solo vs AI
-            </button>
+            <!-- Main Starting Menu: Two Paths -->
+            <div id="lobbyMainView" class="space-y-2.5">
+                <button id="startSoloBtn"
+                    class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold py-3 rounded-xl transition">
+                    Play Solo vs AI
+                </button>
+                <button id="openMultiplayerBtn"
+                    class="w-full bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-slate-950 font-bold py-3 rounded-xl transition">
+                    Multiplayer
+                </button>
+            </div>
 
-            <!-- Online Multiplayer Section -->
-            <div class="border-t border-white/10 pt-4">
-                <div class="flex items-center justify-between mb-2.5">
+            <!-- Online Multiplayer Screen (Separate View) -->
+            <div id="lobbyMultiplayerView" class="hidden border-t border-white/10 pt-4">
+                <div class="flex items-center justify-between mb-3">
+                    <button id="backToMainLobbyBtn" type="button" class="text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-lg transition">
+                        ← Back
+                    </button>
                     <span class="text-xs font-semibold uppercase tracking-wide text-slate-400">Online Room</span>
                     <span id="cloudStatus" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Checking...</span>
                 </div>
@@ -446,9 +455,12 @@
 
                 <!-- Seat Selection (Visible when inside an online room) -->
                 <div id="roomLobbyPanel" class="hidden bg-slate-800/80 rounded-2xl p-3 border border-white/10">
-                    <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center justify-between gap-2 mb-2">
                         <span class="text-xs text-slate-300">Room: <strong id="lobbyRoomCode" class="text-amber-300 font-mono text-sm"></strong></span>
-                        <button id="copyCodeBtn" class="text-[11px] bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded-lg">Copy</button>
+                        <div class="flex items-center gap-1.5">
+                            <button id="copyCodeBtn" type="button" class="text-[11px] bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded-lg">Copy Code</button>
+                            <button id="copyLinkBtn" type="button" class="text-[11px] bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-amber-200 px-2 py-1 rounded-lg">Copy Link</button>
+                        </div>
                     </div>
                     <div id="seatGrid" class="grid grid-cols-2 gap-2 mb-3">
                         <!-- Dynamically populated -->
@@ -759,6 +771,16 @@
                 statusEl.className = 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-900/70 text-emerald-300 border border-emerald-500/30';
                 createBtn.disabled = false;
                 joinBtn.disabled = false;
+
+                // Auto-join if opened via an invite link (?room=CODE)
+                const params = new URLSearchParams(window.location.search);
+                const inviteRoom = params.get('room');
+                if (inviteRoom && state.phase === 'lobby') {
+                    document.getElementById('lobbyMainView')?.classList.add('hidden');
+                    document.getElementById('lobbyMultiplayerView')?.classList.remove('hidden');
+                    document.getElementById('roomCodeInput').value = inviteRoom.trim().toUpperCase();
+                    document.getElementById('joinRoomBtn')?.click();
+                }
             } catch (err) {
                 console.warn('Cloud sync unavailable:', err);
                 statusEl.textContent = 'Solo Mode';
@@ -2576,7 +2598,25 @@
                     resumeBtn.classList.add('hidden');
                 }
             }
+            if (mode === 'online' && roomCode) {
+                document.getElementById('lobbyMainView')?.classList.add('hidden');
+                document.getElementById('lobbyMultiplayerView')?.classList.remove('hidden');
+            } else {
+                document.getElementById('lobbyMainView')?.classList.remove('hidden');
+                document.getElementById('lobbyMultiplayerView')?.classList.add('hidden');
+            }
             document.getElementById('lobbyModal').classList.remove('hidden');
+        });
+
+        document.getElementById('openMultiplayerBtn')?.addEventListener('click', () => {
+            document.getElementById('lobbyMainView')?.classList.add('hidden');
+            document.getElementById('lobbyMultiplayerView')?.classList.remove('hidden');
+        });
+
+        document.getElementById('backToMainLobbyBtn')?.addEventListener('click', () => {
+            document.getElementById('lobbyMultiplayerView')?.classList.add('hidden');
+            document.getElementById('lobbyMainView')?.classList.remove('hidden');
+            document.getElementById('lobbyError')?.classList.add('hidden');
         });
 
         document.getElementById('resumeGameBtn')?.addEventListener('click', () => {
@@ -2703,7 +2743,16 @@
             const errEl = document.getElementById('lobbyError');
             errEl.classList.add('hidden');
             const code = document.getElementById('roomCodeInput').value.trim().toUpperCase();
-            if (!code || !db || !user) return;
+            if (!code) {
+                errEl.textContent = 'Enter a room code first.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (!db || !user) {
+                errEl.textContent = 'Online mode is not ready yet.';
+                errEl.classList.remove('hidden');
+                return;
+            }
             try {
                 const snap = await getDoc(getRoomDocRef(code));
                 if (!snap.exists()) {
@@ -2715,9 +2764,25 @@
                 mode = 'online';
                 isHost = false;
                 roomCode = code;
+                const data = snap.data();
+                if (data && data.stateJson) {
+                    state = JSON.parse(data.stateJson);
+                    const alreadySeated = state.seats.findIndex(s => s.uid === user.uid);
+                    if (alreadySeated !== -1) {
+                        mySeat = alreadySeated;
+                    } else {
+                        const openSeat = state.seats.findIndex(s => s.isAI);
+                        if (openSeat !== -1) {
+                            state.seats[openSeat] = { name: myName, isAI: false, uid: user.uid, team: SEAT_TEAMS[openSeat] };
+                            mySeat = openSeat;
+                            await pushState();
+                        }
+                    }
+                }
                 subscribeToRoom(code);
+                renderRoomLobby();
             } catch (err) {
-                errEl.textContent = 'Could not join room.';
+                errEl.textContent = `Could not join room: ${err && err.message ? err.message : err}`;
                 errEl.classList.remove('hidden');
             }
         });
@@ -2732,9 +2797,16 @@
             showToast(`Copied room code ${roomCode}!`);
         });
 
-        document.getElementById('startOnlineGameBtn').addEventListener('click', () => {
-            document.getElementById('lobbyModal').classList.add('hidden');
-            startNewHand(true);
+        document.getElementById('copyLinkBtn')?.addEventListener('click', () => {
+            if (!roomCode) return;
+            const inviteUrl = `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(roomCode)}`;
+            const temp = document.createElement('textarea');
+            temp.value = inviteUrl;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Copied invite link!');
         });
 
         document.getElementById('summaryNextBtn').addEventListener('click', () => {
@@ -2821,4 +2893,4 @@
         renderAll();
     </script>
 </body>
-</html>
+</html> 
