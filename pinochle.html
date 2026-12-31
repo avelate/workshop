@@ -1979,13 +1979,13 @@
                             showToast('You can only select 4 cards to pass.');
                         }
                         renderAll();
-            pushState();
-            playDealAnimation(state.dealer, () => {
-                if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
-                aiTimerKey = '';
-                state.phase = 'bidding';
-                state.turn = (state.dealer + 1) % 4;
-                state.highBidder = state.turn;
+                    } else if (isPlayingMyTurn) {
+                        if (settings.handView === 'fan') {
+                            if (!playableIds.has(cardId)) {
+                                showToast('You must follow suit / trump / head if possible!');
+                                return;
+                            }
+                            if (selectedPlayCardId === cardId) {
                                 playCard(mySeat, cardId);
                             } else {
                                 selectedPlayCardId = cardId;
