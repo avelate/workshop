@@ -270,16 +270,16 @@
 <body class="min-h-screen flex flex-col">
 
     <!-- Round Info Strip (with compact Scores & Menu Buttons) -->
-    <div id="infoStrip" class="w-full px-3 sm:px-4 py-3 sm:py-3.5 bg-black/30 flex items-center justify-between gap-3 text-xs sm:text-sm text-slate-300 border-b border-white/10">
-        <div class="flex items-center gap-x-3 sm:gap-x-4 min-w-0 truncate">
-            <button id="scoreHistoryBtn" type="button" class="flex items-center gap-x-2.5 bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 px-3 py-1.5 rounded-xl min-h-[38px] shadow-sm transition cursor-pointer" title="View Game History">
+    <div id="infoStrip" class="w-full px-3 sm:px-4 py-3 sm:py-3.5 bg-black/30 flex items-center justify-between gap-2 sm:gap-3 text-xs sm:text-sm text-slate-300 border-b border-white/10">
+        <div class="flex items-center gap-x-2.5 sm:gap-x-4 min-w-0 flex-1 overflow-hidden">
+            <button id="scoreHistoryBtn" type="button" class="shrink-0 flex items-center gap-x-2 bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 px-2.5 sm:px-3 py-1.5 rounded-xl min-h-[38px] shadow-sm transition cursor-pointer" title="View Game History">
                 <span class="font-semibold text-blue-300">Blue <strong id="scoreTeamA" class="text-white font-bold">0</strong></span>
                 <span class="text-white/25">•</span>
                 <span class="font-semibold text-red-300">Red <strong id="scoreTeamB" class="text-white font-bold">0</strong></span>
             </button>
-            <span class="text-white/20">|</span>
-            <span>Bid <strong id="currentBidDisplay" class="text-slate-100 font-semibold">—</strong></span>
-            <span>Trump <strong id="trumpDisplay" class="text-slate-100 font-semibold">—</strong></span>
+            <span class="shrink-0 text-white/20">|</span>
+            <span class="min-w-0 truncate">Bid <strong id="currentBidDisplay" class="text-slate-100 font-semibold">—</strong></span>
+            <span class="shrink-0">Trump <strong id="trumpDisplay" class="text-slate-100 font-semibold">—</strong></span>
             <span id="phaseDisplay" class="hidden">Lobby</span>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -317,7 +317,7 @@
                     <div id="seatLeft" class="flex flex-col items-center px-2 py-1 text-xs text-center w-full gap-0.5">
                         <span id="seatLeftAvatar" class="avatar-badge"></span>
                         <div class="flex items-center gap-1 max-w-full">
-                            <span id="seatLeftName" class="font-semibold text-red-200 truncate max-w-[72px]">Marcus</span>
+                            <span id="seatLeftName" class="font-semibold text-red-200 truncate max-w-[72px]">Marc</span>
                         </div>
                         <span id="seatLeftInfo" class="text-amber-300 text-[10px]"></span>
                     </div>
@@ -350,7 +350,7 @@
                     <div id="seatRight" class="flex flex-col items-center px-2 py-1 text-xs text-center w-full gap-0.5">
                         <span id="seatRightAvatar" class="avatar-badge"></span>
                         <div class="flex items-center gap-1 max-w-full">
-                            <span id="seatRightName" class="font-semibold text-red-200 truncate max-w-[72px]">Arthur</span>
+                            <span id="seatRightName" class="font-semibold text-red-200 truncate max-w-[72px]">Sam</span>
                         </div>
                         <span id="seatRightInfo" class="text-amber-300 text-[10px]"></span>
                     </div>
@@ -674,7 +674,7 @@
         const TRICK_POINTS = { 'A': 1, '10': 1, 'K': 1, 'Q': 0, 'J': 0, '9': 0 };
         const WIN_SCORE = 150;
         const DEFAULT_SEAT_NAMES = ['South', 'West', 'North', 'East'];
-        const AI_NAMES = ['Elena', 'Marcus', 'Clara', 'Arthur'];
+        const AI_NAMES = ['Elena', 'Marc', 'Clara', 'Sam'];
         const SEAT_TEAMS = [0, 1, 0, 1]; // 0 = Team A (South/North), 1 = Team B (West/East)
 
         const SPEED_PRESETS = {
@@ -693,7 +693,7 @@
         // Suboptimal play advisor state
         let lastHintMessage = '';
         let hintTimer = null;
-        let handAdvisorStats = { totalDecisions: 0, mistakes: 0, details: [] };
+        let handAdvisorStats = { totalDecisions: 0, mistakes: 0, bidMistakeCounted: false, details: [] };
 
         // Live emoji reaction state
         const REACTION_EMOJIS = ['❤️', '😂', '😡'];
@@ -1129,7 +1129,7 @@
             selectedPlayCardId = null;
             selectedMeldIds = [];
             lastMeldHandKey = '';
-            handAdvisorStats = { totalDecisions: 0, mistakes: 0, details: [] };
+            handAdvisorStats = { totalDecisions: 0, mistakes: 0, bidMistakeCounted: false, details: [] };
             state.trick = [];
             state.trickPoints = [0, 0];
             state.tricksWon = [0, 0];
@@ -1210,11 +1210,16 @@
 
             // Analyze human bid for suboptimal decisions before updating state
             if (seat === mySeat) {
-                handAdvisorStats.totalDecisions += 1;
+                if (!handAdvisorStats.bidMistakeCounted) {
+                    handAdvisorStats.totalDecisions += 1;
+                }
                 const tip = evaluateSuboptimalBid(seat, amount);
                 if (tip) {
-                    handAdvisorStats.mistakes += 1;
-                    handAdvisorStats.details.push({ category: 'Bid', note: tip });
+                    if (!handAdvisorStats.bidMistakeCounted) {
+                        handAdvisorStats.bidMistakeCounted = true;
+                        handAdvisorStats.mistakes += 1;
+                        handAdvisorStats.details.push({ category: 'Bid', note: tip });
+                    }
                     showSuboptimalHint(tip);
                 }
             }
@@ -2370,8 +2375,8 @@
                     <div class="pt-3 border-t border-white/10 flex flex-col gap-2">
                         ${mathematicallyImpossible ? `
                             <button id="overlayGoSetBtn" type="button"
-                                class="w-full bg-red-700 hover:bg-red-600 text-white font-bold py-3 rounded-xl text-sm transition">
-                                Go Set (-${state.highBid})
+                                class="w-full ${SEAT_TEAMS[mySeat] === bidTeam ? 'bg-red-700 hover:bg-red-600 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white'} font-bold py-3 rounded-xl text-sm transition">
+                                ${SEAT_TEAMS[mySeat] === bidTeam ? `Go Set (-${state.highBid})` : `Continue (${bidTeam === 0 ? 'Blue' : 'Red'} Set -${state.highBid})`}
                             </button>
                         ` : `
                             <button id="overlayStartTricksBtn" type="button" ${allSubmitted ? '' : 'disabled'}
