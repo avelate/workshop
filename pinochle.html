@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
-            background: linear-gradient(135deg, #062818 0%, #0b1929 100%);
+            background: linear-gradient(135deg, #27272a 0%, #18181b 100%);
             color: #f8fafc;
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             overflow-x: hidden;
@@ -15,6 +15,57 @@
         .felt-table {
             background: radial-gradient(circle at center, #0e5a38 0%, #073822 100%);
             box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45), 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+        .felt-table.theme-aquarium {
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(125, 211, 252, 0.42) 0%, transparent 52%),
+                linear-gradient(180deg, #0284c7 0%, #0369a1 50%, #082f49 100%);
+            box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.45), 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+        .felt-table.theme-aquarium::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.72;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' preserveAspectRatio='none'%3E%3C!-- Plants / Kelp --%3E%3Cpath d='M55 500 C40 430 75 390 50 320 C35 280 65 245 45 200' fill='none' stroke='%23059669' stroke-width='12' stroke-linecap='round' opacity='0.7'/%3E%3Cpath d='M82 500 C100 440 70 390 95 340 C110 305 88 265 102 230' fill='none' stroke='%2310b981' stroke-width='9' stroke-linecap='round' opacity='0.6'/%3E%3Cpath d='M720 500 C705 425 745 380 715 305 C700 265 730 230 710 185' fill='none' stroke='%23059669' stroke-width='12' stroke-linecap='round' opacity='0.7'/%3E%3Cpath d='M750 500 C768 445 738 400 760 350 C772 318 750 285 765 255' fill='none' stroke='%2310b981' stroke-width='8' stroke-linecap='round' opacity='0.6'/%3E%3Cpath d='M165 500 C155 460 175 430 160 395' fill='none' stroke='%23047857' stroke-width='7' stroke-linecap='round' opacity='0.55'/%3E%3Cpath d='M640 500 C650 455 628 425 645 388' fill='none' stroke='%23047857' stroke-width='7' stroke-linecap='round' opacity='0.55'/%3E%3C!-- Bubbles --%3E%3Ccircle cx='120' cy='150' r='7' fill='rgba(224,242,254,0.35)' stroke='rgba(255,255,255,0.65)' stroke-width='1.5'/%3E%3Ccircle cx='138' cy='115' r='4' fill='rgba(224,242,254,0.35)' stroke='rgba(255,255,255,0.65)' stroke-width='1'/%3E%3Ccircle cx='108' cy='195' r='5' fill='rgba(224,242,254,0.3)' stroke='rgba(255,255,255,0.55)' stroke-width='1'/%3E%3Ccircle cx='680' cy='140' r='8' fill='rgba(224,242,254,0.35)' stroke='rgba(255,255,255,0.65)' stroke-width='1.5'/%3E%3Ccircle cx='662' cy='102' r='4.5' fill='rgba(224,242,254,0.35)' stroke='rgba(255,255,255,0.65)' stroke-width='1'/%3E%3Ccircle cx='698' cy='190' r='5' fill='rgba(224,242,254,0.3)' stroke='rgba(255,255,255,0.55)' stroke-width='1'/%3E%3Ccircle cx='390' cy='85' r='4' fill='rgba(224,242,254,0.3)' stroke='rgba(255,255,255,0.5)' stroke-width='1'/%3E%3Ccircle cx='425' cy='410' r='6' fill='rgba(224,242,254,0.28)' stroke='rgba(255,255,255,0.5)' stroke-width='1'/%3E%3C!-- Fish 1 (Orange) --%3E%3Cg transform='translate(170,120)' opacity='0.82'%3E%3Cpolygon points='0,12 -14,2 -14,22' fill='%23fb923c'/%3E%3Cellipse cx='16' cy='12' rx='18' ry='10' fill='%23f97316'/%3E%3Crect x='10' y='3' width='4' height='18' rx='2' fill='%23ffedd5' opacity='0.85'/%3E%3Ccircle cx='26' cy='9' r='2' fill='%230f172a'/%3E%3C/g%3E%3C!-- Fish 2 (Yellow, facing left) --%3E%3Cg transform='translate(610,165) scale(-1,1)' opacity='0.78'%3E%3Cpolygon points='0,10 -12,1 -12,19' fill='%23fde047'/%3E%3Cellipse cx='14' cy='10' rx='15' ry='8.5' fill='%23facc15'/%3E%3Ccircle cx='22' cy='8' r='1.8' fill='%230f172a'/%3E%3C/g%3E%3C!-- Fish 3 (Coral small) --%3E%3Cg transform='translate(245,355)' opacity='0.72'%3E%3Cpolygon points='0,8 -10,1 -10,15' fill='%23fda4af'/%3E%3Cellipse cx='12' cy='8' rx='13' ry='7' fill='%23fb7185'/%3E%3Ccircle cx='19' cy='6' r='1.5' fill='%230f172a'/%3E%3C/g%3E%3C!-- Fish 4 (Teal small, facing left) --%3E%3Cg transform='translate(555,345) scale(-1,1)' opacity='0.7'%3E%3Cpolygon points='0,8 -10,1 -10,15' fill='%235eead4'/%3E%3Cellipse cx='12' cy='8' rx='13' ry='7' fill='%232dd4bf'/%3E%3Ccircle cx='19' cy='6' r='1.5' fill='%230f172a'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+        }
+        .felt-table.theme-aquarium > * {
+            position: relative;
+            z-index: 1;
+        }
+        .felt-table.theme-stone {
+            background-color: #475569;
+            background-image:
+                radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.14) 0%, transparent 55%),
+                radial-gradient(ellipse at 75% 80%, rgba(15, 23, 42, 0.35) 0%, transparent 55%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Crect width='220' height='220' fill='%23475569'/%3E%3Cg opacity='0.32'%3E%3Ccircle cx='18' cy='22' r='1.5' fill='%23f8fafc'/%3E%3Ccircle cx='54' cy='14' r='2' fill='%230f172a'/%3E%3Ccircle cx='96' cy='38' r='1.2' fill='%23e2e8f0'/%3E%3Ccircle cx='142' cy='26' r='2.2' fill='%231e293b'/%3E%3Ccircle cx='188' cy='18' r='1.4' fill='%23cbd5e1'/%3E%3Ccircle cx='32' cy='76' r='2.4' fill='%231e293b'/%3E%3Ccircle cx='78' cy='68' r='1.6' fill='%23f1f5f9'/%3E%3Ccircle cx='124' cy='84' r='1.8' fill='%230f172a'/%3E%3Ccircle cx='168' cy='72' r='1.4' fill='%23e2e8f0'/%3E%3Ccircle cx='204' cy='94' r='2' fill='%231e293b'/%3E%3Ccircle cx='24' cy='132' r='1.4' fill='%23e2e8f0'/%3E%3Ccircle cx='66' cy='124' r='2.2' fill='%230f172a'/%3E%3Ccircle cx='112' cy='146' r='1.6' fill='%23f8fafc'/%3E%3Ccircle cx='156' cy='138' r='2' fill='%231e293b'/%3E%3Ccircle cx='192' cy='154' r='1.4' fill='%23cbd5e1'/%3E%3Ccircle cx='44' cy='188' r='2' fill='%230f172a'/%3E%3Ccircle cx='88' cy='196' r='1.5' fill='%23f1f5f9'/%3E%3Ccircle cx='138' cy='182' r='2.4' fill='%231e293b'/%3E%3Ccircle cx='182' cy='204' r='1.5' fill='%23e2e8f0'/%3E%3C/g%3E%3Cpath d='M0 64 Q55 48 110 72 T220 58' fill='none' stroke='%23cbd5e1' stroke-width='1.1' opacity='0.22'/%3E%3Cpath d='M0 158 Q70 140 135 166 T220 148' fill='none' stroke='%231e293b' stroke-width='1.4' opacity='0.32'/%3E%3Cpath d='M35 0 Q52 60 28 115 T60 220' fill='none' stroke='%2394a3b8' stroke-width='0.9' opacity='0.22'/%3E%3C/svg%3E");
+            background-size: 100% 100%, 100% 100%, 220px 220px;
+            box-shadow: inset 0 0 46px rgba(0, 0, 0, 0.58), 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+        .felt-table.theme-wood {
+            background-color: #7c3f1c;
+            background-image:
+                radial-gradient(ellipse at 50% 45%, rgba(251, 191, 36, 0.12) 0%, transparent 65%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='240' viewBox='0 0 360 240'%3E%3Crect width='360' height='240' fill='%237c3f1c'/%3E%3Crect y='0' width='360' height='58' fill='%238a4923'/%3E%3Crect y='60' width='360' height='58' fill='%236f3616'/%3E%3Crect y='120' width='360' height='58' fill='%23844420'/%3E%3Crect y='180' width='360' height='58' fill='%23683214'/%3E%3Cg stroke='%23431c09' fill='none' opacity='0.48'%3E%3Cpath d='M0 12 Q90 4 180 14 T360 10' stroke-width='1.8'/%3E%3Cpath d='M0 28 Q110 38 220 24 T360 32' stroke-width='1.2'/%3E%3Cpath d='M0 44 Q80 38 170 48 T360 42' stroke-width='1.5'/%3E%3Cpath d='M0 74 Q120 66 240 80 T360 72' stroke-width='1.6'/%3E%3Cpath d='M0 92 Q90 102 180 88 T360 96' stroke-width='1.3'/%3E%3Cpath d='M0 108 Q100 102 210 112 T360 106' stroke-width='1.1'/%3E%3Cpath d='M0 134 Q100 124 200 138 T360 130' stroke-width='1.7'/%3E%3Cpath d='M0 152 Q85 162 190 148 T360 156' stroke-width='1.2'/%3E%3Cpath d='M0 168 Q130 162 240 172 T360 166' stroke-width='1.4'/%3E%3Cpath d='M0 194 Q95 186 190 198 T360 192' stroke-width='1.6'/%3E%3Cpath d='M0 212 Q115 222 230 208 T360 216' stroke-width='1.3'/%3E%3Cpath d='M0 228 Q75 222 165 232 T360 226' stroke-width='1.1'/%3E%3C/g%3E%3Cg stroke='%23b56c3c' fill='none' opacity='0.28'%3E%3Cpath d='M0 19 Q95 12 195 22 T360 18' stroke-width='1.2'/%3E%3Cpath d='M0 84 Q100 76 210 88 T360 82' stroke-width='1.1'/%3E%3Cpath d='M0 144 Q110 136 220 148 T360 142' stroke-width='1.2'/%3E%3Cpath d='M0 204 Q85 196 185 208 T360 202' stroke-width='1.1'/%3E%3C/g%3E%3Cellipse cx='115' cy='30' rx='18' ry='6' fill='%234b210b' opacity='0.45'/%3E%3Cellipse cx='272' cy='150' rx='22' ry='7' fill='%23431c09' opacity='0.42'/%3E%3Cline x1='0' y1='59' x2='360' y2='59' stroke='%232e1205' stroke-width='2.2' opacity='0.75'/%3E%3Cline x1='0' y1='119' x2='360' y2='119' stroke='%232e1205' stroke-width='2.2' opacity='0.75'/%3E%3Cline x1='0' y1='179' x2='360' y2='179' stroke='%232e1205' stroke-width='2.2' opacity='0.75'/%3E%3Cline x1='0' y1='239' x2='360' y2='239' stroke='%232e1205' stroke-width='2.2' opacity='0.75'/%3E%3C/svg%3E");
+            background-size: 100% 100%, 360px 240px;
+            box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.58), 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+        .felt-table.theme-soccer {
+            background:
+                radial-gradient(circle at center, transparent 17%, rgba(255, 255, 255, 0.35) 17.5%, rgba(255, 255, 255, 0.35) 18.5%, transparent 19%),
+                linear-gradient(90deg, transparent 49.7%, rgba(255, 255, 255, 0.35) 49.7%, rgba(255, 255, 255, 0.35) 50.3%, transparent 50.3%),
+                repeating-linear-gradient(
+                    90deg,
+                    #15803d 0px,
+                    #15803d 48px,
+                    #166534 48px,
+                    #166534 96px
+                );
+            box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.4), 0 12px 30px rgba(0, 0, 0, 0.4);
         }
         .playing-card {
             background: #ffffff;
@@ -318,7 +369,7 @@
     <main class="flex-1 w-full max-w-4xl mx-auto p-1.5 sm:p-4 flex flex-col justify-start relative">
 
         <!-- Felt Table Area -->
-        <div class="felt-table flex-none flex flex-col justify-between p-1.5 sm:p-3.5 relative h-[410px] sm:h-[460px] overflow-hidden">
+        <div class="felt-table flex-none flex flex-col justify-between p-1.5 sm:p-3.5 sm:pb-5 relative h-[410px] sm:h-[500px] overflow-hidden">
 
             <!-- Partner Seat (Top / Opposite) -->
             <div class="flex flex-col items-center relative">
@@ -392,7 +443,7 @@
             </div>
 
             <!-- Player Seat Label -->
-            <div class="flex flex-col items-center mt-1 mb-0.5 gap-0.5 shrink-0">
+            <div class="flex flex-col items-center mt-1 mb-1 sm:mb-2 gap-0.5 shrink-0">
                 <div id="bubbleBottom" class="hidden speech-bubble"></div>
                 <div class="flex items-center gap-1.5">
                     <div id="seatBottom" class="flex flex-col items-center px-2 py-1 text-xs text-center w-24 sm:w-28 gap-0.5">
@@ -522,87 +573,73 @@
             </div>
 
             <div class="space-y-4 text-sm">
-                <div class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-2">Gameplay Speed (AI &amp; Trick Pace)</label>
-                        <div id="speedOptions" class="grid grid-cols-2 gap-2">
-                            <button data-speed="fast" class="speed-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Fast</button>
-                            <button data-speed="normal" class="speed-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Normal</button>
-                            <button data-speed="slow" class="speed-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Slow</button>
-                            <button data-speed="relaxed" class="speed-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Very Slow</button>
-                        </div>
-                    </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button id="cycleSpeedBtn" type="button" class="flex flex-col items-start rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700/90 active:scale-[0.98] px-3 py-2 text-left transition">
+                        <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Speed</span>
+                        <span id="cycleSpeedVal" class="text-xs font-bold text-white">Normal</span>
+                    </button>
+                    <button id="cycleViewBtn" type="button" class="flex flex-col items-start rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700/90 active:scale-[0.98] px-3 py-2 text-left transition">
+                        <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Cards</span>
+                        <span id="cycleViewVal" class="text-xs font-bold text-white">Grouped</span>
+                    </button>
+                    <button id="cycleAdvisorBtn" type="button" class="flex flex-col items-start rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700/90 active:scale-[0.98] px-3 py-2 text-left transition">
+                        <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Advisor</span>
+                        <span id="cycleAdvisorVal" class="text-xs font-bold text-emerald-300">On</span>
+                    </button>
+                    <button id="cycleDifficultyBtn" type="button" class="flex flex-col items-start rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700/90 active:scale-[0.98] px-3 py-2 text-left transition">
+                        <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Difficulty</span>
+                        <span id="cycleDifficultyVal" class="text-xs font-bold text-white">Hard</span>
+                    </button>
+                    <button id="cycleHapticsBtn" type="button" class="flex flex-col items-start rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700/90 active:scale-[0.98] px-3 py-2 text-left transition">
+                        <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Haptics</span>
+                        <span id="cycleHapticsVal" class="text-xs font-bold text-emerald-300">On</span>
+                    </button>
+                    <button id="cycleThemeBtn" type="button" class="flex flex-col items-start rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700/90 active:scale-[0.98] px-3 py-2 text-left transition">
+                        <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Table</span>
+                        <span id="cycleThemeVal" class="text-xs font-bold text-white">Green Felt</span>
+                    </button>
+                </div>
 
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-2">Default Card Display</label>
-                        <div id="handViewOptions" class="grid grid-cols-2 gap-2">
-                            <button data-view="grouped" class="view-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Grouped</button>
-                            <button data-view="fan" class="view-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Condensed</button>
+                <!-- Your Stats -->
+                <div class="pt-4 border-t border-white/10">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Your Stats</h3>
+                    <div class="grid grid-cols-2 gap-2 text-center">
+                        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2">
+                            <div class="text-[10px] text-slate-400">Games</div>
+                            <div id="statTotalGames" class="text-base font-extrabold text-white">0</div>
                         </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-2">Play Advisor (! Tips)</label>
-                        <div id="advisorOptions" class="grid grid-cols-2 gap-2">
-                            <button data-advisor="on" class="advisor-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">On</button>
-                            <button data-advisor="off" class="advisor-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Off</button>
+                        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2">
+                            <div class="text-[10px] text-slate-400">Hands</div>
+                            <div id="statTotalHands" class="text-base font-extrabold text-white">0</div>
                         </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-2">AI Difficulty</label>
-                        <div id="difficultyOptions" class="grid grid-cols-3 gap-2">
-                            <button data-difficulty="easy" class="difficulty-opt py-2 px-2 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Easy</button>
-                            <button data-difficulty="medium" class="difficulty-opt py-2 px-2 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Medium</button>
-                            <button data-difficulty="hard" class="difficulty-opt py-2 px-2 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Hard</button>
+                        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2">
+                            <div class="text-[10px] text-slate-400">Win %</div>
+                            <div id="statWinPct" class="text-base font-extrabold text-emerald-300">0%</div>
                         </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-2">Haptics (Vibration)</label>
-                        <div id="hapticsOptions" class="grid grid-cols-2 gap-2">
-                            <button data-haptics="on" class="haptics-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">On</button>
-                            <button data-haptics="off" class="haptics-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Off</button>
+                        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2">
+                            <div class="text-[10px] text-slate-400">Avg Optimal</div>
+                            <div id="statOptimalPct" class="text-base font-extrabold text-amber-300">100%</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Lifetime Badges -->
-                <div class="pt-3 border-t border-white/10">
-                    <div class="text-xs font-semibold text-slate-300 mb-2">Your Stats</div>
-                    <div class="grid grid-cols-2 gap-2 mb-3 text-center">
-                        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2">
-                            <div id="statTotalGames" class="text-base font-extrabold text-white">0</div>
-                            <div class="text-[10px] text-slate-400">Games</div>
-                        </div>
-                        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2">
-                            <div id="statTotalHands" class="text-base font-extrabold text-white">0</div>
-                            <div class="text-[10px] text-slate-400">Hands</div>
-                        </div>
-                        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2">
-                            <div id="statWinPct" class="text-base font-extrabold text-emerald-300">—</div>
-                            <div class="text-[10px] text-slate-400">Win %</div>
-                        </div>
-                        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2">
-                            <div id="statOptimalPct" class="text-base font-extrabold text-amber-300">—</div>
-                            <div class="text-[10px] text-slate-400">Avg Optimal</div>
-                        </div>
-                    </div>
-                    <div class="text-xs font-semibold text-slate-300 mb-2">Badges</div>
+                <!-- Badges -->
+                <div class="pt-4 border-t border-white/10">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Badges</h3>
                     <div id="badgesGrid" class="grid grid-cols-2 gap-2"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Exit Game Confirmation Modal -->
-    <div id="exitConfirmModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <!-- Exit Confirmation Modal -->
+    <div id="exitConfirmModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-xs p-5 shadow-2xl text-slate-100 text-center">
-            <h2 class="text-base font-extrabold text-white mb-2">Exit Game?</h2>
-            <p class="text-xs text-slate-400 mb-5">Return to the main menu? You can resume your current game unless you start a new one.</p>
-            <div class="flex items-center gap-2">
-                <button id="cancelExitBtn" type="button" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-xs transition">Cancel</button>
-                <button id="confirmExitBtn" type="button" class="flex-1 bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/40 text-rose-200 font-bold py-2.5 rounded-xl text-xs transition">Exit</button>
+            <h2 class="text-lg font-extrabold text-white mb-2">Exit Game?</h2>
+            <p class="text-xs text-slate-400 mb-4">Return to the main menu? You can resume solo play from the menu.</p>
+            <div class="flex gap-2">
+                <button id="cancelExitBtn" type="button" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-sm transition">Cancel</button>
+                <button id="confirmExitBtn" type="button" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded-xl text-sm transition">Exit</button>
             </div>
         </div>
     </div>
@@ -611,15 +648,11 @@
     <div id="historyModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-lg p-5 shadow-2xl text-slate-100 max-h-[85vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
-                <h2 class="text-lg font-extrabold text-white">Game History</h2>
-                <button id="closeHistoryBtn" class="text-slate-300 hover:text-white text-sm bg-slate-800 px-2.5 py-1 rounded-lg">Close</button>
+                <h2 class="text-lg font-extrabold text-amber-400">Game History</h2>
+                <button id="closeHistoryBtn" class="text-slate-400 hover:text-white text-sm bg-slate-800 px-2.5 py-1 rounded-lg">Close</button>
             </div>
-            <div id="historyContent" class="overflow-y-auto space-y-2.5 pr-1 flex-1 text-xs">
-                <!-- Dynamically populated -->
-            </div>
-            <div id="historyRunningTotal" class="mt-3 pt-3 border-t border-white/10">
-                <!-- Dedicated running total bar -->
-            </div>
+            <div id="historyContent" class="overflow-y-auto space-y-2.5 pr-1 flex-1 text-xs"></div>
+            <div id="historyRunningTotal" class="mt-3 pt-3 border-t border-white/10"></div>
         </div>
     </div>
 
@@ -628,14 +661,12 @@
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-2xl p-5 shadow-2xl text-slate-100 max-h-[88vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
                 <div>
-                    <h2 class="text-lg font-extrabold text-white">Your Cards (Grouped by Suit)</h2>
-                    <p id="zoomHandHint" class="text-xs text-slate-400">Tap any card to play it when it's your turn.</p>
+                    <h2 class="text-lg font-extrabold text-amber-400">Your Cards (Grouped by Suit)</h2>
+                    <p id="zoomHandHint" class="text-xs text-slate-400">Tap any highlighted card to play it when it's your turn.</p>
                 </div>
                 <button id="closeZoomHandBtn" class="text-slate-300 hover:text-white text-xs font-semibold bg-slate-800 px-3 py-1.5 rounded-xl">Close</button>
             </div>
-            <div id="zoomHandContent" class="overflow-y-auto space-y-3 flex-1 py-1">
-                <!-- Spacious suit rows rendered here -->
-            </div>
+            <div id="zoomHandContent" class="overflow-y-auto space-y-3 flex-1 py-1"></div>
         </div>
     </div>
 
@@ -653,13 +684,13 @@
     <div id="hintModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-xs p-5 shadow-2xl text-slate-100">
             <div class="flex items-center justify-between mb-2">
-                <h2 class="text-base font-extrabold text-white flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full bg-slate-700 text-white inline-flex items-center justify-center text-xs font-black">!</span>
+                <h2 class="text-base font-extrabold text-amber-400 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 inline-flex items-center justify-center text-xs font-black">!</span>
                     <span>Quick Tip</span>
                 </h2>
-                <button id="closeHintBtn" type="button" class="text-slate-300 hover:text-white text-xs bg-slate-800 px-2.5 py-1 rounded-lg">Close</button>
+                <button id="closeHintBtn" type="button" class="text-slate-400 hover:text-white text-xs bg-slate-800 px-2.5 py-1 rounded-lg">Close</button>
             </div>
-            <p id="hintText" class="text-xs text-slate-300 leading-relaxed"></p>
+            <p id="hintText" class="text-xs text-slate-200 leading-relaxed"></p>
         </div>
     </div>
 
@@ -667,10 +698,10 @@
     <div id="advisorReviewModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-sm p-5 shadow-2xl text-slate-100 max-h-[82vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
-                <h2 class="text-base font-extrabold text-white">Hand Review</h2>
-                <button id="closeAdvisorReviewBtn" type="button" class="text-slate-300 hover:text-white text-xs bg-slate-800 px-2.5 py-1 rounded-lg">Close</button>
+                <h2 class="text-base font-extrabold text-amber-400">Hand Review</h2>
+                <button id="closeAdvisorReviewBtn" type="button" class="text-slate-400 hover:text-white text-xs bg-slate-800 px-2.5 py-1 rounded-lg">Close</button>
             </div>
-            <div id="advisorReviewContent" class="overflow-y-auto space-y-2 text-xs text-slate-300 pr-1 flex-1"></div>
+            <div id="advisorReviewContent" class="overflow-y-auto space-y-2 text-xs text-slate-200 pr-1 flex-1"></div>
         </div>
     </div>
 
@@ -702,16 +733,13 @@
         const SUITS = ['spades', 'hearts', 'clubs', 'diamonds'];
         const SUIT_SYMBOLS = { spades: '♠', hearts: '♥', clubs: '♣', diamonds: '♦' };
         const SUIT_COLORS = { spades: 'text-slate-900', clubs: 'text-slate-900', hearts: 'text-rose-600', diamonds: 'text-rose-600' };
-        // Single-deck Pinochle: 9, J, Q, K, 10, A (rank order low -> high)
         const RANKS = ['9', 'J', 'Q', 'K', '10', 'A'];
         const RANK_VALUE = { '9': 0, 'J': 1, 'Q': 2, 'K': 3, '10': 4, 'A': 5 };
-        // Trick point values (A, 10, K = 1 point each in classic 25-pt/hand scale, or 10/10/10; we use classic 1/10 scale)
-        // Here: A=1, 10=1, K=1, last trick = +1 (total 25 trick points per hand, target score 150)
         const TRICK_POINTS = { 'A': 1, '10': 1, 'K': 1, 'Q': 0, 'J': 0, '9': 0 };
         const WIN_SCORE = 150;
         const DEFAULT_SEAT_NAMES = ['South', 'West', 'North', 'East'];
         const AI_NAMES = ['Elena', 'Marc', 'Clara', 'Sam'];
-        const SEAT_TEAMS = [0, 1, 0, 1]; // 0 = Team A (South/North), 1 = Team B (West/East)
+        const SEAT_TEAMS = [0, 1, 0, 1];
 
         const SPEED_PRESETS = {
             fast:    { ai: 380,  bid: 950,  trick: 650  },
@@ -719,67 +747,59 @@
             slow:    { ai: 1450, bid: 2200, trick: 2100 },
             relaxed: { ai: 2300, bid: 3000, trick: 3100 }
         };
-        // Local UI selection state for passing 4 cards, condensed play confirmation & manual melding
+
         let selectedPassCardIds = [];
         let selectedPlayCardId = null;
         let selectedMeldIds = [];
         let lastMeldHandKey = '';
         let lastAnimatedCardId = null;
 
-        // Suboptimal play advisor state
         let lastHintMessage = '';
         let hintTimer = null;
         let handAdvisorStats = { totalDecisions: 0, mistakes: 0, bidMistakeCounted: false, details: [] };
 
-        // Live emoji reaction state
         const REACTION_EMOJIS = ['❤️', '😂', '😡'];
         let currentReactionEmoji = '❤️';
         let lastSeenReactionId = 0;
 
-        // Game settings state
         let settings = {
             speed: 'normal',
             handView: 'grouped',
             playAdvisor: true,
-            difficulty: 'hard', // 'easy' (25% mistakes) | 'medium' (15% mistakes) | 'hard' (0% mistakes)
-            haptics: true
+            difficulty: 'hard',
+            haptics: true,
+            tableTheme: 'felt'
         };
 
-        // Subtle tactile vibration feedback on supported devices
-        function triggerHaptic(pattern = 10) {
-            if (!settings.haptics) return;
-            try {
-                if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-                    navigator.vibrate(pattern);
-                }
-            } catch (e) {}
-        }
-
-        // Persistent lifetime stats & badges stored in localStorage
         const STATS_STORAGE_KEY = 'pinochle_user_stats_v1';
         const BADGE_DEFS = [
-            { key: 'doublePinochle', icon: '👑', label: 'Double Pinochle', desc: 'Meld a Double Pinochle' },
-            { key: 'comeback30',     icon: '🔥', label: '30-Pt Comeback',  desc: 'Win after trailing by 30+' },
-            { key: 'hand40',         icon: '⭐', label: '40+ Hand',        desc: 'Score over 40 in a hand' },
-            { key: 'hand50',         icon: '🌟', label: '50+ Hand',        desc: 'Score over 50 in a hand' },
-            { key: 'hand75',         icon: '💎', label: '75+ Hand',        desc: 'Score over 75 in a hand' },
-            { key: 'hand100',        icon: '🏆', label: '100+ Hand',       desc: 'Score over 100 in a hand' }
+            { id: 'doublePinochle', label: 'Double Pinochle', emoji: '💎' },
+            { id: 'comeback30',     label: '30-Pt Comeback',  emoji: '🔥' },
+            { id: 'hand40',         label: '40+ Hand',        emoji: '⭐' },
+            { id: 'hand50',         label: '50+ Hand',        emoji: '🌟' },
+            { id: 'hand75',         label: '75+ Hand',        emoji: '🏅' },
+            { id: 'hand100',        label: '100+ Hand',       emoji: '👑' }
         ];
         let maxDeficitThisGame = 0;
+        let userStats = loadUserStats();
 
         function loadUserStats() {
-            const defaults = { totalGames: 0, totalHands: 0, wins: 0, totalDecisions: 0, totalMistakes: 0, badges: {} };
             try {
                 const raw = localStorage.getItem(STATS_STORAGE_KEY);
-                if (!raw) return defaults;
-                const parsed = JSON.parse(raw);
-                return { ...defaults, ...parsed, badges: { ...(parsed.badges || {}) } };
-            } catch (e) {
-                return defaults;
-            }
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        totalGames: parsed.totalGames || 0,
+                        totalHands: parsed.totalHands || 0,
+                        wins: parsed.wins || 0,
+                        totalDecisions: parsed.totalDecisions || 0,
+                        totalMistakes: parsed.totalMistakes || 0,
+                        badges: parsed.badges || {}
+                    };
+                }
+            } catch (e) {}
+            return { totalGames: 0, totalHands: 0, wins: 0, totalDecisions: 0, totalMistakes: 0, badges: {} };
         }
-
-        let userStats = loadUserStats();
 
         function saveUserStats() {
             try {
@@ -787,95 +807,83 @@
             } catch (e) {}
         }
 
-        function unlockBadge(key) {
+        function unlockBadge(id) {
             if (!userStats.badges) userStats.badges = {};
-            if (!userStats.badges[key]) {
-                userStats.badges[key] = true;
+            if (!userStats.badges[id]) {
+                userStats.badges[id] = true;
                 saveUserStats();
             }
         }
 
         function renderUserStatsUI() {
-            const gamesEl = document.getElementById('statTotalGames');
-            const handsEl = document.getElementById('statTotalHands');
-            const winEl = document.getElementById('statWinPct');
-            const optEl = document.getElementById('statOptimalPct');
-            if (!gamesEl || !handsEl || !winEl || !optEl) return;
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setText('statTotalGames', userStats.totalGames);
+            setText('statTotalHands', userStats.totalHands);
+            const winPct = userStats.totalGames > 0 ? Math.round((userStats.wins / userStats.totalGames) * 100) : 0;
+            setText('statWinPct', `${winPct}%`);
+            const optPct = userStats.totalDecisions > 0
+                ? Math.max(0, Math.round(((userStats.totalDecisions - userStats.totalMistakes) / userStats.totalDecisions) * 100))
+                : 100;
+            setText('statOptimalPct', `${optPct}%`);
 
-            gamesEl.textContent = userStats.totalGames;
-            handsEl.textContent = userStats.totalHands;
-            winEl.textContent = userStats.totalGames > 0
-                ? `${Math.round((userStats.wins / userStats.totalGames) * 100)}%`
-                : '—';
-            optEl.textContent = userStats.totalDecisions > 0
-                ? `${Math.round(((userStats.totalDecisions - userStats.totalMistakes) / userStats.totalDecisions) * 100)}%`
-                : '—';
-
-            const badgesGrid = document.getElementById('badgesGrid');
-            if (badgesGrid) {
-                const badges = userStats.badges || {};
-                badgesGrid.innerHTML = BADGE_DEFS.map(b => {
-                    const earned = Boolean(badges[b.key]);
+            const grid = document.getElementById('badgesGrid');
+            if (grid) {
+                grid.innerHTML = BADGE_DEFS.map(b => {
+                    const unlocked = Boolean(userStats.badges && userStats.badges[b.id]);
                     return `
-                        <div class="rounded-xl p-2 border flex items-center gap-2 ${
-                            earned
-                                ? 'bg-slate-800/90 border-white/25 text-white'
-                                : 'bg-slate-900/50 border-white/5 text-slate-500 opacity-55'
-                        }" title="${b.desc}">
-                            <span class="text-lg leading-none ${earned ? '' : 'grayscale'}">${b.icon}</span>
-                            <div class="min-w-0 leading-tight">
-                                <div class="text-[11px] font-semibold truncate">${b.label}</div>
-                                <div class="text-[9px] text-slate-400 truncate">${earned ? 'Unlocked' : b.desc}</div>
-                            </div>
+                        <div class="flex items-center gap-2 rounded-xl border px-2.5 py-2 text-xs ${
+                            unlocked ? 'bg-amber-500/15 border-amber-400/40 text-amber-100' : 'bg-slate-800/60 border-white/10 text-slate-500'
+                        }">
+                            <span class="text-base ${unlocked ? '' : 'grayscale opacity-40'}">${b.emoji}</span>
+                            <span class="font-semibold truncate">${b.label}</span>
                         </div>
                     `;
                 }).join('');
             }
         }
 
+        function triggerHaptic(pattern = 10) {
+            if (!settings.haptics) return;
+            try {
+                if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(pattern);
+            } catch (e) {}
+        }
+
         function launchConfetti() {
-            const colors = ['#fbbf24', '#38bdf8', '#f43f5e', '#34d399', '#a78bfa', '#ffffff'];
-            const count = 90;
-            for (let i = 0; i < count; i++) {
-                const piece = document.createElement('div');
-                piece.className = 'confetti-piece';
-                const size = 6 + Math.random() * 6;
-                piece.style.width = `${size}px`;
-                piece.style.height = `${size * (Math.random() > 0.5 ? 1.4 : 0.7)}px`;
-                piece.style.left = `${Math.random() * 100}vw`;
-                piece.style.backgroundColor = colors[i % colors.length];
-                piece.style.setProperty('--confetti-drift', `${(Math.random() * 180 - 90).toFixed(0)}px`);
-                piece.style.setProperty('--confetti-rot', `${(360 + Math.random() * 720).toFixed(0)}deg`);
-                piece.style.setProperty('--confetti-dur', `${(2.2 + Math.random() * 1.6).toFixed(2)}s`);
-                piece.style.animationDelay = `${(Math.random() * 0.45).toFixed(2)}s`;
-                document.body.appendChild(piece);
-                setTimeout(() => piece.remove(), 4400);
+            const colors = ['#f59e0b', '#10b981', '#38bdf8', '#f43f5e', '#a855f7', '#fde047'];
+            for (let i = 0; i < 65; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-piece';
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.width = `${6 + Math.random() * 6}px`;
+                el.style.height = `${8 + Math.random() * 8}px`;
+                el.style.backgroundColor = colors[i % colors.length];
+                el.style.setProperty('--confetti-drift', `${(Math.random() * 160 - 80).toFixed(1)}px`);
+                el.style.setProperty('--confetti-rot', `${(360 + Math.random() * 540).toFixed(0)}deg`);
+                el.style.setProperty('--confetti-dur', `${(2.2 + Math.random() * 1.4).toFixed(2)}s`);
+                el.style.animationDelay = `${(Math.random() * 0.4).toFixed(2)}s`;
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4200);
             }
         }
 
-        // Crisp standard emoji avatars for each seat
         function getAvatarSVG(seatIdx) {
             const emojis = ['🐼', '🧔', '👩', '👴'];
             return `<span class="flex items-center justify-center w-full h-full text-3xl leading-none">${emojis[seatIdx % emojis.length]}</span>`;
         }
 
-        // ============================================================
-        // APP & SYNC STATE
-        // ============================================================
-        let mode = 'solo'; // 'solo' | 'online'
-        let mySeat = 0;    // 0, 1, 2, 3
+        let mode = 'solo';
+        let mySeat = 0;
         let myName = 'Player';
         let roomCode = null;
         let db = null, auth = null, user = null, appId = 'pinochle-app';
         let roomUnsubscribe = null;
         let isHost = true;
-
-        // Core serializable game state (synced directly in online mode)
         let state = createEmptyState();
 
         function createEmptyState() {
             return {
-                phase: 'lobby', // lobby | bidding | trump | passingToBidder | passingBack | meld | playing | roundEnd | gameOver
+                phase: 'lobby',
                 dealer: 0,
                 turn: 1,
                 seats: [
@@ -894,9 +902,9 @@
                 melds: [0, 0, 0, 0],
                 meldDetails: ['', '', '', ''],
                 meldSubmitted: [false, false, false, false],
-                trick: [], // [{ seat, card }]
+                trick: [],
                 trickLeader: 1,
-                trickPoints: [0, 0], // Team A, Team B
+                trickPoints: [0, 0],
                 tricksWon: [0, 0],
                 scores: [0, 0],
                 history: [],
@@ -906,9 +914,6 @@
             };
         }
 
-        // ============================================================
-        // FIREBASE INITIALIZATION (Optional Cloud Sync)
-        // ============================================================
         async function initFirebase() {
             const statusEl = document.getElementById('cloudStatus');
             const createBtn = document.getElementById('createRoomBtn');
@@ -921,7 +926,6 @@
                     joinBtn.disabled = true;
                     return;
                 }
-                // Dynamically import Firebase only when cloud config exists
                 const fbApp = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
                 const fbAuth = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
                 const fbFs = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
@@ -953,26 +957,11 @@
                 statusEl.className = 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-900/70 text-emerald-300 border border-emerald-500/30';
                 createBtn.disabled = false;
                 joinBtn.disabled = false;
-
-                // Auto-join if opened via an invite link (?room=CODE)
-                const params = new URLSearchParams(window.location.search);
-                const inviteRoom = params.get('room');
-                if (inviteRoom && state.phase === 'lobby') {
-                    document.getElementById('lobbyMainView')?.classList.add('hidden');
-                    document.getElementById('lobbyMultiplayerView')?.classList.remove('hidden');
-                    document.getElementById('roomCodeInput').value = inviteRoom.trim().toUpperCase();
-                    document.getElementById('joinRoomBtn')?.click();
-                }
             } catch (err) {
                 console.warn('Cloud sync unavailable:', err);
                 statusEl.textContent = 'Solo Mode';
                 createBtn.disabled = true;
                 joinBtn.disabled = true;
-                const errEl = document.getElementById('lobbyError');
-                if (errEl) {
-                    errEl.textContent = `Online error: ${err && err.message ? err.message : err}`;
-                    errEl.classList.remove('hidden');
-                }
             }
         }
 
@@ -998,14 +987,11 @@
                 if (!snap.exists()) return;
                 const data = snap.data();
                 if (!data || !data.stateJson) return;
-                const remoteState = JSON.parse(data.stateJson);
-                state = remoteState;
-                // Trigger synced live emoji reaction if a new one arrived
+                state = JSON.parse(data.stateJson);
                 if (state.lastReaction && state.lastReaction.id && state.lastReaction.id !== lastSeenReactionId) {
                     lastSeenReactionId = state.lastReaction.id;
                     spawnFloatingReaction(state.lastReaction.emoji);
                 }
-                // Find my seat if assigned
                 if (user) {
                     const idx = state.seats.findIndex(s => s.uid === user.uid);
                     if (idx !== -1) mySeat = idx;
@@ -1022,9 +1008,6 @@
             });
         }
 
-        // ============================================================
-        // DECK, DEAL & MELD LOGIC
-        // ============================================================
         function secureRandomInt(max) {
             if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
                 const arr = new Uint32Array(1);
@@ -1044,7 +1027,6 @@
                     }
                 }
             }
-            // Fisher-Yates shuffle
             for (let i = deck.length - 1; i > 0; i--) {
                 const j = secureRandomInt(i + 1);
                 [deck[i], deck[j]] = [deck[j], deck[i]];
@@ -1063,14 +1045,12 @@
             return hand.filter(c => c.suit === suit && c.rank === rank).length;
         }
 
-        // Detailed meld combo detector (returns individual selectable items with their actual cards)
         function detectMeldOptions(hand, trump) {
             const options = [];
             let idx = 0;
             const pushOpt = (label, points, cards = []) => {
                 options.push({ id: `m${idx++}`, label, points, cards });
             };
-
             const buildCards = (pairs) => pairs.map(([suit, rank]) => ({ suit, rank }));
 
             const aces = SUITS.map(s => countCards(hand, s, 'A'));
@@ -2594,39 +2574,32 @@
             });
         }
 
+        function applyTableTheme() {
+            const tableEl = document.querySelector('.felt-table');
+            if (!tableEl) return;
+            tableEl.classList.remove('theme-aquarium', 'theme-stone', 'theme-wood', 'theme-soccer');
+            if (settings.tableTheme && settings.tableTheme !== 'felt') {
+                tableEl.classList.add(`theme-${settings.tableTheme}`);
+            }
+        }
+
         function updateSettingsUI() {
-            document.querySelectorAll('.speed-opt').forEach(btn => {
-                const active = btn.getAttribute('data-speed') === settings.speed;
-                btn.className = `speed-opt py-2 px-3 rounded-xl border text-xs font-semibold transition ${
-                    active ? 'border-white/50 bg-white/15 text-white' : 'border-slate-700 bg-slate-800 text-slate-400 hover:border-slate-500'
-                }`;
-            });
-            document.querySelectorAll('.view-opt').forEach(btn => {
-                const active = btn.getAttribute('data-view') === settings.handView;
-                btn.className = `view-opt py-2 px-3 rounded-xl border text-xs font-semibold transition ${
-                    active ? 'border-white/50 bg-white/15 text-white' : 'border-slate-700 bg-slate-800 text-slate-400 hover:border-slate-500'
-                }`;
-            });
-            document.querySelectorAll('.advisor-opt').forEach(btn => {
-                const isOn = btn.getAttribute('data-advisor') === 'on';
-                const active = isOn === settings.playAdvisor;
-                btn.className = `advisor-opt py-2 px-3 rounded-xl border text-xs font-semibold transition ${
-                    active ? 'border-white/50 bg-white/15 text-white' : 'border-slate-700 bg-slate-800 text-slate-400 hover:border-slate-500'
-                }`;
-            });
-            document.querySelectorAll('.difficulty-opt').forEach(btn => {
-                const active = btn.getAttribute('data-difficulty') === settings.difficulty;
-                btn.className = `difficulty-opt py-2 px-2 rounded-xl border text-xs font-semibold transition ${
-                    active ? 'border-white/50 bg-white/15 text-white' : 'border-slate-700 bg-slate-800 text-slate-400 hover:border-slate-500'
-                }`;
-            });
-            document.querySelectorAll('.haptics-opt').forEach(btn => {
-                const isOn = btn.getAttribute('data-haptics') === 'on';
-                const active = isOn === settings.haptics;
-                btn.className = `haptics-opt py-2 px-3 rounded-xl border text-xs font-semibold transition ${
-                    active ? 'border-white/50 bg-white/15 text-white' : 'border-slate-700 bg-slate-800 text-slate-400 hover:border-slate-500'
-                }`;
-            });
+            const speedLabels = { fast: 'Fast', normal: 'Normal', slow: 'Slow', relaxed: 'Very Slow' };
+            const diffLabels = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+            const themeLabels = { felt: 'Green Felt', aquarium: 'Aquarium', stone: 'Stone', wood: 'Wood', soccer: 'Soccer Field' };
+            const setVal = (id, text, cls) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.textContent = text;
+                if (cls) el.className = cls;
+            };
+            setVal('cycleSpeedVal', speedLabels[settings.speed] || 'Normal');
+            setVal('cycleViewVal', settings.handView === 'grouped' ? 'Grouped' : 'Condensed');
+            setVal('cycleAdvisorVal', settings.playAdvisor ? 'On' : 'Off', `text-xs font-bold ${settings.playAdvisor ? 'text-emerald-300' : 'text-slate-400'}`);
+            setVal('cycleDifficultyVal', diffLabels[settings.difficulty] || 'Hard');
+            setVal('cycleHapticsVal', settings.haptics ? 'On' : 'Off', `text-xs font-bold ${settings.haptics ? 'text-emerald-300' : 'text-slate-400'}`);
+            setVal('cycleThemeVal', themeLabels[settings.tableTheme] || 'Green Felt');
+            applyTableTheme();
         }
 
         function showToast(msg) {
@@ -2934,49 +2907,44 @@
             document.getElementById('settingsModal').classList.add('hidden');
         });
 
-        document.querySelectorAll('.speed-opt').forEach(btn => {
-            btn.addEventListener('click', () => {
-                settings.speed = btn.getAttribute('data-speed');
-                updateSettingsUI();
-            });
+        document.getElementById('cycleSpeedBtn')?.addEventListener('click', () => {
+            const order = ['fast', 'normal', 'slow', 'relaxed'];
+            settings.speed = order[(order.indexOf(settings.speed) + 1) % order.length];
+            updateSettingsUI();
         });
 
-        document.querySelectorAll('.view-opt').forEach(btn => {
-            btn.addEventListener('click', () => {
-                settings.handView = btn.getAttribute('data-view');
-                updateSettingsUI();
-                renderAll();
-            });
+        document.getElementById('cycleViewBtn')?.addEventListener('click', () => {
+            settings.handView = settings.handView === 'grouped' ? 'fan' : 'grouped';
+            updateSettingsUI();
+            renderAll();
         });
 
-        document.querySelectorAll('.advisor-opt').forEach(btn => {
-            btn.addEventListener('click', () => {
-                settings.playAdvisor = btn.getAttribute('data-advisor') === 'on';
-                if (!settings.playAdvisor) {
-                    if (hintTimer) {
-                        clearTimeout(hintTimer);
-                        hintTimer = null;
-                    }
-                    document.getElementById('hintBtn')?.classList.add('hidden');
-                }
-                updateSettingsUI();
-                renderAll();
-            });
+        document.getElementById('cycleAdvisorBtn')?.addEventListener('click', () => {
+            settings.playAdvisor = !settings.playAdvisor;
+            if (!settings.playAdvisor) {
+                if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
+                document.getElementById('hintBtn')?.classList.add('hidden');
+            }
+            updateSettingsUI();
+            renderAll();
         });
 
-        document.querySelectorAll('.difficulty-opt').forEach(btn => {
-            btn.addEventListener('click', () => {
-                settings.difficulty = btn.getAttribute('data-difficulty');
-                updateSettingsUI();
-            });
+        document.getElementById('cycleDifficultyBtn')?.addEventListener('click', () => {
+            const order = ['easy', 'medium', 'hard'];
+            settings.difficulty = order[(order.indexOf(settings.difficulty) + 1) % order.length];
+            updateSettingsUI();
         });
 
-        document.querySelectorAll('.haptics-opt').forEach(btn => {
-            btn.addEventListener('click', () => {
-                settings.haptics = btn.getAttribute('data-haptics') === 'on';
-                updateSettingsUI();
-                if (settings.haptics) triggerHaptic(10);
-            });
+        document.getElementById('cycleHapticsBtn')?.addEventListener('click', () => {
+            settings.haptics = !settings.haptics;
+            updateSettingsUI();
+            if (settings.haptics) triggerHaptic(10);
+        });
+
+        document.getElementById('cycleThemeBtn')?.addEventListener('click', () => {
+            const order = ['felt', 'aquarium', 'stone', 'wood', 'soccer'];
+            settings.tableTheme = order[(order.indexOf(settings.tableTheme) + 1) % order.length];
+            updateSettingsUI();
         });
 
         document.getElementById('viewGroupedBtn')?.addEventListener('click', () => {
@@ -2985,7 +2953,7 @@
             renderAll();
         });
 
-        document.getElementById('viewCondensedBtn').addEventListener('click', () => {
+        document.getElementById('viewCondensedBtn')?.addEventListener('click', () => {
             settings.handView = 'fan';
             updateSettingsUI();
             renderAll();
