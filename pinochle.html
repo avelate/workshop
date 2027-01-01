@@ -342,6 +342,13 @@
             border-radius: 2px;
             animation: confetti-fall var(--confetti-dur, 2.8s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
         }
+        @keyframes advisor-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .advisor-bounce {
+            animation: advisor-bounce 0.65s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -505,6 +512,10 @@
                     class="w-full bg-slate-800 hover:bg-slate-700 active:scale-[0.99] border border-white/10 text-slate-100 font-semibold py-3 rounded-xl transition">
                     Multiplayer
                 </button>
+                <button id="openLearnBtn" type="button"
+                    class="w-full text-slate-400 hover:text-slate-100 hover:bg-white/5 active:scale-[0.99] font-medium text-sm py-2 rounded-xl transition">
+                    Learn to Play
+                </button>
             </div>
 
             <!-- Online Multiplayer Screen (Separate View) -->
@@ -598,6 +609,10 @@
                         <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Table</span>
                         <span id="cycleThemeVal" class="text-xs font-bold text-white">Green Felt</span>
                     </button>
+                    <button id="cycleReactionsBtn" type="button" class="flex flex-col items-start rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700/90 active:scale-[0.98] px-3 py-2 text-left transition">
+                        <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Reactions</span>
+                        <span id="cycleReactionsVal" class="text-xs font-bold text-emerald-300">On</span>
+                    </button>
                 </div>
 
                 <!-- Your Stats -->
@@ -644,12 +659,252 @@
         </div>
     </div>
 
+    <!-- Learn to Play Full-Screen Experience -->
+    <div id="learnModal" class="fixed inset-0 bg-zinc-950 z-[55] hidden flex flex-col text-slate-100">
+        <!-- Sticky Top Header -->
+        <div class="shrink-0 flex items-center justify-between px-4 py-3 bg-black/30 border-b border-white/10">
+            <div class="w-9"></div>
+            <h2 id="learnHeaderTitle" class="text-base font-extrabold text-white tracking-tight">Learn to Play</h2>
+            <button id="closeLearnBtn" type="button" aria-label="Exit Learn to Play" title="Exit Learn to Play"
+                class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-500/30 text-slate-200 hover:text-rose-200 font-bold flex items-center justify-center transition">
+                ✕
+            </button>
+        </div>
+
+        <!-- View 1: Vertically Scrollable Quick-Start Visual Guide -->
+        <div id="learnGuideView" class="flex-1 overflow-y-auto px-4 py-5">
+            <div class="max-w-md mx-auto space-y-4">
+                <!-- General Overview -->
+                <section class="bg-slate-900/90 border border-amber-400/25 rounded-2xl p-4 space-y-2">
+                    <h4 class="text-sm font-bold text-amber-300">The Big Picture</h4>
+                    <p class="text-xs text-slate-200 leading-relaxed">
+                        Pinochle is a trick-taking card game played with a 48-card deck containing two copies each of nine through ace across four suits. Typically played in pairs, each round starts with players bidding on their expected score, and the highest bidder names the trump suit. Teams score points by laying down specific card combinations ("melds") and by capturing high-value cards during trick-taking.
+                    </p>
+                </section>
+
+                <!-- 1. The Deck & Rank Order -->
+                <section class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-sm font-bold text-white">1. The Deck &amp; Rank Order</h4>
+                        <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">48 Cards</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Pinochle uses <strong class="text-white">two copies</strong> of 9, J, Q, K, 10, and A in every suit. Watch out—<strong class="text-amber-300">10 beats King!</strong>
+                    </p>
+                    <div class="flex items-center justify-between gap-1 pt-1">
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="inline-flex flex-col items-center justify-center bg-white border border-slate-300 rounded-md w-9 h-12 leading-none shadow-sm text-slate-900 font-extrabold text-xs"><span>9</span><span class="text-sm -mt-0.5">♠</span></span>
+                            <span class="text-[9px] text-slate-400">Low</span>
+                        </div>
+                        <span class="text-slate-500 text-xs font-bold">&lt;</span>
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="inline-flex flex-col items-center justify-center bg-white border border-slate-300 rounded-md w-9 h-12 leading-none shadow-sm text-slate-900 font-extrabold text-xs"><span>J</span><span class="text-sm -mt-0.5">♠</span></span>
+                            <span class="text-[9px] text-slate-400">&nbsp;</span>
+                        </div>
+                        <span class="text-slate-500 text-xs font-bold">&lt;</span>
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="inline-flex flex-col items-center justify-center bg-white border border-slate-300 rounded-md w-9 h-12 leading-none shadow-sm text-slate-900 font-extrabold text-xs"><span>Q</span><span class="text-sm -mt-0.5">♠</span></span>
+                            <span class="text-[9px] text-slate-400">&nbsp;</span>
+                        </div>
+                        <span class="text-slate-500 text-xs font-bold">&lt;</span>
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="inline-flex flex-col items-center justify-center bg-white border border-slate-300 rounded-md w-9 h-12 leading-none shadow-sm text-slate-900 font-extrabold text-xs"><span>K</span><span class="text-sm -mt-0.5">♠</span></span>
+                            <span class="text-[9px] text-amber-300 font-bold">1 pt</span>
+                        </div>
+                        <span class="text-slate-500 text-xs font-bold">&lt;</span>
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="inline-flex flex-col items-center justify-center bg-white border border-amber-400 rounded-md w-9 h-12 leading-none shadow-sm text-slate-900 font-extrabold text-xs"><span>10</span><span class="text-sm -mt-0.5">♠</span></span>
+                            <span class="text-[9px] text-amber-300 font-bold">1 pt</span>
+                        </div>
+                        <span class="text-slate-500 text-xs font-bold">&lt;</span>
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="inline-flex flex-col items-center justify-center bg-white border border-slate-300 rounded-md w-9 h-12 leading-none shadow-sm text-slate-900 font-extrabold text-xs"><span>A</span><span class="text-sm -mt-0.5">♠</span></span>
+                            <span class="text-[9px] text-amber-300 font-bold">1 pt</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. How a Hand Flows -->
+                <section class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 space-y-3">
+                    <h4 class="text-sm font-bold text-white">2. How a Hand Flows</h4>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2.5">
+                            <div class="text-amber-300 font-bold mb-0.5">① Bid</div>
+                            <p class="text-[11px] text-slate-300 leading-snug">Beat the highest bid or pass. Once everyone else passes, the highest bidder wins and declares trump.</p>
+                        </div>
+                        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2.5">
+                            <div class="text-amber-300 font-bold mb-0.5">② Trump &amp; Pass</div>
+                            <p class="text-[11px] text-slate-300 leading-snug">Winner picks trump, then swaps 4 cards with their partner.</p>
+                        </div>
+                        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2.5">
+                            <div class="text-amber-300 font-bold mb-0.5">③ Meld</div>
+                            <p class="text-[11px] text-slate-300 leading-snug">Score bonus points for card combos before playing tricks.</p>
+                        </div>
+                        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2.5">
+                            <div class="text-amber-300 font-bold mb-0.5">④ Play 12 Tricks</div>
+                            <p class="text-[11px] text-slate-300 leading-snug">Win tricks containing A, 10, K (+1 for the last trick).</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Meld Cheat Sheet -->
+                <section class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 space-y-2.5">
+                    <h4 class="text-sm font-bold text-white">3. Meld Cheat Sheet</h4>
+                    <div class="divide-y divide-white/10 text-xs">
+                        <div class="flex items-center justify-between py-2">
+                            <span class="text-slate-200 font-medium">9 of Trump</span>
+                            <span class="font-extrabold text-amber-300">+1</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2">
+                            <span class="text-slate-200 font-medium">Marriage <span class="text-slate-400">(K &amp; Q same suit)</span></span>
+                            <span class="font-extrabold text-amber-300">+2</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2">
+                            <span class="text-slate-200 font-medium">Royal Marriage <span class="text-slate-400">(K &amp; Q of trump)</span></span>
+                            <span class="font-extrabold text-amber-300">+4</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2">
+                            <span class="text-slate-200 font-medium">Pinochle <span class="text-slate-400">(Q♠ &amp; J♦)</span></span>
+                            <span class="font-extrabold text-amber-300">+4</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2">
+                            <span class="text-slate-200 font-medium">Double Pinochle <span class="text-slate-400">(2× Q♠ &amp; 2× J♦)</span></span>
+                            <span class="font-extrabold text-amber-300">+30</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2">
+                            <span class="text-slate-200 font-medium">Jacks Around <span class="text-slate-400">(all 4 suits)</span></span>
+                            <span class="font-extrabold text-amber-300">+4</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2">
+                            <span class="text-slate-200 font-medium">Queens Around <span class="text-slate-400">(all 4 suits)</span></span>
+                            <span class="font-extrabold text-amber-300">+6</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2">
+                            <span class="text-slate-200 font-medium">Kings Around <span class="text-slate-400">(all 4 suits)</span></span>
+                            <span class="font-extrabold text-amber-300">+8</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2">
+                            <span class="text-slate-200 font-medium">Aces Around <span class="text-slate-400">(all 4 suits)</span></span>
+                            <span class="font-extrabold text-amber-300">+10</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2">
+                            <span class="text-slate-200 font-medium">Run <span class="text-slate-400">(J-Q-K-10-A of trump)</span></span>
+                            <span class="font-extrabold text-amber-300">+15</span>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-amber-200/90 pt-1">
+                        Tip: For double of any <strong>Around</strong> or a <strong>Run</strong>, just add a zero (e.g., Double Run = +150).
+                    </p>
+                </section>
+
+                <!-- 4. Trick Rules & Points -->
+                <section class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 space-y-2.5">
+                    <h4 class="text-sm font-bold text-white">4. Trick Rules &amp; Winning</h4>
+                    <ul class="space-y-1.5 text-xs text-slate-300 list-disc list-inside leading-relaxed">
+                        <li><strong class="text-white">Follow suit</strong> if you can.</li>
+                        <li><strong class="text-white">Beat the highest card</strong> on the table if able.</li>
+                        <li>If void in the led suit, you <strong class="text-white">must play trump</strong> if you have one.</li>
+                        <li>Each <strong class="text-amber-300">A, 10, and K</strong> is worth <strong>1 pt</strong> (+1 for the last trick = 25 pts total).</li>
+                        <li>First team to <strong class="text-emerald-300">150 points</strong> wins the game!</li>
+                    </ul>
+                </section>
+
+                <!-- 5. Scoring & Going Set -->
+                <section class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 space-y-2.5">
+                    <h4 class="text-sm font-bold text-white">5. Scoring &amp; Going Set</h4>
+                    <ul class="space-y-1.5 text-xs text-slate-300 list-disc list-inside leading-relaxed">
+                        <li><strong class="text-white">Hand total:</strong> Each team adds their <strong>meld + trick points</strong> together. (You must win at least <strong>1 trick</strong> to keep your meld.)</li>
+                        <li><strong class="text-emerald-300">Making the bid:</strong> If the bidding team reaches or beats their bid, they <strong>add</strong> their full hand total to their score.</li>
+                        <li><strong class="text-rose-300">Going set:</strong> If the bidding team falls short of their bid, they keep <strong>0 points</strong> from the hand and <strong>lose their bid amount</strong> (e.g., bid 25 → −25).</li>
+                        <li><strong class="text-white">Defenders:</strong> The non-bidding team always keeps the meld and trick points they earned.</li>
+                    </ul>
+                </section>
+
+                <!-- Fun Fact -->
+                <section class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 space-y-1.5">
+                    <h4 class="text-sm font-bold text-amber-300">🤓 Fun Fact</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Pinochle's name means "eyeglasses." The word pinochle comes from the German <em>Binokel</em> and the French <em>binocle</em>, which means "pince-nez" or "binoculars" (literally "two eyes").
+                    </p>
+                </section>
+            </div>
+        </div>
+
+        <!-- View 2: Interactive Beginner Scenarios Quiz -->
+        <div id="learnQuizView" class="hidden flex-1 overflow-y-auto px-4 py-5">
+            <div id="learnQuizContent" class="max-w-md mx-auto space-y-4"></div>
+        </div>
+
+        <!-- View 3: Play Advisor Introduction -->
+        <div id="learnAdvisorView" class="hidden flex-1 overflow-y-auto px-4 py-5">
+            <div class="max-w-md mx-auto space-y-4">
+                <section class="bg-slate-900/90 border border-amber-400/25 rounded-2xl p-5 space-y-2.5 text-center">
+                    <div class="flex flex-col items-center gap-2">
+                        <div class="w-14 h-14 rounded-full bg-amber-500 text-slate-950 font-black text-3xl border-2 border-amber-200 shadow-2xl flex items-center justify-center advisor-bounce">
+                            !
+                        </div>
+                    </div>
+                    <h4 class="text-base font-extrabold text-white">You're ready to play! (with some help)</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Next, you'll jump into a real game. While you play, you'll have help from the <strong class="text-amber-300">Play Advisor</strong>—the amber <strong class="text-amber-300">!</strong> button in the bottom-right corner.
+                    </p>
+                </section>
+
+                <section class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 space-y-2">
+                    <ul class="space-y-1.5 text-xs text-slate-300 leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <span class="text-amber-300 font-bold shrink-0">•</span>
+                            <span><strong class="text-white">Tap anytime</strong> for a quick tip on your next move.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-amber-300 font-bold shrink-0">•</span>
+                            <span><strong class="text-white">Mistake alerts:</strong> It bounces for 4 seconds after a suboptimal play.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-amber-300 font-bold shrink-0">•</span>
+                            <span><strong class="text-white">Toggle in Settings (⚙️):</strong> Turn <strong class="text-amber-300">Advisor</strong> On or Off anytime.</span>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+        <!-- Sticky Bottom Footer with Next / Back Button -->
+        <div id="learnFooterBar" class="shrink-0 px-4 py-3 bg-black/30 border-t border-white/10">
+            <div class="max-w-md mx-auto flex gap-2">
+                <button id="learnBackBtn" type="button"
+                    class="hidden flex-1 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-3 rounded-xl text-sm transition">
+                    ← Back
+                </button>
+                <button id="learnNextBtn" type="button"
+                    class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold py-3 rounded-xl text-sm transition">
+                    Take the Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learn Exit Confirmation Modal -->
+    <div id="learnExitConfirmModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[65] hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-xs p-5 shadow-2xl text-slate-100 text-center">
+            <h2 class="text-lg font-extrabold text-white mb-2">Exit Learn to Play?</h2>
+            <p class="text-xs text-slate-400 mb-4">Return to the main menu?</p>
+            <div class="flex gap-2">
+                <button id="cancelLearnExitBtn" type="button" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-sm transition">Stay</button>
+                <button id="confirmLearnExitBtn" type="button" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded-xl text-sm transition">Exit</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Running Game History Modal -->
     <div id="historyModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-lg p-5 shadow-2xl text-slate-100 max-h-[85vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
                 <h2 class="text-lg font-extrabold text-amber-400">Game History</h2>
-                <button id="closeHistoryBtn" class="text-slate-400 hover:text-white text-sm bg-slate-800 px-2.5 py-1 rounded-lg">Close</button>
+                <button id="closeHistoryBtn" type="button" aria-label="Close" title="Close"
+                    class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold transition">
+                    ✕
+                </button>
             </div>
             <div id="historyContent" class="overflow-y-auto space-y-2.5 pr-1 flex-1 text-xs"></div>
             <div id="historyRunningTotal" class="mt-3 pt-3 border-t border-white/10"></div>
@@ -664,7 +919,10 @@
                     <h2 class="text-lg font-extrabold text-amber-400">Your Cards (Grouped by Suit)</h2>
                     <p id="zoomHandHint" class="text-xs text-slate-400">Tap any highlighted card to play it when it's your turn.</p>
                 </div>
-                <button id="closeZoomHandBtn" class="text-slate-300 hover:text-white text-xs font-semibold bg-slate-800 px-3 py-1.5 rounded-xl">Close</button>
+                <button id="closeZoomHandBtn" type="button" aria-label="Close" title="Close"
+                    class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold transition shrink-0">
+                    ✕
+                </button>
             </div>
             <div id="zoomHandContent" class="overflow-y-auto space-y-3 flex-1 py-1"></div>
         </div>
@@ -686,9 +944,12 @@
             <div class="flex items-center justify-between mb-2">
                 <h2 class="text-base font-extrabold text-amber-400 flex items-center gap-2">
                     <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 inline-flex items-center justify-center text-xs font-black">!</span>
-                    <span>Quick Tip</span>
+                    <span>Advisor Tip</span>
                 </h2>
-                <button id="closeHintBtn" type="button" class="text-slate-400 hover:text-white text-xs bg-slate-800 px-2.5 py-1 rounded-lg">Close</button>
+                <button id="closeHintBtn" type="button" aria-label="Close" title="Close"
+                    class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold transition">
+                    ✕
+                </button>
             </div>
             <p id="hintText" class="text-xs text-slate-200 leading-relaxed"></p>
         </div>
@@ -699,14 +960,17 @@
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-sm p-5 shadow-2xl text-slate-100 max-h-[82vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
                 <h2 class="text-base font-extrabold text-amber-400">Hand Review</h2>
-                <button id="closeAdvisorReviewBtn" type="button" class="text-slate-400 hover:text-white text-xs bg-slate-800 px-2.5 py-1 rounded-lg">Close</button>
+                <button id="closeAdvisorReviewBtn" type="button" aria-label="Close" title="Close"
+                    class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold transition">
+                    ✕
+                </button>
             </div>
             <div id="advisorReviewContent" class="overflow-y-auto space-y-2 text-xs text-slate-200 pr-1 flex-1"></div>
         </div>
     </div>
 
     <!-- Floating Live Reaction Button (Bottom-Left) -->
-    <div id="reactionContainer" class="fixed bottom-4 left-4 z-[80] flex flex-col items-start gap-2" style="position: fixed; bottom: 16px; left: 16px; z-index: 80;">
+    <div id="reactionContainer" class="hidden fixed bottom-4 left-4 z-[80] flex flex-col items-start gap-2" style="position: fixed; bottom: 16px; left: 16px; z-index: 80;">
         <div id="reactionPicker" class="hidden bg-slate-900/95 backdrop-blur-md border border-white/20 rounded-full p-1.5 shadow-2xl flex items-center gap-1">
             <button type="button" data-emoji="❤️" class="reaction-option w-10 h-10 rounded-full hover:bg-white/15 active:scale-90 flex items-center justify-center text-xl transition" aria-label="Heart">❤️</button>
             <button type="button" data-emoji="😂" class="reaction-option w-10 h-10 rounded-full hover:bg-white/15 active:scale-90 flex items-center justify-center text-xl transition" aria-label="Laughing">😂</button>
@@ -762,14 +1026,35 @@
         let currentReactionEmoji = '❤️';
         let lastSeenReactionId = 0;
 
-        let settings = {
+        const SETTINGS_STORAGE_KEY = 'pinochle_settings_v1';
+        const DEFAULT_SETTINGS = {
             speed: 'normal',
             handView: 'grouped',
             playAdvisor: true,
             difficulty: 'hard',
             haptics: true,
-            tableTheme: 'felt'
+            tableTheme: 'felt',
+            liveReactions: true
         };
+
+        function loadSettings() {
+            try {
+                const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return { ...DEFAULT_SETTINGS, ...parsed };
+                }
+            } catch (e) {}
+            return { ...DEFAULT_SETTINGS };
+        }
+
+        function saveSettings() {
+            try {
+                localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+            } catch (e) {}
+        }
+
+        let settings = loadSettings();
 
         const STATS_STORAGE_KEY = 'pinochle_user_stats_v1';
         const BADGE_DEFS = [
@@ -901,6 +1186,7 @@
                 trump: null,
                 melds: [0, 0, 0, 0],
                 meldDetails: ['', '', '', ''],
+                meldCombos: [[], [], [], []],
                 meldSubmitted: [false, false, false, false],
                 trick: [],
                 trickLeader: 1,
@@ -1138,8 +1424,6 @@
         }
 
         // Strategic AI 4-card passing logic
-        // Partner -> Bidder: Pass trump (esp. A/10/K/Q/J), off-suit Aces, Pinochle pieces (Q♠/J♦), and cards that complete runs/marriages.
-        // Bidder -> Partner: Keep trump & strong Aces/melds; pass back low non-trump non-counters, creating voids in weak suits.
         function chooseAIPassCards(seat, isPartnerToBidder) {
             const hand = state.hands[seat];
             const trump = state.trump;
@@ -1151,7 +1435,6 @@
                 const suitCount = hand.filter(c => c.suit === card.suit).length;
 
                 if (isPartnerToBidder) {
-                    // Higher score = BETTER to pass to the winning bidder
                     if (isTrump) score += 40 + RANK_VALUE[card.rank] * 6;
                     if (card.rank === 'A') score += 28;
                     if (card.rank === '10') score += 16;
@@ -1159,17 +1442,16 @@
                     if (isPinochlePiece) score += 14;
                     if (!isTrump && card.rank === '9') score -= 12;
                 } else {
-                    // Bidder passing back: higher score = BETTER to give back to partner (keep best cards)
                     if (!isTrump) score += 25;
-                    else score -= 50; // Keep trump
+                    else score -= 50;
                     if (card.rank === '9') score += 22;
                     else if (card.rank === 'J') score += 16;
                     else if (card.rank === 'Q') score += 10;
                     else if (card.rank === 'K') score += 4;
                     else if (card.rank === '10') score -= 6;
-                    else if (card.rank === 'A') score -= 24; // Keep off-suit Aces
+                    else if (card.rank === 'A') score -= 24;
                     if (isPinochlePiece) score -= 12;
-                    if (!isTrump && suitCount <= 2) score += 8; // Reward creating a void
+                    if (!isTrump && suitCount <= 2) score += 8;
                 }
                 return { id: card.id, score };
             });
@@ -1194,7 +1476,6 @@
             }
             for (let p = 0; p < 4; p++) sortHand(state.hands[p]);
 
-            // Start with a dealing animation, then move to bidding (first bidder is left of dealer, clockwise)
             state.phase = 'dealing';
             state.highBid = 15;
             state.highBidder = (state.dealer + 1) % 4;
@@ -1250,11 +1531,11 @@
             };
 
             const origin = getSeatCenter(dealerSeat);
-            const totalCards = 16; // Extended dealing animation (4 rounds around the table)
+            const totalCards = 16;
             const stagger = 95;
 
             for (let i = 0; i < totalCards; i++) {
-                const targetSeat = (dealerSeat + 1 + i) % 4; // Clockwise starting left of dealer
+                const targetSeat = (dealerSeat + 1 + i) % 4;
                 const target = getSeatCenter(targetSeat);
 
                 setTimeout(() => {
@@ -1267,7 +1548,6 @@
                     card.style.transform = `translate(0, 0) scale(1) rotate(${startRot}deg)`;
                     layer.appendChild(card);
 
-                    // Force layout reflow so the browser registers the starting position before animating
                     card.getBoundingClientRect();
 
                     const dx = target.x - origin.x + (Math.random() * 14 - 7);
@@ -1275,7 +1555,6 @@
                     const endRot = (Math.random() * 20 - 10).toFixed(1);
                     card.style.transform = `translate(${dx}px, ${dy}px) scale(0.92) rotate(${endRot}deg)`;
 
-                    // Keep the card fully opaque in flight, then fade out on arrival
                     setTimeout(() => {
                         card.style.opacity = '0';
                     }, 420);
@@ -1284,13 +1563,16 @@
                 }, i * stagger);
             }
 
-            setTimeout(onComplete, totalCards * stagger + 660);
+            if (dealTimer) clearTimeout(dealTimer);
+            dealTimer = setTimeout(() => {
+                dealTimer = null;
+                onComplete();
+            }, totalCards * stagger + 660);
         }
 
         function submitBid(seat, amount) {
             if (state.phase !== 'bidding' || state.turn !== seat) return;
 
-            // Analyze human bid for suboptimal decisions before updating state
             if (seat === mySeat) {
                 if (!handAdvisorStats.bidMistakeCounted) {
                     handAdvisorStats.totalDecisions += 1;
@@ -1317,7 +1599,6 @@
                 state.lastBid[seat] = `Bid ${amount}`;
             }
             if (seat === mySeat) triggerHaptic(10);
-            // Hide the speech bubble after 2 seconds
             const speechText = state.bidSpeech[seat];
             setTimeout(() => {
                 if (state.phase === 'bidding' && state.bidSpeech[seat] === speechText) {
@@ -1370,7 +1651,6 @@
                 return;
             }
 
-            // Analyze human pass for suboptimal decisions before mutating the hand
             if (fromSeat === mySeat && (state.phase === 'passingToBidder' || state.phase === 'passingBack')) {
                 handAdvisorStats.totalDecisions += 1;
                 const isPartnerToBidder = state.phase === 'passingToBidder';
@@ -1399,7 +1679,6 @@
                 pushState();
                 maybeTriggerAI();
             } else if (state.phase === 'passingBack') {
-                // Transition to manual melding for humans, automatic for AI
                 state.phase = 'meld';
                 state.melds = [0, 0, 0, 0];
                 state.meldDetails = ['', '', '', ''];
@@ -1433,7 +1712,6 @@
             state.meldSubmitted[seat] = true;
             state.message = `${state.seats[seat].name} declared ${state.melds[seat]} meld pts!`;
             if (seat === mySeat) triggerHaptic([12, 30, 12]);
-            // Celebrate big melds with cascading confetti and check Double Pinochle badge
             if (seat === mySeat) {
                 const hasAcesAround = chosen.some(o => o.label.includes('Aces Around'));
                 const hasRun = chosen.some(o => o.label.includes('Run'));
@@ -1506,7 +1784,6 @@
                 ? 'gameOver'
                 : 'roundEnd';
 
-            // Update lifetime stats
             userStats.totalHands += 1;
             if (state.phase === 'gameOver') {
                 userStats.totalGames += 1;
@@ -1524,7 +1801,6 @@
             pushState();
         }
 
-        // Legal card check (Follow suit -> Must head if able -> Must trump if void -> Else any card)
         function getLegalCards(seat) {
             const hand = state.hands[seat] || [];
             if (state.trick.length === 0) return hand;
@@ -1542,7 +1818,6 @@
                 return followCards;
             }
 
-            // Void in lead suit -> must play trump if held
             const trumpCards = hand.filter(c => c.suit === state.trump);
             if (trumpCards.length > 0) {
                 if (winCard.suit === state.trump) {
@@ -1581,7 +1856,6 @@
                 return;
             }
 
-            // Analyze human play for suboptimal moves before mutating the trick
             if (seat === mySeat && legal.length > 1) {
                 handAdvisorStats.totalDecisions += 1;
                 const tip = evaluateSuboptimalPlay(seat, card, legal);
@@ -1604,7 +1878,6 @@
                 pushState();
                 maybeTriggerAI();
             } else {
-                // Trick complete
                 const winnerObj = getCurrentTrickWinner();
                 const winSeat = winnerObj.seat;
                 const winTeam = SEAT_TEAMS[winSeat];
@@ -1696,7 +1969,6 @@
                 ? 'gameOver'
                 : 'roundEnd';
 
-            // Update lifetime stats & badges
             const myTeam = SEAT_TEAMS[mySeat];
             const oppTeam = 1 - myTeam;
             const myHandPts = delta[myTeam];
@@ -1740,6 +2012,7 @@
         let aiTimer = null;
         let aiTimerKey = '';
         let trickTimer = null;
+        let dealTimer = null;
         function maybeTriggerAI() {
             const activeSeat = state.turn;
             if (!state.seats[activeSeat] || !state.seats[activeSeat].isAI) {
@@ -1748,39 +2021,20 @@
             }
             if (mode === 'online' && !isHost) return;
 
-            const currentKey = `${state.phase}:${state.turn}:${state.highBid}:${state.trick.length}:${state.hands[activeSeat]?.length || 0}`;
-            if (aiTimer && aiTimerKey === currentKey) return;
-            if (aiTimer) clearTimeout(aiTimer);
-            aiTimerKey = currentKey;
-
             const baseBidDelay = SPEED_PRESETS[settings.speed]?.bid || 1500;
             const baseAiDelay = SPEED_PRESETS[settings.speed]?.ai || 750;
             let delay = baseAiDelay;
             if (state.phase === 'bidding') {
                 delay = baseBidDelay;
-            } else if (state.phase === 'trump') {
-                // Give extra time to see who won the bid and for how much before trump is chosen
-                delay = Math.max(2200, baseBidDelay * 1.6);
-            } else if (state.phase === 'passingToBidder') {
-                // Give extra time to see the chosen trump suit before cards are passed
+            } else if (state.phase === 'trump' || state.phase === 'passingToBidder') {
                 delay = Math.max(2200, baseBidDelay * 1.6);
             }
 
+            if (aiTimer) clearTimeout(aiTimer);
             aiTimer = setTimeout(() => {
                 aiTimer = null;
-                aiTimerKey = '';
                 if (!state.seats[state.turn]?.isAI) return;
                 if (state.phase === 'bidding') {
-                    if (state.passed[state.turn]) {
-                        let next = (state.turn + 1) % 4;
-                        let guard = 0;
-                        while (state.passed[next] && guard < 4) { next = (next + 1) % 4; guard++; }
-                        state.turn = next;
-                        renderAll();
-                        pushState();
-                        maybeTriggerAI();
-                        return;
-                    }
                     const best = evaluateAIBidStrength(state.turn);
                     const nextBid = state.highBid + 1;
                     const partnerHasBid = SEAT_TEAMS[state.highBidder] === SEAT_TEAMS[state.turn] && state.highBidder !== state.turn;
@@ -1834,22 +2088,39 @@
 
         function evaluateAIBidStrength(seat) {
             const hand = state.hands[seat] || [];
-            let bestSuit = 'spades';
-            let maxBid = 0;
+            let best = { bestSuit: 'spades', maxBid: 0, meldPts: 0, trickEstimate: 0, partnerHelp: 5, trumpCount: 0, offAces: 0 };
 
             for (const suit of SUITS) {
                 const meldPts = calculateMeld(hand, suit).points;
                 const trumpCards = hand.filter(c => c.suit === suit);
+                const trumpCount = trumpCards.length;
+                const trumpAces = trumpCards.filter(c => c.rank === 'A').length;
+                const trump10s = trumpCards.filter(c => c.rank === '10').length;
+                const trumpKs = trumpCards.filter(c => c.rank === 'K').length;
+                const trumpLow = trumpCards.filter(c => c.rank === 'Q' || c.rank === 'J' || c.rank === '9').length;
+
                 const offAces = hand.filter(c => c.suit !== suit && c.rank === 'A').length;
-                const trickEstimate = Math.min(20, trumpCards.length * 2.2 + offAces * 2.5 + 3);
+                let protected10s = 0;
+                for (const s of SUITS) {
+                    if (s === suit) continue;
+                    const sCards = hand.filter(c => c.suit === s);
+                    if (sCards.some(c => c.rank === 'A')) {
+                        protected10s += sCards.filter(c => c.rank === '10').length;
+                    }
+                }
+
+                // Weight trump quality + length control + off-suit Aces / protected 10s, capped to realistic 25-pt pool
+                const trumpPower = trumpAces * 2.6 + trump10s * 1.8 + trumpKs * 1.2 + trumpLow * 0.7;
+                const lengthBonus = Math.max(0, trumpCount - 3) * 1.4;
+                const trickEstimate = Math.min(22, Math.round(trumpPower + lengthBonus + offAces * 2.4 + protected10s * 1.0));
                 const partnerHelp = 7;
-                const total = Math.min(55, Math.floor(meldPts + trickEstimate + partnerHelp));
-                if (total > maxBid) {
-                    maxBid = total;
-                    bestSuit = suit;
+                const total = Math.floor(meldPts + trickEstimate + partnerHelp);
+
+                if (total > best.maxBid) {
+                    best = { bestSuit: suit, maxBid: total, meldPts, trickEstimate, partnerHelp, trumpCount, offAces };
                 }
             }
-            return { bestSuit, maxBid };
+            return best;
         }
 
         // ============================================================
@@ -1915,16 +2186,14 @@
         }
 
         function renderAll() {
-            // Top scores & strip
             const scoreAEl = document.getElementById('scoreTeamA');
             const scoreBEl = document.getElementById('scoreTeamB');
             if (scoreAEl) scoreAEl.textContent = state.scores[0];
             if (scoreBEl) scoreBEl.textContent = state.scores[1];
             document.getElementById('currentBidDisplay').textContent = state.phase === 'lobby' ? '—' : `${state.highBid} (${state.seats[state.highBidder]?.name || ''})`;
-            document.getElementById('trumpDisplay').textContent = state.trump ? SUIT_SYMBOLS[state.trump] : '—';
+            document.getElementById('trumpDisplay').textContent = state.trump ? `${SUIT_SYMBOLS[state.trump]} ${state.trump.toUpperCase()}` : '—';
             document.getElementById('phaseDisplay').textContent = state.phase;
 
-            // Show subtle trump suit watermark in the center of the table
             const trumpWatermark = document.getElementById('tableTrumpWatermark');
             if (trumpWatermark) {
                 if (state.trump && state.phase !== 'lobby' && state.phase !== 'dealing' && state.phase !== 'bidding') {
@@ -1936,7 +2205,6 @@
                 }
             }
 
-            // Seat mapping relative to mySeat (bottom = mySeat, left = +1, top = +2, right = +3)
             const seatMap = [
                 { pos: 'Bottom', idx: mySeat },
                 { pos: 'Left',   idx: (mySeat + 1) % 4 },
@@ -1960,7 +2228,7 @@
                 if (nm) {
                     const isDealer = state.dealer === idx && state.phase !== 'lobby';
                     nm.className = `inline-flex items-center justify-center gap-1 font-semibold ${isTeamA ? 'text-blue-200' : 'text-red-200'} max-w-full`;
-                    nm.innerHTML = `<span class="truncate max-w-[56px]">${s.name}</span>${s.isAI ? '<span class="shrink-0 text-[9px] bg-black/35 text-slate-300 px-1 rounded">AI</span>' : ''}${isDealer ? '<span class="shrink-0 text-[9px] bg-amber-400 text-slate-950 font-extrabold px-1 rounded" title="Dealer">D</span>' : ''}`;
+                    nm.innerHTML = `<span class="truncate max-w-[56px]">${s.name}</span>${s.isAI ? '<span class="shrink-0 text-[9px] bg-black/35 text-amber-300 px-1 rounded">AI</span>' : ''}${isDealer ? '<span class="shrink-0 text-[9px] bg-amber-400 text-slate-950 font-extrabold px-1 rounded" title="Dealer">D</span>' : ''}`;
                 }
 
                 const info = document.getElementById(`seat${pos}Info`);
@@ -1969,10 +2237,10 @@
                         const latest = state.lastBid ? state.lastBid[idx] : '';
                         if (state.passed[idx]) {
                             info.textContent = 'Passed';
-                            info.className = 'seat-info-slot text-slate-400 text-[10px] font-medium';
+                            info.className = 'seat-info-slot text-slate-400/80 text-[10px] font-medium';
                         } else if (latest) {
                             info.textContent = latest;
-                            info.className = 'seat-info-slot text-slate-200 text-[10px] font-medium';
+                            info.className = 'seat-info-slot text-amber-200/80 text-[10px] font-medium';
                         } else {
                             info.innerHTML = '&nbsp;';
                             info.className = 'seat-info-slot text-[10px] font-medium';
@@ -1984,7 +2252,6 @@
                 }
             });
 
-            // Trick piles next to Team A collector (seat 0) and Team B collector (seat 1)
             ['Bottom', 'Left', 'Top', 'Right'].forEach(p => renderTrickPile(`pile${p}`, 0));
             const teamACollectorPos = seatMap.find(m => m.idx === 0)?.pos;
             const teamBCollectorPos = seatMap.find(m => m.idx === 1)?.pos;
@@ -2003,19 +2270,20 @@
                 const slot = document.getElementById(`trick${p}`);
                 if (slot) slot.innerHTML = '';
             });
-            const leadingTrickEntry = (settings.playAdvisor && state.trick.length > 0) ? getCurrentTrickWinner() : null;
+            const winningTrickCardId = (settings.playAdvisor && state.trick.length > 0)
+                ? getCurrentTrickWinner().card.id
+                : null;
             state.trick.forEach(({ seat, card }) => {
                 const m = seatMap.find(x => x.idx === seat);
                 if (!m) return;
                 const slot = document.getElementById(`trick${m.pos}`);
                 if (!slot) return;
                 const animClass = (card.id === lastAnimatedCardId) ? `trick-card-${m.pos.toLowerCase()}` : '';
-                const glowClass = (leadingTrickEntry && leadingTrickEntry.card.id === card.id) ? 'trick-winner-glow' : '';
+                const glowClass = (card.id === winningTrickCardId) ? 'trick-winner-glow' : '';
                 slot.innerHTML = createCardHTML(card, false, false, `${animClass} ${glowClass}`.trim());
             });
             lastAnimatedCardId = null;
 
-            // Meld Showcase Overlay
             const meldBox = document.getElementById('meldShowcase');
             if (state.phase === 'meld') {
                 meldBox.classList.remove('hidden');
@@ -2024,7 +2292,6 @@
                 meldBox.classList.add('hidden');
             }
 
-            // Summary / Game Over Modal
             const summaryModal = document.getElementById('summaryModal');
             if (state.phase === 'roundEnd' || state.phase === 'gameOver') {
                 const s = state.lastSummary;
@@ -2099,7 +2366,6 @@
                 summaryModal.classList.add('hidden');
             }
 
-            // Action panel (Bidding, Trump, Passing)
             const actionPanel = document.getElementById('actionPanel');
             actionPanel.innerHTML = '';
             const isMyTurn = state.turn === mySeat;
@@ -2107,7 +2373,7 @@
             if (state.phase === 'bidding' && isMyTurn) {
                 const minBid = state.highBid + 1;
                 actionPanel.innerHTML = `
-                    <button id="bidPassBtn" class="bg-slate-800 hover:bg-slate-700 border border-white/25 text-white font-bold px-4 py-2 rounded-xl text-xs shadow-md transition">Pass</button>
+                    <button id="bidPassBtn" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-4 py-2 rounded-xl text-xs">Pass</button>
                     <button data-bid="${minBid}" class="bid-btn bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs">Bid ${minBid}</button>
                     <button data-bid="${minBid + 1}" class="bid-btn bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs">Bid ${minBid + 1}</button>
                     <button data-bid="${minBid + 4}" class="bid-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-xl text-xs">Bid ${minBid + 4}</button>
@@ -2128,7 +2394,7 @@
             } else if ((state.phase === 'passingToBidder' || state.phase === 'passingBack') && isMyTurn) {
                 actionPanel.innerHTML = `
                     <button id="confirmPassBtn" ${selectedPassCardIds.length === 4 ? '' : 'disabled'}
-                        class="bg-sky-500 disabled:bg-slate-800 disabled:border disabled:border-white/20 disabled:text-slate-300 hover:bg-sky-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs shadow-md transition">
+                        class="bg-sky-500 disabled:bg-slate-700 disabled:text-slate-400 hover:bg-sky-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition">
                         Pass Selected (${selectedPassCardIds.length}/4)
                     </button>
                 `;
@@ -2138,7 +2404,6 @@
                 }
             }
 
-            // Render Player Hand (Grouped or Condensed)
             const handEl = document.getElementById('playerHand');
             const viewGroupedBtn = document.getElementById('viewGroupedBtn');
             const viewCondensedBtn = document.getElementById('viewCondensedBtn');
@@ -2186,7 +2451,6 @@
                     }).join('');
                 }
 
-                // Spread cards evenly across the full horizontal width of the container
                 const fanContainer = handEl.classList.contains('hand-fan') ? handEl : handEl.querySelector('.hand-fan');
                 if (fanContainer) {
                     const fanCards = fanContainer.querySelectorAll('.playing-card');
@@ -2232,6 +2496,8 @@
                     }
                 });
             });
+
+            updateAdvisorButtonVisibility();
         }
 
         function spawnFloatingReaction(emoji, seatIdx = null) {
@@ -2264,6 +2530,7 @@
         }
 
         function triggerAITrickReactions(winSeat, winTeam) {
+            if (!settings.liveReactions) return;
             state.seats.forEach((s, idx) => {
                 if (!s.isAI) return;
                 let emoji = null;
@@ -2374,7 +2641,6 @@
             const teamAMeld = state.melds[0] + state.melds[2];
             const teamBMeld = state.melds[1] + state.melds[3];
 
-            // Ensure any AI seats are always counted as submitted so the game never gets stuck
             if (!Array.isArray(state.meldCombos)) state.meldCombos = [[], [], [], []];
             state.seats.forEach((s, idx) => {
                 if (s.isAI && !state.meldSubmitted[idx]) {
@@ -2553,13 +2819,11 @@
                 `;
                 btn.onclick = async () => {
                     if (!user) return;
-                    // Release old seat
                     state.seats.forEach((seat, idx) => {
                         if (seat.uid === user.uid) {
                             state.seats[idx] = { name: AI_NAMES[idx], isAI: true, uid: null, team: SEAT_TEAMS[idx] };
                         }
                     });
-                    // Claim new seat
                     state.seats[i] = {
                         name: myName,
                         isAI: false,
@@ -2599,6 +2863,7 @@
             setVal('cycleDifficultyVal', diffLabels[settings.difficulty] || 'Hard');
             setVal('cycleHapticsVal', settings.haptics ? 'On' : 'Off', `text-xs font-bold ${settings.haptics ? 'text-emerald-300' : 'text-slate-400'}`);
             setVal('cycleThemeVal', themeLabels[settings.tableTheme] || 'Green Felt');
+            setVal('cycleReactionsVal', settings.liveReactions ? 'On' : 'Off', `text-xs font-bold ${settings.liveReactions ? 'text-emerald-300' : 'text-slate-400'}`);
             applyTableTheme();
         }
 
@@ -2625,7 +2890,6 @@
             const suitSym = SUIT_SYMBOLS[bestSuit];
 
             if (amount === 'pass') {
-                // Passing when you have a clearly strong hand and could safely outbid
                 const nextBid = state.highBid + 1;
                 if (!partnerHasBid && maxBid >= nextBid + 4) {
                     return `With ${bestMeld} meld in ${suitSym}, ${trumpCount} trumps, and ${offAces} off-suit Ace${offAces === 1 ? '' : 's'}, your hand can typically support bidding up to ~${maxBid} instead of passing.`;
@@ -2636,17 +2900,14 @@
                 return null;
             }
 
-            // Overbidding beyond what meld + tricks + typical partner help can support
             if (amount >= maxBid + 4) {
                 return `Bidding ${amount} is aggressive for this hand. With ${bestMeld} meld in ${suitSym} and ${trumpCount} trumps, your safe ceiling is closer to ${maxBid} (even factoring in partner help).`;
             }
 
-            // Bidding over your own partner without a clear advantage
             if (partnerHasBid && amount <= maxBid + 1 && maxBid < state.highBid + 3) {
                 return `Your partner already had the high bid at ${state.highBid}. Generally avoid outbidding your partner unless your hand is clearly stronger in trump and meld.`;
             }
 
-            // Jump-bidding when a smaller increment would keep room to maneuver
             if (amount >= state.highBid + 4 && amount > maxBid) {
                 return `A jump bid to ${amount} leaves little margin for error. Stepping up slowly (e.g., ${state.highBid + 1}) gives you flexibility while you gauge your partner's and opponents' hands.`;
             }
@@ -2664,28 +2925,24 @@
             const isPinochlePiece = (c) => (c.suit === 'spades' && c.rank === 'Q') || (c.suit === 'diamonds' && c.rank === 'J');
 
             if (isPartnerToBidder) {
-                // 1) Kept non-9 trumps while passing weak non-trump, non-Ace cards
                 const keptNon9Trump = kept.filter(c => isTrump(c) && c.rank !== '9');
                 const passedWeakNonTrump = passed.filter(c => !isTrump(c) && c.rank !== 'A' && !isPinochlePiece(c));
                 if (keptNon9Trump.length > 0 && passedWeakNonTrump.length > 0) {
                     return `When passing to the bidder, prioritize non-9 trumps like ${cardLabel(keptNon9Trump[0])} instead of ${cardLabel(passedWeakNonTrump[0])} to help complete a run and strengthen their trump suit.`;
                 }
 
-                // 2) Passed a 9 of trump while keeping a stronger trump or off-suit Ace
                 const passedTrump9 = passed.find(c => isTrump(c) && c.rank === '9');
                 const keptBetter = kept.find(c => (isTrump(c) && c.rank !== '9') || (!isTrump(c) && c.rank === 'A'));
                 if (passedTrump9 && keptBetter) {
                     return `A 9 of trump (${cardLabel(passedTrump9)}) melds just as well in your own hand. Sending ${cardLabel(keptBetter)} instead is usually stronger.`;
                 }
 
-                // 3) Passed weak non-trumps while keeping off-suit Aces
                 const keptOffAce = kept.find(c => !isTrump(c) && c.rank === 'A');
                 const passedJunk = passed.find(c => !isTrump(c) && c.rank !== 'A' && c.rank !== '10' && !isPinochlePiece(c));
                 if (keptOffAce && passedJunk) {
                     return `Passing your off-suit Ace (${cardLabel(keptOffAce)}) helps the bidder control tricks and chase Aces Around—better than sending ${cardLabel(passedJunk)}.`;
                 }
 
-                // 4) When Spades or Diamonds is trump, consider passing the matching Pinochle leg
                 if (trump === 'spades' || trump === 'diamonds') {
                     const neededLeg = kept.find(c =>
                         (trump === 'spades' && c.suit === 'diamonds' && c.rank === 'J') ||
@@ -2697,28 +2954,23 @@
                 }
                 return null;
             } else {
-                // Declarer passing back to partner
-                // 1) Sending back non-9 trump when non-trump cards are available
                 const passedNon9Trump = passed.find(c => isTrump(c) && c.rank !== '9');
                 const keptNonTrumpLoser = kept.find(c => !isTrump(c) && c.rank !== 'A');
                 if (passedNon9Trump && keptNonTrumpLoser) {
                     return `Avoid sending back trump like ${cardLabel(passedNon9Trump)}. Send a non-trump card such as ${cardLabel(keptNonTrumpLoser)} instead so you keep control.`;
                 }
 
-                // 2) Sending back an off-suit Ace while keeping a non-Ace off-suit card
                 const passedOffAce = passed.find(c => !isTrump(c) && c.rank === 'A');
                 if (passedOffAce && keptNonTrumpLoser) {
                     return `Keep your off-suit Ace (${cardLabel(passedOffAce)}) to pull winning tricks—passing back ${cardLabel(keptNonTrumpLoser)} is usually safer.`;
                 }
 
-                // 3) Keeping vulnerable off-suit 10 or K instead of passing it to partner to feed on winning tricks
                 const keptSideCounter = kept.find(c => !isTrump(c) && (c.rank === '10' || c.rank === 'K'));
                 const passedLowNonTrump = passed.find(c => !isTrump(c) && (c.rank === '9' || c.rank === 'J' || c.rank === 'Q') && !isPinochlePiece(c));
                 if (keptSideCounter && passedLowNonTrump) {
                     return `Off-suit counters like ${cardLabel(keptSideCounter)} are often trick losers. Passing ${cardLabel(keptSideCounter)} back lets your partner feed them onto your winning tricks.`;
                 }
 
-                // 4) When Hearts or Clubs is trump, consider sending back Pinochle legs (Q♠ / J♦)
                 if (trump === 'hearts' || trump === 'clubs') {
                     const keptLeg = kept.find(isPinochlePiece);
                     if (keptLeg && passedLowNonTrump) {
@@ -2738,12 +2990,10 @@
             const isDeclarerTeam = SEAT_TEAMS[state.highBidder] === myTeam;
             const isFirstLead = state.hands[seat].length === 12;
 
-            // 1) Leading a trick
             if (state.trick.length === 0) {
                 const trumpAces = legal.filter(c => isTrump(c) && c.rank === 'A');
                 const offAces = legal.filter(c => !isTrump(c) && c.rank === 'A');
 
-                // Declarer should lead Ace of trump first to pull opponents' trump
                 if (isFirstLead && isDeclarerTeam && trumpAces.length > 0 && !isTrump(playedCard)) {
                     return `As declarer, leading your ${cardLabel(trumpAces[0])} (Ace of trump) first is best to pull opponents' trump before playing side suits.`;
                 }
@@ -2814,6 +3064,111 @@
             return null;
         }
 
+        function updateAdvisorButtonVisibility() {
+            const btn = document.getElementById('hintBtn');
+            const reactionContainer = document.getElementById('reactionContainer');
+            const inLearn = !document.getElementById('learnModal')?.classList.contains('hidden');
+            const inLobby = !document.getElementById('lobbyModal')?.classList.contains('hidden');
+            const inGame = state.phase !== 'lobby' && !inLearn && !inLobby;
+
+            if (reactionContainer) {
+                const showReactions = inGame && settings.liveReactions;
+                reactionContainer.classList.toggle('hidden', !showReactions);
+                if (!showReactions) {
+                    document.getElementById('reactionPicker')?.classList.add('hidden');
+                }
+            }
+
+            if (!btn) return;
+            const show = settings.playAdvisor && inGame;
+            btn.classList.toggle('hidden', !show);
+            if (!show) {
+                btn.classList.remove('advisor-bounce');
+                if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
+            }
+        }
+
+        function getNextPlayAdvice() {
+            if (state.phase === 'bidding') {
+                if (state.turn !== mySeat) return `Waiting for ${state.seats[state.turn]?.name || 'another player'} to bid.`;
+                const { bestSuit, maxBid, meldPts, trickEstimate, partnerHelp, trumpCount, offAces } = evaluateAIBidStrength(mySeat);
+                const nextBid = state.highBid + 1;
+                const breakdown = `With ${SUIT_SYMBOLS[bestSuit]} as trump: ~${meldPts} meld + ~${trickEstimate} tricks (${trumpCount} trump${trumpCount === 1 ? '' : 's'}, ${offAces} off-suit Ace${offAces === 1 ? '' : 's'}) + ~${partnerHelp} partner help ≈ ${maxBid}.`;
+                if (maxBid >= nextBid) {
+                    return `${breakdown} You can consider bidding up to ~${maxBid}.`;
+                }
+                return `${breakdown} Since the current bid is already ${state.highBid}, passing is usually safest.`;
+            }
+            if (state.phase === 'trump') {
+                if (state.turn !== mySeat) return `Waiting for ${state.seats[state.turn]?.name || 'the winner'} to choose trump.`;
+                const { bestSuit, maxBid } = evaluateAIBidStrength(mySeat);
+                return `Choose ${SUIT_SYMBOLS[bestSuit]} ${bestSuit.toUpperCase()} — it gives you the highest combined meld and trick strength (~${maxBid}).`;
+            }
+            if (state.phase === 'passingToBidder' || state.phase === 'passingBack') {
+                if (state.turn !== mySeat) return `Waiting for ${state.seats[state.turn]?.name || 'your partner'} to pass 4 cards.`;
+                const isPartnerToBidder = state.phase === 'passingToBidder';
+                const ids = chooseAIPassCards(mySeat, isPartnerToBidder);
+                const names = (state.hands[mySeat] || []).filter(c => ids.includes(c.id)).map(cardLabel).join(', ');
+                return isPartnerToBidder
+                    ? `Suggested pass to bidder: ${names}. Send trump, off-suit Aces, or Pinochle pieces.`
+                    : `Suggested pass back: ${names}. Keep trump and Aces while clearing weak off-suit cards.`;
+            }
+            if (state.phase === 'meld') {
+                return `Tap every available meld combination in your hand to claim all of your points before tricks start.`;
+            }
+            if (state.phase === 'playing') {
+                if (state.turn !== mySeat) return `Waiting for ${state.seats[state.turn]?.name || 'another player'} to play a card.`;
+                const legal = getLegalCards(mySeat);
+                if (legal.length === 0) return `No legal cards available.`;
+                if (legal.length === 1) return `Your only legal play is ${cardLabel(legal[0])}.`;
+                const optimal = legal.filter(c => !evaluateSuboptimalPlay(mySeat, c, legal));
+                const pool = (optimal.length > 0 ? optimal : legal).sort((a, b) => RANK_VALUE[a.rank] - RANK_VALUE[b.rank]);
+                const pick = state.trick.length === 0 ? pool[pool.length - 1] : pool[0];
+                const isTrump = (c) => c.suit === state.trump;
+                const isCounter = (c) => TRICK_POINTS[c.rank] > 0;
+                const myTeam = SEAT_TEAMS[mySeat];
+
+                if (state.trick.length === 0) {
+                    if (isTrump(pick) && pick.rank === 'A') {
+                        return `Consider leading ${cardLabel(pick)} to pull opponents' trump and take control of the hand.`;
+                    }
+                    if (!isTrump(pick) && pick.rank === 'A') {
+                        const loneAce = (state.hands[mySeat] || []).filter(c => c.suit === pick.suit).length === 1;
+                        return loneAce
+                            ? `Consider leading your lone ${cardLabel(pick)} now so an opponent can't capture it later with the other Ace.`
+                            : `Consider leading ${cardLabel(pick)} to safely cash a trick while you hold the highest card in that suit.`;
+                    }
+                    if (!isCounter(pick)) {
+                        return `Consider leading ${cardLabel(pick)} since it's a safe low card that avoids risking your point cards (A, 10, K).`;
+                    }
+                    return `Consider leading ${cardLabel(pick)} to keep the best control among your legal options.`;
+                }
+
+                const currentWin = getCurrentTrickWinner();
+                const partnerWinning = SEAT_TEAMS[currentWin.seat] === myTeam;
+                const beatCard = (c) => {
+                    if (isTrump(c) && !isTrump(currentWin.card)) return true;
+                    return c.suit === currentWin.card.suit && RANK_VALUE[c.rank] > RANK_VALUE[currentWin.card.rank];
+                };
+                const willWin = beatCard(pick);
+
+                if (willWin) {
+                    return `Consider playing ${cardLabel(pick)} — it's your lowest card that still wins this trick, saving your stronger cards for later.`;
+                }
+                if (partnerWinning && isCounter(pick)) {
+                    return `Consider playing ${cardLabel(pick)} to feed extra points to your partner, who is currently winning this trick.`;
+                }
+                if (partnerWinning && !isCounter(pick)) {
+                    return `Consider playing ${cardLabel(pick)} — your partner is already winning, so you can play a low card and save your higher ones.`;
+                }
+                if (!isCounter(pick)) {
+                    return `Consider playing ${cardLabel(pick)} since you can't beat the winning card — this minimizes the points you give to your opponents.`;
+                }
+                return `Consider playing ${cardLabel(pick)} to make the strongest legal play here.`;
+            }
+            return `The Play Advisor is active! Tap this button anytime during a hand for guidance.`;
+        }
+
         function showSuboptimalHint(message) {
             if (!settings.playAdvisor) return;
             lastHintMessage = message;
@@ -2821,8 +3176,10 @@
             if (!btn) return;
             if (hintTimer) clearTimeout(hintTimer);
             btn.classList.remove('hidden');
+            btn.classList.add('advisor-bounce');
             hintTimer = setTimeout(() => {
-                btn.classList.add('hidden');
+                btn.classList.remove('advisor-bounce');
+                lastHintMessage = '';
                 hintTimer = null;
             }, 4000);
         }
@@ -2844,12 +3201,284 @@
         }
 
         // ============================================================
+        // LEARN TO PLAY: BEGINNER SCENARIOS QUIZ (1-PT SCALE SCORING)
+        // ============================================================
+        const LEARN_QUIZ_QUESTIONS = [
+            {
+                title: '1. Card Ranking',
+                prompt: 'In standard 4-player Pinochle, which of the following is the correct order of card ranks from highest to lowest in a suit?',
+                cards: [{ suit: 'spades', rank: 'A' }, { suit: 'spades', rank: '10' }, { suit: 'spades', rank: 'K' }, { suit: 'spades', rank: 'Q' }, { suit: 'spades', rank: 'J' }, { suit: 'spades', rank: '9' }],
+                options: ['A, K, Q, J, 10, 9', '10, A, K, Q, J, 9', 'A, K, Q, J, 9, 10', 'A, 10, K, Q, J, 9'],
+                answerIndex: 3,
+                explanation: 'In Pinochle, the 10 slips in right below the Ace and above the King.'
+            },
+            {
+                title: '2. Meld Point Values',
+                prompt: 'You reveal a standard "Pinochle" meld consisting of the Jack of Diamonds and the Queen of Spades. How many points is this meld worth?',
+                cards: [{ suit: 'diamonds', rank: 'J' }, { suit: 'spades', rank: 'Q' }],
+                options: ['2 points', '6 points', '4 points', '10 points'],
+                answerIndex: 2,
+                explanation: 'A single Pinochle (J♦ + Q♠) awards 4 meld points (a double Pinochle is worth 30).'
+            },
+            {
+                title: '3. Melding Rules',
+                prompt: 'What is the point value of a "Marriage" (a King and Queen of the same non-trump suit)?',
+                cards: [{ suit: 'hearts', rank: 'K' }, { suit: 'hearts', rank: 'Q' }],
+                options: ['4 points', '2 points', '1 point', '0 points, you cannot meld non-trump cards'],
+                answerIndex: 1,
+                explanation: 'A marriage in a non-trump suit is worth 2 points, half the value of a trump (royal) marriage (4 points).'
+            },
+            {
+                title: '4. Bidding',
+                prompt: 'In 4-player partnership Pinochle, what should the opening (first) bidder primarily consider when making their initial bid?',
+                cards: [],
+                options: [
+                    'Only the points they can guarantee from individual tricks',
+                    'Only the meld they are holding before the play phase',
+                    'The exact cards remaining face down in the stock',
+                    'The combined potential of their meld and expected partner contribution'
+                ],
+                answerIndex: 3,
+                explanation: 'Partnership Pinochle requires evaluating both your own meld/trick strength and what your partner is likely holding.'
+            },
+            {
+                title: '5. Following Suit',
+                prompt: 'Player A leads the Ace of Hearts. You hold the 10 of Hearts and the King of Spades (trump). What are the rules regarding following suit?',
+                cards: [{ suit: 'hearts', rank: 'A' }, { suit: 'hearts', rank: '10' }, { suit: 'spades', rank: 'K' }],
+                options: [
+                    'You must follow suit by playing a Heart if you have one',
+                    'You must play the King of Spades because it is trump',
+                    'You are not required to follow suit in Pinochle',
+                    'You can play any card you want as long as it outranks the Ace'
+                ],
+                answerIndex: 0,
+                explanation: 'Following suit is mandatory during the trick-taking phase if you hold a card of the led suit.'
+            },
+            {
+                title: '6. Trumping',
+                prompt: 'Clubs are trump. Player A leads a Spade. You have no Spades in your hand, but you hold the Jack of Clubs. What can you do?',
+                cards: [{ suit: 'spades', rank: 'K' }, { suit: 'clubs', rank: 'J' }],
+                options: [
+                    'You must discard a non-trump card and cannot trump',
+                    'You must ask Player A for permission to play a Club',
+                    'You can trump (ruff) the trick by playing your Jack of Clubs',
+                    'You are forced to draw a replacement card from the stock'
+                ],
+                answerIndex: 2,
+                explanation: 'When you are void in the led suit, you must play a trump card if you have one to capture the trick.'
+            },
+            {
+                title: '7. Heading the Trick',
+                prompt: 'Spades are trump. Player A leads the 9 of Spades. You hold the Queen and Jack of Spades. What does "heading the trick" mean?',
+                cards: [{ suit: 'spades', rank: '9' }, { suit: 'spades', rank: 'Q' }, { suit: 'spades', rank: 'J' }],
+                options: [
+                    'You must play your highest possible trump every time',
+                    'You can play a higher trump (such as your Queen) to head/win the trick',
+                    'You must play a lower card to intentionally lose to your partner',
+                    'Playing a trump is illegal when a trump was already led'
+                ],
+                answerIndex: 1,
+                explanation: 'Heading a trick means playing a card that beats whatever card is currently winning the trick.'
+            },
+            {
+                title: '8. Card Values in Tricks',
+                prompt: 'During the trick-taking phase, which specific card ranks hold point value ("count cards") toward scoring?',
+                cards: [{ suit: 'clubs', rank: 'A' }, { suit: 'clubs', rank: '10' }, { suit: 'clubs', rank: 'K' }],
+                options: [
+                    'Only Aces and Kings',
+                    'Aces, Kings, Queens, and Jacks',
+                    'All cards including the 9s are worth 1 point each',
+                    'Aces, 10s, and Kings'
+                ],
+                answerIndex: 3,
+                explanation: 'Each Ace, 10, and King captured in tricks is worth 1 point (24 total from cards). Queens, Jacks, and 9s are worth 0.'
+            },
+            {
+                title: '9. Trump Run',
+                prompt: 'You hold and reveal a full "Run" (Ace, 10, King, Queen, Jack) in the trump suit. How many points is this meld worth?',
+                cards: [{ suit: 'spades', rank: 'J' }, { suit: 'spades', rank: 'Q' }, { suit: 'spades', rank: 'K' }, { suit: 'spades', rank: '10' }, { suit: 'spades', rank: 'A' }],
+                options: ['15 points', '5 points', '10 points', '25 points'],
+                answerIndex: 0,
+                explanation: 'A full sequence (A-10-K-Q-J) in the trump suit is worth 15 meld points (and a double run is worth 150).'
+            },
+            {
+                title: '10. Bonus Points',
+                prompt: 'At the end of the play phase, how many bonus points are awarded to the team that wins the very last trick of the deal?',
+                cards: [],
+                options: ['0.5 points', '2 points', 'No bonus points are awarded', '1 point'],
+                answerIndex: 3,
+                explanation: 'Capturing the final trick awards a 1-point bonus, bringing the trick total to 25 points per hand.'
+            }
+        ];
+
+        let quizAnswers = [];
+
+        function renderLearnQuiz() {
+            const box = document.getElementById('learnQuizContent');
+            if (!box) return;
+            const answeredCount = quizAnswers.filter(v => v !== undefined).length;
+            const correctCount = LEARN_QUIZ_QUESTIONS.reduce((sum, q, i) => sum + (quizAnswers[i] === q.answerIndex ? 1 : 0), 0);
+
+            const scoreBanner = `
+                <div class="bg-slate-900/90 border border-amber-400/25 rounded-2xl p-3.5 flex items-center justify-between">
+                    <div>
+                        <div class="text-sm font-extrabold text-amber-300">Beginner Scenarios Quiz</div>
+                        <div class="text-[11px] text-slate-400">${answeredCount}/${LEARN_QUIZ_QUESTIONS.length} answered</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-lg font-black ${answeredCount === LEARN_QUIZ_QUESTIONS.length ? 'text-emerald-300' : 'text-white'}">${correctCount}/${LEARN_QUIZ_QUESTIONS.length}</div>
+                        <div class="text-[10px] text-slate-400">Score</div>
+                    </div>
+                </div>
+            `;
+
+            const questionsHTML = LEARN_QUIZ_QUESTIONS.map((q, qIdx) => {
+                const picked = quizAnswers[qIdx];
+                const isAnswered = picked !== undefined;
+                const cardsHTML = q.cards && q.cards.length > 0
+                    ? `<div class="flex flex-wrap items-center gap-1.5 py-1">${q.cards.map(renderMiniMeldCard).join('')}</div>`
+                    : '';
+                const optsHTML = q.options.map((opt, oIdx) => {
+                    let cls = 'bg-slate-800/80 border-white/10 text-slate-200 hover:border-amber-400/50';
+                    if (isAnswered) {
+                        if (oIdx === q.answerIndex) {
+                            cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-100';
+                        } else if (oIdx === picked) {
+                            cls = 'bg-rose-500/20 border-rose-400 text-rose-100';
+                        } else {
+                            cls = 'bg-slate-800/40 border-white/5 text-slate-500';
+                        }
+                    }
+                    return `
+                        <button type="button" data-q="${qIdx}" data-o="${oIdx}" ${isAnswered ? 'disabled' : ''}
+                            class="quiz-opt-btn w-full text-left px-3 py-2 rounded-xl border text-xs font-medium transition ${cls}">
+                            <span class="font-bold mr-1.5">${String.fromCharCode(65 + oIdx)})</span>${opt}
+                        </button>
+                    `;
+                }).join('');
+
+                const feedbackHTML = isAnswered
+                    ? `<p class="text-[11px] leading-relaxed pt-1 ${picked === q.answerIndex ? 'text-emerald-300' : 'text-amber-200'}">
+                           <strong>${picked === q.answerIndex ? 'Nice!' : 'Good try:'}</strong> ${q.explanation}
+                       </p>`
+                    : '';
+
+                return `
+                    <section class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 space-y-2.5">
+                        <h4 class="text-sm font-bold text-white">${q.title}</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">${q.prompt}</p>
+                        ${cardsHTML}
+                        <div class="space-y-1.5">${optsHTML}</div>
+                        ${feedbackHTML}
+                    </section>
+                `;
+            }).join('');
+
+            const retryBtn = answeredCount === LEARN_QUIZ_QUESTIONS.length
+                ? `<button id="retryQuizBtn" type="button" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm transition">Retry Quiz</button>`
+                : '';
+
+            box.innerHTML = questionsHTML + scoreBanner + retryBtn;
+
+            box.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const qIdx = parseInt(btn.getAttribute('data-q'), 10);
+                    const oIdx = parseInt(btn.getAttribute('data-o'), 10);
+                    quizAnswers[qIdx] = oIdx;
+                    triggerHaptic(oIdx === LEARN_QUIZ_QUESTIONS[qIdx].answerIndex ? 12 : 20);
+                    renderLearnQuiz();
+                });
+            });
+
+            const retry = document.getElementById('retryQuizBtn');
+            if (retry) {
+                retry.addEventListener('click', () => {
+                    quizAnswers = [];
+                    renderLearnQuiz();
+                    document.getElementById('learnQuizView').scrollTop = 0;
+                });
+            }
+        }
+
+        // ============================================================
         // UI EVENT WIRING
         // ============================================================
+        document.getElementById('scoreHistoryBtn')?.addEventListener('click', () => {
+            renderHistory();
+            document.getElementById('historyModal')?.classList.remove('hidden');
+        });
+
+        document.getElementById('closeHistoryBtn')?.addEventListener('click', () => {
+            document.getElementById('historyModal')?.classList.add('hidden');
+        });
+
         document.getElementById('menuBtn')?.addEventListener('click', () => {
             updateSettingsUI();
             renderUserStatsUI();
             document.getElementById('settingsModal').classList.remove('hidden');
+        });
+
+        document.getElementById('closeSettingsBtn')?.addEventListener('click', () => {
+            document.getElementById('settingsModal')?.classList.add('hidden');
+        });
+
+        document.getElementById('cycleSpeedBtn')?.addEventListener('click', () => {
+            const order = ['fast', 'normal', 'slow', 'relaxed'];
+            const next = order[(order.indexOf(settings.speed) + 1) % order.length];
+            settings.speed = next;
+            saveSettings();
+            updateSettingsUI();
+            triggerHaptic(8);
+        });
+
+        document.getElementById('cycleViewBtn')?.addEventListener('click', () => {
+            settings.handView = settings.handView === 'grouped' ? 'fan' : 'grouped';
+            saveSettings();
+            updateSettingsUI();
+            renderAll();
+            triggerHaptic(8);
+        });
+
+        document.getElementById('cycleAdvisorBtn')?.addEventListener('click', () => {
+            settings.playAdvisor = !settings.playAdvisor;
+            saveSettings();
+            updateSettingsUI();
+            updateAdvisorButtonVisibility();
+            renderAll();
+            triggerHaptic(8);
+        });
+
+        document.getElementById('cycleDifficultyBtn')?.addEventListener('click', () => {
+            const order = ['easy', 'medium', 'hard'];
+            const next = order[(order.indexOf(settings.difficulty) + 1) % order.length];
+            settings.difficulty = next;
+            saveSettings();
+            updateSettingsUI();
+            triggerHaptic(8);
+        });
+
+        document.getElementById('cycleHapticsBtn')?.addEventListener('click', () => {
+            settings.haptics = !settings.haptics;
+            saveSettings();
+            updateSettingsUI();
+            if (settings.haptics) triggerHaptic(12);
+        });
+
+        document.getElementById('cycleThemeBtn')?.addEventListener('click', () => {
+            const order = ['felt', 'aquarium', 'stone', 'wood', 'soccer'];
+            const next = order[(order.indexOf(settings.tableTheme) + 1) % order.length];
+            settings.tableTheme = next;
+            saveSettings();
+            updateSettingsUI();
+            triggerHaptic(8);
+        });
+
+        document.getElementById('cycleReactionsBtn')?.addEventListener('click', () => {
+            settings.liveReactions = !settings.liveReactions;
+            saveSettings();
+            updateSettingsUI();
+            updateAdvisorButtonVisibility();
+            triggerHaptic(8);
         });
 
         document.getElementById('exitTopBtn')?.addEventListener('click', () => {
@@ -2862,6 +3491,9 @@
 
         document.getElementById('confirmExitBtn')?.addEventListener('click', () => {
             document.getElementById('exitConfirmModal').classList.add('hidden');
+            if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; aiTimerKey = ''; }
+            if (trickTimer) { clearTimeout(trickTimer); trickTimer = null; }
+            if (dealTimer) { clearTimeout(dealTimer); dealTimer = null; }
             const resumeBtn = document.getElementById('resumeGameBtn');
             if (resumeBtn) {
                 if (state.phase !== 'lobby') {
@@ -2878,7 +3510,50 @@
                 document.getElementById('lobbyMultiplayerView')?.classList.add('hidden');
             }
             document.getElementById('lobbyModal').classList.remove('hidden');
+            updateAdvisorButtonVisibility();
         });
+        let learnStep = 'guide';
+        function setLearnStep(step) {
+            learnStep = step;
+            const guide = document.getElementById('learnGuideView');
+            const quiz = document.getElementById('learnQuizView');
+            const advisor = document.getElementById('learnAdvisorView');
+            const backBtn = document.getElementById('learnBackBtn');
+            const nextBtn = document.getElementById('learnNextBtn');
+
+            guide?.classList.toggle('hidden', step !== 'guide');
+            quiz?.classList.toggle('hidden', step !== 'quiz');
+            advisor?.classList.toggle('hidden', step !== 'advisor');
+
+            if (step === 'guide') {
+                backBtn?.classList.add('hidden');
+                if (nextBtn) {
+                    nextBtn.classList.remove('flex-1');
+                    nextBtn.classList.add('w-full');
+                    nextBtn.textContent = 'Take the Quiz';
+                }
+                if (guide) guide.scrollTop = 0;
+            } else if (step === 'quiz') {
+                renderLearnQuiz();
+                backBtn?.classList.remove('hidden');
+                if (backBtn) backBtn.textContent = '← Back to Guide';
+                if (nextBtn) {
+                    nextBtn.classList.remove('w-full');
+                    nextBtn.classList.add('flex-1');
+                    nextBtn.textContent = 'Meet the Advisor';
+                }
+                if (quiz) quiz.scrollTop = 0;
+            } else if (step === 'advisor') {
+                backBtn?.classList.remove('hidden');
+                if (backBtn) backBtn.textContent = '← Back to Quiz';
+                if (nextBtn) {
+                    nextBtn.classList.remove('w-full');
+                    nextBtn.classList.add('flex-1');
+                    nextBtn.textContent = 'Start Playing';
+                }
+                if (advisor) advisor.scrollTop = 0;
+            }
+        }
 
         document.getElementById('openMultiplayerBtn')?.addEventListener('click', () => {
             document.getElementById('lobbyMainView')?.classList.add('hidden');
@@ -2888,79 +3563,80 @@
         document.getElementById('backToMainLobbyBtn')?.addEventListener('click', () => {
             document.getElementById('lobbyMultiplayerView')?.classList.add('hidden');
             document.getElementById('lobbyMainView')?.classList.remove('hidden');
-            document.getElementById('lobbyError')?.classList.add('hidden');
+        });
+
+        document.getElementById('openLearnBtn')?.addEventListener('click', () => {
+            document.getElementById('lobbyModal')?.classList.add('hidden');
+            setLearnStep('guide');
+            document.getElementById('learnModal')?.classList.remove('hidden');
+            updateAdvisorButtonVisibility();
+        });
+
+        document.getElementById('closeLearnBtn')?.addEventListener('click', () => {
+            document.getElementById('learnExitConfirmModal')?.classList.remove('hidden');
+        });
+
+        document.getElementById('cancelLearnExitBtn')?.addEventListener('click', () => {
+            document.getElementById('learnExitConfirmModal')?.classList.add('hidden');
+        });
+
+        document.getElementById('confirmLearnExitBtn')?.addEventListener('click', () => {
+            document.getElementById('learnExitConfirmModal')?.classList.add('hidden');
+            document.getElementById('learnModal')?.classList.add('hidden');
+            document.getElementById('lobbyModal')?.classList.remove('hidden');
+            updateAdvisorButtonVisibility();
+        });
+
+        document.getElementById('learnBackBtn')?.addEventListener('click', () => {
+            if (learnStep === 'quiz') setLearnStep('guide');
+            else if (learnStep === 'advisor') setLearnStep('quiz');
+        });
+
+        document.getElementById('learnNextBtn')?.addEventListener('click', () => {
+            if (learnStep === 'guide') {
+                setLearnStep('quiz');
+            } else if (learnStep === 'quiz') {
+                setLearnStep('advisor');
+            } else if (learnStep === 'advisor') {
+                settings.playAdvisor = true;
+                settings.difficulty = 'medium';
+                saveSettings();
+                updateSettingsUI();
+                document.getElementById('learnModal')?.classList.add('hidden');
+                myName = document.getElementById('playerNameInput').value.trim() || 'Player';
+                mode = 'solo';
+                isHost = true;
+                mySeat = 0;
+                roomCode = null;
+                if (roomUnsubscribe) roomUnsubscribe();
+                state = createEmptyState();
+                state.seats[0].name = myName;
+                startNewHand(true);
+            }
         });
 
         document.getElementById('resumeGameBtn')?.addEventListener('click', () => {
-            document.getElementById('lobbyModal').classList.add('hidden');
-        });
-
-        document.getElementById('scoreHistoryBtn')?.addEventListener('click', () => {
-            renderHistory();
-            document.getElementById('historyModal').classList.remove('hidden');
-        });
-        document.getElementById('closeHistoryBtn')?.addEventListener('click', () => {
-            document.getElementById('historyModal').classList.add('hidden');
-        });
-
-        document.getElementById('closeSettingsBtn').addEventListener('click', () => {
-            document.getElementById('settingsModal').classList.add('hidden');
-        });
-
-        document.getElementById('cycleSpeedBtn')?.addEventListener('click', () => {
-            const order = ['fast', 'normal', 'slow', 'relaxed'];
-            settings.speed = order[(order.indexOf(settings.speed) + 1) % order.length];
-            updateSettingsUI();
-        });
-
-        document.getElementById('cycleViewBtn')?.addEventListener('click', () => {
-            settings.handView = settings.handView === 'grouped' ? 'fan' : 'grouped';
-            updateSettingsUI();
-            renderAll();
-        });
-
-        document.getElementById('cycleAdvisorBtn')?.addEventListener('click', () => {
-            settings.playAdvisor = !settings.playAdvisor;
-            if (!settings.playAdvisor) {
-                if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
-                document.getElementById('hintBtn')?.classList.add('hidden');
-            }
-            updateSettingsUI();
-            renderAll();
-        });
-
-        document.getElementById('cycleDifficultyBtn')?.addEventListener('click', () => {
-            const order = ['easy', 'medium', 'hard'];
-            settings.difficulty = order[(order.indexOf(settings.difficulty) + 1) % order.length];
-            updateSettingsUI();
-        });
-
-        document.getElementById('cycleHapticsBtn')?.addEventListener('click', () => {
-            settings.haptics = !settings.haptics;
-            updateSettingsUI();
-            if (settings.haptics) triggerHaptic(10);
-        });
-
-        document.getElementById('cycleThemeBtn')?.addEventListener('click', () => {
-            const order = ['felt', 'aquarium', 'stone', 'wood', 'soccer'];
-            settings.tableTheme = order[(order.indexOf(settings.tableTheme) + 1) % order.length];
-            updateSettingsUI();
+            document.getElementById('lobbyModal')?.classList.add('hidden');
+            updateAdvisorButtonVisibility();
+            maybeTriggerAI();
         });
 
         document.getElementById('viewGroupedBtn')?.addEventListener('click', () => {
             settings.handView = 'grouped';
+            saveSettings();
             updateSettingsUI();
             renderAll();
         });
 
         document.getElementById('viewCondensedBtn')?.addEventListener('click', () => {
             settings.handView = 'fan';
+            saveSettings();
             updateSettingsUI();
             renderAll();
         });
 
-        document.getElementById('closeZoomHandBtn').addEventListener('click', () => {
-            document.getElementById('zoomHandModal').classList.add('hidden');
+        document.getElementById('closeZoomHandBtn')?.addEventListener('click', () => {
+            document.getElementById('zoomHandModal')?.classList.add('hidden');
         });
 
         document.getElementById('hintBtn')?.addEventListener('click', () => {
@@ -2968,20 +3644,23 @@
                 clearTimeout(hintTimer);
                 hintTimer = null;
             }
-            document.getElementById('hintBtn')?.classList.add('hidden');
-            document.getElementById('hintText').textContent = lastHintMessage;
-            document.getElementById('hintModal').classList.remove('hidden');
+            const btn = document.getElementById('hintBtn');
+            btn?.classList.remove('advisor-bounce');
+            const tip = lastHintMessage || getNextPlayAdvice();
+            lastHintMessage = '';
+            document.getElementById('hintText').textContent = tip;
+            document.getElementById('hintModal')?.classList.remove('hidden');
         });
 
         document.getElementById('closeHintBtn')?.addEventListener('click', () => {
-            document.getElementById('hintModal').classList.add('hidden');
+            document.getElementById('hintModal')?.classList.add('hidden');
         });
 
         document.getElementById('closeAdvisorReviewBtn')?.addEventListener('click', () => {
-            document.getElementById('advisorReviewModal').classList.add('hidden');
+            document.getElementById('advisorReviewModal')?.classList.add('hidden');
         });
 
-        document.getElementById('startSoloBtn').addEventListener('click', () => {
+        document.getElementById('startSoloBtn')?.addEventListener('click', () => {
             myName = document.getElementById('playerNameInput').value.trim() || 'Player';
             mode = 'solo';
             isHost = true;
@@ -2990,11 +3669,11 @@
             if (roomUnsubscribe) roomUnsubscribe();
             state = createEmptyState();
             state.seats[0].name = myName;
-            document.getElementById('lobbyModal').classList.add('hidden');
+            document.getElementById('lobbyModal')?.classList.add('hidden');
             startNewHand(true);
         });
 
-        document.getElementById('createRoomBtn').addEventListener('click', async () => {
+        document.getElementById('createRoomBtn')?.addEventListener('click', async () => {
             if (!db || !user) return;
             myName = document.getElementById('playerNameInput').value.trim() || 'Player';
             mode = 'online';
@@ -3008,20 +3687,11 @@
             renderRoomLobby();
         });
 
-        document.getElementById('joinRoomBtn').addEventListener('click', async () => {
+        document.getElementById('joinRoomBtn')?.addEventListener('click', async () => {
             const errEl = document.getElementById('lobbyError');
             errEl.classList.add('hidden');
             const code = document.getElementById('roomCodeInput').value.trim().toUpperCase();
-            if (!code) {
-                errEl.textContent = 'Enter a room code first.';
-                errEl.classList.remove('hidden');
-                return;
-            }
-            if (!db || !user) {
-                errEl.textContent = 'Online mode is not ready yet.';
-                errEl.classList.remove('hidden');
-                return;
-            }
+            if (!code || !db || !user) return;
             try {
                 const snap = await getDoc(getRoomDocRef(code));
                 if (!snap.exists()) {
@@ -3033,25 +3703,9 @@
                 mode = 'online';
                 isHost = false;
                 roomCode = code;
-                const data = snap.data();
-                if (data && data.stateJson) {
-                    state = JSON.parse(data.stateJson);
-                    const alreadySeated = state.seats.findIndex(s => s.uid === user.uid);
-                    if (alreadySeated !== -1) {
-                        mySeat = alreadySeated;
-                    } else {
-                        const openSeat = state.seats.findIndex(s => s.isAI);
-                        if (openSeat !== -1) {
-                            state.seats[openSeat] = { name: myName, isAI: false, uid: user.uid, team: SEAT_TEAMS[openSeat] };
-                            mySeat = openSeat;
-                            await pushState();
-                        }
-                    }
-                }
                 subscribeToRoom(code);
-                renderRoomLobby();
             } catch (err) {
-                errEl.textContent = `Could not join room: ${err && err.message ? err.message : err}`;
+                errEl.textContent = 'Could not join room.';
                 errEl.classList.remove('hidden');
             }
         });
@@ -3090,7 +3744,6 @@
             startNewHand(isGameOver);
         });
 
-        // Floating Emoji Reaction Button (Tap to send, Long press to pick)
         (() => {
             const btn = document.getElementById('reactionBtn');
             const picker = document.getElementById('reactionPicker');
@@ -3147,7 +3800,6 @@
             });
         })();
 
-        // Boot
         window.addEventListener('error', (e) => {
             const box = document.getElementById('lobbyError');
             if (box) {
