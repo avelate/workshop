@@ -580,7 +580,10 @@
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-sm p-5 shadow-2xl text-slate-100 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="text-lg font-extrabold text-white">Settings</h2>
-                <button id="closeSettingsBtn" type="button" class="text-slate-300 hover:text-white text-sm bg-slate-800 px-2.5 py-1 rounded-lg">Done</button>
+                <button id="closeSettingsBtn" type="button" aria-label="Close" title="Close"
+                    class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold transition">
+                    ✕
+                </button>
             </div>
 
             <div class="space-y-4 text-sm">
@@ -663,10 +666,10 @@
     <div id="learnModal" class="fixed inset-0 bg-zinc-950 z-[55] hidden flex flex-col text-slate-100">
         <!-- Sticky Top Header -->
         <div class="shrink-0 flex items-center justify-between px-4 py-3 bg-black/30 border-b border-white/10">
-            <div class="w-9"></div>
+            <div class="w-8"></div>
             <h2 id="learnHeaderTitle" class="text-base font-extrabold text-white tracking-tight">Learn to Play</h2>
-            <button id="closeLearnBtn" type="button" aria-label="Exit Learn to Play" title="Exit Learn to Play"
-                class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-500/30 text-slate-200 hover:text-rose-200 font-bold flex items-center justify-center transition">
+            <button id="closeLearnBtn" type="button" aria-label="Close" title="Close"
+                class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold transition">
                 ✕
             </button>
         </div>
@@ -874,7 +877,7 @@
             <div class="max-w-md mx-auto flex gap-2">
                 <button id="learnBackBtn" type="button"
                     class="hidden flex-1 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-3 rounded-xl text-sm transition">
-                    ← Back
+                    Back
                 </button>
                 <button id="learnNextBtn" type="button"
                     class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold py-3 rounded-xl text-sm transition">
@@ -900,7 +903,7 @@
     <div id="historyModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-lg p-5 shadow-2xl text-slate-100 max-h-[85vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
-                <h2 class="text-lg font-extrabold text-amber-400">Game History</h2>
+                <h2 class="text-lg font-extrabold text-white">Game History</h2>
                 <button id="closeHistoryBtn" type="button" aria-label="Close" title="Close"
                     class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold transition">
                     ✕
@@ -916,7 +919,7 @@
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-2xl p-5 shadow-2xl text-slate-100 max-h-[88vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
                 <div>
-                    <h2 class="text-lg font-extrabold text-amber-400">Your Cards (Grouped by Suit)</h2>
+                    <h2 class="text-lg font-extrabold text-white">Your Cards (Grouped by Suit)</h2>
                     <p id="zoomHandHint" class="text-xs text-slate-400">Tap any highlighted card to play it when it's your turn.</p>
                 </div>
                 <button id="closeZoomHandBtn" type="button" aria-label="Close" title="Close"
@@ -933,8 +936,8 @@
 
     <!-- Suboptimal Play Advisor Button (Bottom-Right) -->
     <button id="hintBtn" type="button" aria-label="Play Tip" title="Suboptimal play — tap for tip"
-        class="hidden fixed bottom-4 right-4 z-[80] w-12 h-12 rounded-full bg-amber-500 hover:bg-amber-400 active:scale-90 text-slate-950 font-black text-2xl border-2 border-amber-200 shadow-2xl flex items-center justify-center transition"
-        style="position: fixed; bottom: 16px; right: 16px; z-index: 80;">
+        class="hidden fixed bottom-4 right-4 z-30 w-12 h-12 rounded-full bg-amber-500 hover:bg-amber-400 active:scale-90 text-slate-950 font-black text-2xl border-2 border-amber-200 shadow-2xl flex items-center justify-center transition"
+        style="position: fixed; bottom: 16px; right: 16px; z-index: 30;">
         !
     </button>
 
@@ -942,7 +945,7 @@
     <div id="hintModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-xs p-5 shadow-2xl text-slate-100">
             <div class="flex items-center justify-between mb-2">
-                <h2 class="text-base font-extrabold text-amber-400 flex items-center gap-2">
+                <h2 class="text-base font-extrabold text-white flex items-center gap-2">
                     <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 inline-flex items-center justify-center text-xs font-black">!</span>
                     <span>Advisor Tip</span>
                 </h2>
@@ -959,7 +962,7 @@
     <div id="advisorReviewModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-sm p-5 shadow-2xl text-slate-100 max-h-[82vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
-                <h2 class="text-base font-extrabold text-amber-400">Hand Review</h2>
+                <h2 class="text-base font-extrabold text-white">Hand Review</h2>
                 <button id="closeAdvisorReviewBtn" type="button" aria-label="Close" title="Close"
                     class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold transition">
                     ✕
@@ -970,7 +973,7 @@
     </div>
 
     <!-- Floating Live Reaction Button (Bottom-Left) -->
-    <div id="reactionContainer" class="hidden fixed bottom-4 left-4 z-[80] flex flex-col items-start gap-2" style="position: fixed; bottom: 16px; left: 16px; z-index: 80;">
+    <div id="reactionContainer" class="hidden fixed bottom-4 left-4 z-30 flex flex-col items-start gap-2" style="position: fixed; bottom: 16px; left: 16px; z-index: 30;">
         <div id="reactionPicker" class="hidden bg-slate-900/95 backdrop-blur-md border border-white/20 rounded-full p-1.5 shadow-2xl flex items-center gap-1">
             <button type="button" data-emoji="❤️" class="reaction-option w-10 h-10 rounded-full hover:bg-white/15 active:scale-90 flex items-center justify-center text-xl transition" aria-label="Heart">❤️</button>
             <button type="button" data-emoji="😂" class="reaction-option w-10 h-10 rounded-full hover:bg-white/15 active:scale-90 flex items-center justify-center text-xl transition" aria-label="Laughing">😂</button>
@@ -2191,7 +2194,7 @@
             if (scoreAEl) scoreAEl.textContent = state.scores[0];
             if (scoreBEl) scoreBEl.textContent = state.scores[1];
             document.getElementById('currentBidDisplay').textContent = state.phase === 'lobby' ? '—' : `${state.highBid} (${state.seats[state.highBidder]?.name || ''})`;
-            document.getElementById('trumpDisplay').textContent = state.trump ? `${SUIT_SYMBOLS[state.trump]} ${state.trump.toUpperCase()}` : '—';
+            document.getElementById('trumpDisplay').textContent = state.trump ? SUIT_SYMBOLS[state.trump] : '—';
             document.getElementById('phaseDisplay').textContent = state.phase;
 
             const trumpWatermark = document.getElementById('tableTrumpWatermark');
@@ -2358,6 +2361,7 @@
                             `).join('');
                         }
                         document.getElementById('advisorReviewModal').classList.remove('hidden');
+                        updateAdvisorButtonVisibility();
                     };
                 }
                 document.getElementById('summaryNextBtn').textContent = state.phase === 'gameOver' ? 'New Game' : 'Next Hand';
@@ -3067,9 +3071,24 @@
         function updateAdvisorButtonVisibility() {
             const btn = document.getElementById('hintBtn');
             const reactionContainer = document.getElementById('reactionContainer');
-            const inLearn = !document.getElementById('learnModal')?.classList.contains('hidden');
-            const inLobby = !document.getElementById('lobbyModal')?.classList.contains('hidden');
-            const inGame = state.phase !== 'lobby' && !inLearn && !inLobby;
+            const overlayIds = [
+                'meldShowcase',
+                'summaryModal',
+                'settingsModal',
+                'exitConfirmModal',
+                'learnExitConfirmModal',
+                'historyModal',
+                'zoomHandModal',
+                'hintModal',
+                'advisorReviewModal',
+                'lobbyModal',
+                'learnModal'
+            ];
+            const anyOverlayOpen = overlayIds.some(id => {
+                const el = document.getElementById(id);
+                return el && !el.classList.contains('hidden');
+            });
+            const inGame = state.phase !== 'lobby' && !anyOverlayOpen;
 
             if (reactionContainer) {
                 const showReactions = inGame && settings.liveReactions;
@@ -3120,7 +3139,7 @@
                 if (state.turn !== mySeat) return `Waiting for ${state.seats[state.turn]?.name || 'another player'} to play a card.`;
                 const legal = getLegalCards(mySeat);
                 if (legal.length === 0) return `No legal cards available.`;
-                if (legal.length === 1) return `Your only legal play is ${cardLabel(legal[0])}.`;
+                if (legal.length === 1) return `Play ${cardLabel(legal[0])} — it's your only legal card.`;
                 const optimal = legal.filter(c => !evaluateSuboptimalPlay(mySeat, c, legal));
                 const pool = (optimal.length > 0 ? optimal : legal).sort((a, b) => RANK_VALUE[a.rank] - RANK_VALUE[b.rank]);
                 const pick = state.trick.length === 0 ? pool[pool.length - 1] : pool[0];
@@ -3130,18 +3149,18 @@
 
                 if (state.trick.length === 0) {
                     if (isTrump(pick) && pick.rank === 'A') {
-                        return `Consider leading ${cardLabel(pick)} to pull opponents' trump and take control of the hand.`;
+                        return `Play ${cardLabel(pick)} — pulls opponents' trump and keeps control.`;
                     }
                     if (!isTrump(pick) && pick.rank === 'A') {
                         const loneAce = (state.hands[mySeat] || []).filter(c => c.suit === pick.suit).length === 1;
                         return loneAce
-                            ? `Consider leading your lone ${cardLabel(pick)} now so an opponent can't capture it later with the other Ace.`
-                            : `Consider leading ${cardLabel(pick)} to safely cash a trick while you hold the highest card in that suit.`;
+                            ? `Play ${cardLabel(pick)} — cashes your lone Ace before it gets captured.`
+                            : `Play ${cardLabel(pick)} — safely wins the trick with the top card.`;
                     }
                     if (!isCounter(pick)) {
-                        return `Consider leading ${cardLabel(pick)} since it's a safe low card that avoids risking your point cards (A, 10, K).`;
+                        return `Play ${cardLabel(pick)} — safe low lead that protects your point cards.`;
                     }
-                    return `Consider leading ${cardLabel(pick)} to keep the best control among your legal options.`;
+                    return `Play ${cardLabel(pick)} — your strongest legal lead for keeping control.`;
                 }
 
                 const currentWin = getCurrentTrickWinner();
@@ -3153,18 +3172,18 @@
                 const willWin = beatCard(pick);
 
                 if (willWin) {
-                    return `Consider playing ${cardLabel(pick)} — it's your lowest card that still wins this trick, saving your stronger cards for later.`;
+                    return `Play ${cardLabel(pick)} — lowest card that wins the trick, saving stronger ones.`;
                 }
                 if (partnerWinning && isCounter(pick)) {
-                    return `Consider playing ${cardLabel(pick)} to feed extra points to your partner, who is currently winning this trick.`;
+                    return `Play ${cardLabel(pick)} — feeds points to your winning partner.`;
                 }
                 if (partnerWinning && !isCounter(pick)) {
-                    return `Consider playing ${cardLabel(pick)} — your partner is already winning, so you can play a low card and save your higher ones.`;
+                    return `Play ${cardLabel(pick)} — dumps a low card while your partner wins.`;
                 }
                 if (!isCounter(pick)) {
-                    return `Consider playing ${cardLabel(pick)} since you can't beat the winning card — this minimizes the points you give to your opponents.`;
+                    return `Play ${cardLabel(pick)} — minimizes points given away on a lost trick.`;
                 }
-                return `Consider playing ${cardLabel(pick)} to make the strongest legal play here.`;
+                return `Play ${cardLabel(pick)} — lowest-cost legal option available.`;
             }
             return `The Play Advisor is active! Tap this button anytime during a hand for guidance.`;
         }
@@ -3406,20 +3425,24 @@
         document.getElementById('scoreHistoryBtn')?.addEventListener('click', () => {
             renderHistory();
             document.getElementById('historyModal')?.classList.remove('hidden');
+            updateAdvisorButtonVisibility();
         });
 
         document.getElementById('closeHistoryBtn')?.addEventListener('click', () => {
             document.getElementById('historyModal')?.classList.add('hidden');
+            updateAdvisorButtonVisibility();
         });
 
         document.getElementById('menuBtn')?.addEventListener('click', () => {
             updateSettingsUI();
             renderUserStatsUI();
             document.getElementById('settingsModal').classList.remove('hidden');
+            updateAdvisorButtonVisibility();
         });
 
         document.getElementById('closeSettingsBtn')?.addEventListener('click', () => {
             document.getElementById('settingsModal')?.classList.add('hidden');
+            updateAdvisorButtonVisibility();
         });
 
         document.getElementById('cycleSpeedBtn')?.addEventListener('click', () => {
@@ -3483,10 +3506,12 @@
 
         document.getElementById('exitTopBtn')?.addEventListener('click', () => {
             document.getElementById('exitConfirmModal').classList.remove('hidden');
+            updateAdvisorButtonVisibility();
         });
 
         document.getElementById('cancelExitBtn')?.addEventListener('click', () => {
             document.getElementById('exitConfirmModal').classList.add('hidden');
+            updateAdvisorButtonVisibility();
         });
 
         document.getElementById('confirmExitBtn')?.addEventListener('click', () => {
@@ -3536,7 +3561,7 @@
             } else if (step === 'quiz') {
                 renderLearnQuiz();
                 backBtn?.classList.remove('hidden');
-                if (backBtn) backBtn.textContent = '← Back to Guide';
+                if (backBtn) backBtn.textContent = 'Back';
                 if (nextBtn) {
                     nextBtn.classList.remove('w-full');
                     nextBtn.classList.add('flex-1');
@@ -3545,7 +3570,7 @@
                 if (quiz) quiz.scrollTop = 0;
             } else if (step === 'advisor') {
                 backBtn?.classList.remove('hidden');
-                if (backBtn) backBtn.textContent = '← Back to Quiz';
+                if (backBtn) backBtn.textContent = 'Back';
                 if (nextBtn) {
                     nextBtn.classList.remove('w-full');
                     nextBtn.classList.add('flex-1');
@@ -3574,10 +3599,12 @@
 
         document.getElementById('closeLearnBtn')?.addEventListener('click', () => {
             document.getElementById('learnExitConfirmModal')?.classList.remove('hidden');
+            updateAdvisorButtonVisibility();
         });
 
         document.getElementById('cancelLearnExitBtn')?.addEventListener('click', () => {
             document.getElementById('learnExitConfirmModal')?.classList.add('hidden');
+            updateAdvisorButtonVisibility();
         });
 
         document.getElementById('confirmLearnExitBtn')?.addEventListener('click', () => {
@@ -3637,6 +3664,7 @@
 
         document.getElementById('closeZoomHandBtn')?.addEventListener('click', () => {
             document.getElementById('zoomHandModal')?.classList.add('hidden');
+            updateAdvisorButtonVisibility();
         });
 
         document.getElementById('hintBtn')?.addEventListener('click', () => {
@@ -3650,14 +3678,17 @@
             lastHintMessage = '';
             document.getElementById('hintText').textContent = tip;
             document.getElementById('hintModal')?.classList.remove('hidden');
+            updateAdvisorButtonVisibility();
         });
 
         document.getElementById('closeHintBtn')?.addEventListener('click', () => {
             document.getElementById('hintModal')?.classList.add('hidden');
+            updateAdvisorButtonVisibility();
         });
 
         document.getElementById('closeAdvisorReviewBtn')?.addEventListener('click', () => {
             document.getElementById('advisorReviewModal')?.classList.add('hidden');
+            updateAdvisorButtonVisibility();
         });
 
         document.getElementById('startSoloBtn')?.addEventListener('click', () => {
@@ -3740,6 +3771,7 @@
 
         document.getElementById('summaryNextBtn').addEventListener('click', () => {
             document.getElementById('summaryModal').classList.add('hidden');
+            updateAdvisorButtonVisibility();
             const isGameOver = state.phase === 'gameOver';
             startNewHand(isGameOver);
         });
