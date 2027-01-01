@@ -352,6 +352,19 @@
         .advisor-bounce {
             animation: advisor-bounce 0.65s ease-in-out infinite;
         }
+        @keyframes seat-arrive {
+            0% {
+                transform: scale(0.92);
+                background-color: rgba(16, 185, 129, 0.28);
+                border-color: rgba(52, 211, 153, 0.9);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .seat-arrive {
+            animation: seat-arrive 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -531,7 +544,7 @@
                     <span id="cloudStatus" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Checking...</span>
                 </div>
 
-                <div class="flex gap-2 mb-3">
+                <div id="roomControlsRow" class="flex gap-2 mb-3">
                     <button id="createRoomBtn"
                         class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2 rounded-xl text-sm transition disabled:opacity-40">
                         Create
@@ -1171,6 +1184,7 @@
         let roomUnsubscribe = null;
         let isHost = true;
         let state = createEmptyState();
+        let prevSeatUids = [null, null, null, null];
 
         function createEmptyState() {
             return {
@@ -2816,19 +2830,21 @@
         }
 
         function renderRoomLobby() {
+            document.getElementById('roomControlsRow')?.classList.add('hidden');
             document.getElementById('roomLobbyPanel').classList.remove('hidden');
             document.getElementById('lobbyRoomCode').textContent = roomCode || '';
             const grid = document.getElementById('seatGrid');
             grid.innerHTML = '';
             state.seats.forEach((s, i) => {
                 const isMine = user && s.uid === user.uid;
+                const justArrived = !s.isAI && s.uid && s.uid !== prevSeatUids[i];
                 const teamLabel = SEAT_TEAMS[i] === 0 ? 'Team Blue' : 'Team Red';
                 const btn = document.createElement('button');
                 btn.className = `p-2.5 rounded-xl border text-left text-xs transition ${
                     isMine ? 'border-amber-400 bg-amber-500/20' : 'border-slate-700 bg-slate-900/70 hover:border-slate-500'
-                }`;
+                }${justArrived ? ' seat-arrive' : ''}`;
                 btn.innerHTML = `
-                    <div class="font-bold ${SEAT_TEAMS[i] === 0 ? 'text-blue-300' : 'text-red-300'}">${DEFAULT_SEAT_NAMES[i]} • ${teamLabel}</div>
+                    <div class="font-bold ${SEAT_TEAMS[i] === 0 ? 'text-blue-300' : 'text-red-300'}">${teamLabel}</div>
                     <div class="text-slate-200 truncate mt-0.5">${s.isAI ? `${s.name} (AI)` : s.name}</div>
                 `;
                 btn.onclick = async () => {
@@ -2850,6 +2866,7 @@
                 };
                 grid.appendChild(btn);
             });
+            prevSeatUids = state.seats.map(s => (s && !s.isAI ? s.uid : null));
         }
 
         function applyTableTheme() {
@@ -3596,6 +3613,14 @@
         });
 
         document.getElementById('backToMainLobbyBtn')?.addEventListener('click', () => {
+            if (roomUnsubscribe) {
+                roomUnsubscribe();
+                roomUnsubscribe = null;
+            }
+            roomCode = null;
+            prevSeatUids = [null, null, null, null];
+            document.getElementById('roomLobbyPanel')?.classList.add('hidden');
+            document.getElementById('roomControlsRow')?.classList.remove('hidden');
             document.getElementById('lobbyMultiplayerView')?.classList.add('hidden');
             document.getElementById('lobbyMainView')?.classList.remove('hidden');
         });
