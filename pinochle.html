@@ -411,11 +411,6 @@
 
                 <!-- Center Trick / Meld Showcase Area -->
                 <div class="flex-1 flex flex-col items-center justify-center relative">
-                    <!-- Meld Showcase Panel (Full-Screen Overlay during Meld phase) -->
-                    <div id="meldShowcase" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md p-4 sm:p-6 overflow-y-auto flex flex-col justify-between">
-                        <!-- Dynamically populated with both teams' meld combinations, manual picker, and scores -->
-                    </div>
-
                     <!-- 4-Card Trick Grid -->
                     <div id="trickGrid" class="relative w-36 h-36 sm:w-52 sm:h-52 flex items-center justify-center">
                         <div id="tableTrumpWatermark" class="pointer-events-none select-none absolute inset-0 flex items-center justify-center text-[7.5rem] sm:text-[10.5rem] leading-none font-black text-black/25 drop-shadow-[0_2px_1px_rgba(255,255,255,0.06)] hidden"></div>
@@ -484,6 +479,11 @@
             </div>
         </div>
     </main>
+
+    <!-- Meld Showcase Panel (Full-Screen Overlay during Meld phase) -->
+    <div id="meldShowcase" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md p-4 sm:p-6 overflow-y-auto flex flex-col justify-between">
+        <!-- Dynamically populated with both teams' meld combinations, manual picker, and scores -->
+    </div>
 
     <!-- Lobby / Setup Modal -->
     <div id="lobbyModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -565,7 +565,7 @@
     </div>
 
     <!-- Meld / Hand Summary Modal -->
-    <div id="summaryModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
+    <div id="summaryModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-md p-5 shadow-2xl text-slate-100">
             <h2 id="summaryTitle" class="text-xl font-extrabold text-white text-center mb-3">Hand Summary</h2>
             <div id="summaryContent" class="space-y-2 text-sm mb-4"></div>
