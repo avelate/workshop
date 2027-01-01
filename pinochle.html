@@ -2574,23 +2574,23 @@
                 const teamAMeld = state.melds[0] + state.melds[2];
                 const teamBMeld = state.melds[1] + state.melds[3];
                 liveHandHTML = `
-                    <div class="bg-amber-500/10 border border-amber-400/35 rounded-2xl p-3 space-y-2">
+                    <div class="bg-slate-800/60 border border-white/15 rounded-2xl p-3 space-y-2">
                         <div class="flex items-center justify-between gap-2">
                             <span class="font-bold text-slate-100">
-                                <span class="text-amber-300">Hand ${liveHandNum}</span> • ${bidderName}
+                                <span class="text-white">Hand ${liveHandNum}</span> • ${bidderName}
                                 <span class="font-medium ${bidTeam === 0 ? 'text-blue-300' : 'text-red-300'}">(${bidTeam === 0 ? 'Blue' : 'Red'})</span>
                             </span>
-                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/15">
                                 IN PROGRESS • BID ${state.highBid}
                             </span>
                         </div>
                         <div class="text-[11px] text-slate-400">Trump: <span class="text-slate-200 font-semibold">${state.trump ? `${SUIT_SYMBOLS[state.trump]} ${state.trump.toUpperCase()}` : '—'}</span></div>
                         <div class="grid grid-cols-2 gap-2">
-                            <div class="bg-blue-950/50 border border-blue-500/25 rounded-xl px-2.5 py-1.5">
+                            <div class="bg-slate-900/60 border border-white/10 rounded-xl px-2.5 py-1.5">
                                 <div class="text-[10px] font-bold text-blue-300">Team Blue</div>
                                 <div class="text-[11px] text-slate-300">Meld ${teamAMeld} • Tricks ${state.trickPoints[0]}</div>
                             </div>
-                            <div class="bg-red-950/50 border border-red-500/25 rounded-xl px-2.5 py-1.5">
+                            <div class="bg-slate-900/60 border border-white/10 rounded-xl px-2.5 py-1.5">
                                 <div class="text-[10px] font-bold text-red-300">Team Red</div>
                                 <div class="text-[11px] text-slate-300">Meld ${teamBMeld} • Tricks ${state.trickPoints[1]}</div>
                             </div>
@@ -2606,7 +2606,7 @@
                     <div class="bg-white/5 border border-white/10 rounded-2xl p-3 space-y-2">
                         <div class="flex items-center justify-between gap-2">
                             <span class="font-bold text-slate-100">
-                                <span class="text-amber-300">Hand ${h.handNum}</span> • ${h.bidderName}
+                                <span class="text-white">Hand ${h.handNum}</span> • ${h.bidderName}
                                 <span class="font-medium ${h.bidTeam === 0 ? 'text-blue-300' : 'text-red-300'}">(${h.bidTeam === 0 ? 'Blue' : 'Red'})</span>
                             </span>
                             <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${h.bidMade ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-rose-500/20 text-rose-300 border border-rose-400/40'}">
@@ -2615,15 +2615,15 @@
                         </div>
                         <div class="text-[11px] text-slate-400">Trump: <span class="text-slate-200 font-semibold">${h.trump ? `${SUIT_SYMBOLS[h.trump]} ${h.trump.toUpperCase()}` : '—'}</span></div>
                         <div class="grid grid-cols-2 gap-2">
-                            <div class="bg-blue-950/50 border border-blue-500/25 rounded-xl px-2.5 py-1.5">
+                            <div class="bg-slate-900/60 border border-white/10 rounded-xl px-2.5 py-1.5">
                                 <div class="text-[10px] font-bold text-blue-300">Team Blue</div>
                                 <div class="text-[11px] text-slate-300">Meld ${h.meldsByTeam[0]} • Tricks ${h.trickPoints[0]}</div>
-                                <div class="text-xs font-extrabold text-amber-300 mt-0.5">${h.handDelta[0] >= 0 ? '+' : ''}${h.handDelta[0]}</div>
+                                <div class="text-xs font-extrabold text-white mt-0.5">${h.handDelta[0] >= 0 ? '+' : ''}${h.handDelta[0]}</div>
                             </div>
-                            <div class="bg-red-950/50 border border-red-500/25 rounded-xl px-2.5 py-1.5">
+                            <div class="bg-slate-900/60 border border-white/10 rounded-xl px-2.5 py-1.5">
                                 <div class="text-[10px] font-bold text-red-300">Team Red</div>
                                 <div class="text-[11px] text-slate-300">Meld ${h.meldsByTeam[1]} • Tricks ${h.trickPoints[1]}</div>
-                                <div class="text-xs font-extrabold text-amber-300 mt-0.5">${h.handDelta[1] >= 0 ? '+' : ''}${h.handDelta[1]}</div>
+                                <div class="text-xs font-extrabold text-white mt-0.5">${h.handDelta[1] >= 0 ? '+' : ''}${h.handDelta[1]}</div>
                             </div>
                         </div>
                     </div>
