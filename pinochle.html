@@ -15,6 +15,9 @@
         .felt-table {
             background: radial-gradient(circle at center, #0e5a38 0%, #073822 100%);
             box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45), 0 12px 30px rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 0;
+            isolation: isolate;
         }
         .felt-table.theme-aquarium {
             background:
@@ -2294,6 +2297,7 @@
             } else {
                 meldBox.classList.add('hidden');
             }
+            updateAdvisorButtonVisibility();
 
             const summaryModal = document.getElementById('summaryModal');
             if (state.phase === 'roundEnd' || state.phase === 'gameOver') {
@@ -3838,6 +3842,10 @@
                 box.textContent = `JS Error: ${e.message} (line ${e.lineno})`;
                 box.classList.remove('hidden');
             }
+            console.error('Unhandled error:', e);
+        });
+        window.addEventListener('unhandledrejection', (e) => {
+            console.warn('Unhandled promise rejection:', e.reason);
         });
         const __firebase_config = JSON.stringify({
             apiKey: "AIzaSyBMeWj_UwpbH-jV5Fz6bX_a3i9Du9jqGnY",
