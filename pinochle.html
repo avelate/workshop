@@ -517,7 +517,7 @@
                 </button>
                 <button id="openLearnBtn" type="button"
                     class="w-full text-slate-400 hover:text-slate-100 hover:bg-white/5 active:scale-[0.99] font-medium text-sm py-2 rounded-xl transition">
-                    Learn to Play
+                    Learn to play pinochle
                 </button>
             </div>
 
@@ -1502,7 +1502,8 @@
             state.trick = [];
             state.trickPoints = [0, 0];
             state.tricksWon = [0, 0];
-            state.message = `${state.seats[state.dealer].name} is dealing...`;
+            const dealerName = state.seats[state.dealer].name;
+            state.message = `${dealerName} ${dealerName === 'You' ? 'are' : 'is'} dealing...`;
 
             if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; aiTimerKey = ''; }
             if (trickTimer) { clearTimeout(trickTimer); trickTimer = null; }
@@ -1644,7 +1645,8 @@
             selectedPassCardIds = [];
             state.phase = 'passingToBidder';
             state.turn = partnerSeat;
-            state.message = `Trump is ${SUIT_SYMBOLS[suit]} ${suit.toUpperCase()}! ${state.seats[partnerSeat].name} passes 4 cards to ${state.seats[state.highBidder].name}.`;
+            const partnerName = state.seats[partnerSeat].name;
+            state.message = `Trump is ${SUIT_SYMBOLS[suit]} ${suit.toUpperCase()}! ${partnerName} ${partnerName === 'You' ? 'pass' : 'passes'} 4 cards to ${state.seats[state.highBidder].name}.`;
 
             renderAll();
             pushState();
@@ -1680,7 +1682,8 @@
             if (state.phase === 'passingToBidder') {
                 state.phase = 'passingBack';
                 state.turn = state.highBidder;
-                state.message = `${state.seats[fromSeat].name} passed 4 cards. Now ${state.seats[state.highBidder].name} passes 4 cards back.`;
+                const bidderName = state.seats[state.highBidder].name;
+                state.message = `${state.seats[fromSeat].name} passed 4 cards. Now ${bidderName} ${bidderName === 'You' ? 'pass' : 'passes'} 4 cards back.`;
                 renderAll();
                 pushState();
                 maybeTriggerAI();
@@ -1739,7 +1742,8 @@
             state.turn = state.highBidder;
             state.trick = [];
             lastAnimatedCardId = null;
-            state.message = `Trump is ${SUIT_SYMBOLS[state.trump]} ${state.trump.toUpperCase()}! ${state.seats[state.turn].name} leads.`;
+            const leadName = state.seats[state.turn].name;
+            state.message = `Trump is ${SUIT_SYMBOLS[state.trump]} ${state.trump.toUpperCase()}! ${leadName} ${leadName === 'You' ? 'lead' : 'leads'}.`;
 
             renderAll();
             pushState();
@@ -1879,7 +1883,8 @@
             if (seat === mySeat) triggerHaptic(10);
             if (state.trick.length < 4) {
                 state.turn = (state.turn + 1) % 4;
-                state.message = `${state.seats[state.turn].name}'s turn.`;
+                const turnName = state.seats[state.turn].name;
+                state.message = turnName === 'You' ? 'Your turn.' : `${turnName}'s turn.`;
                 renderAll();
                 pushState();
                 maybeTriggerAI();
@@ -1911,7 +1916,8 @@
                         state.trick = [];
                         state.trickLeader = winSeat;
                         state.turn = winSeat;
-                        state.message = `${state.seats[winSeat].name} leads the next trick.`;
+                        const winName = state.seats[winSeat].name;
+                        state.message = `${winName} ${winName === 'You' ? 'lead' : 'leads'} the next trick.`;
                         renderAll();
                         pushState();
                         maybeTriggerAI();
