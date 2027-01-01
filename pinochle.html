@@ -547,7 +547,7 @@
                 <div id="roomControlsRow" class="flex gap-2 mb-3">
                     <button id="createRoomBtn"
                         class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2 rounded-xl text-sm transition disabled:opacity-40">
-                        Create Room
+                        Create
                     </button>
                     <input id="roomCodeInput" type="text" maxlength="6" placeholder="Enter code"
                         class="w-28 uppercase bg-slate-800 border border-white/10 rounded-xl px-2 py-2 text-center text-sm font-mono text-white focus:outline-none focus:border-amber-400">
@@ -1265,7 +1265,7 @@
                 joinBtn.disabled = false;
             } catch (err) {
                 console.warn('Cloud sync unavailable:', err);
-                statusEl.textContent = 'Solo Mode';
+                statusEl.textContent = 'Offline';
                 createBtn.disabled = true;
                 joinBtn.disabled = true;
             }
