@@ -133,6 +133,10 @@
         .trick-card-bottom { animation: slide-from-bottom 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .trick-card-left   { animation: slide-from-left 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .trick-card-right  { animation: slide-from-right 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .trick-winner-glow {
+            border-color: #fbbf24;
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.65), 0 0 0 1.5px rgba(251, 191, 36, 0.85);
+        }
         @keyframes slide-from-top {
             0%   { transform: translateY(-48px) scale(0.88); opacity: 0; }
             100% { transform: translateY(0) scale(1); opacity: 1; }
@@ -264,6 +268,28 @@
             z-index: 65;
             opacity: 1;
             transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease 0.42s;
+        }
+        /* Full-screen cascading confetti celebration */
+        @keyframes confetti-fall {
+            0% {
+                transform: translate3d(0, -10vh, 0) rotate(0deg);
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate3d(var(--confetti-drift, 0px), 112vh, 0) rotate(var(--confetti-rot, 540deg));
+                opacity: 0;
+            }
+        }
+        .confetti-piece {
+            position: fixed;
+            top: -16px;
+            pointer-events: none;
+            z-index: 100;
+            border-radius: 2px;
+            animation: confetti-fall var(--confetti-dur, 2.8s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
         }
     </style>
 </head>
@@ -531,29 +557,39 @@
                             <button data-difficulty="hard" class="difficulty-opt py-2 px-2 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Hard</button>
                         </div>
                     </div>
-                </div>
 
-                <!-- Lifetime Running Stats -->
-                <div class="pt-3 border-t border-white/10">
-                    <div class="text-xs font-semibold text-slate-300 mb-2">Your Stats</div>
-                    <div class="grid grid-cols-2 gap-2 text-center">
-                        <div class="bg-slate-800/70 border border-white/10 rounded-xl p-2.5">
-                            <div id="statTotalGames" class="text-base font-bold text-white">0</div>
-                            <div class="text-[10px] text-slate-400">Total Games</div>
-                        </div>
-                        <div class="bg-slate-800/70 border border-white/10 rounded-xl p-2.5">
-                            <div id="statTotalHands" class="text-base font-bold text-white">0</div>
-                            <div class="text-[10px] text-slate-400">Total Hands</div>
-                        </div>
-                        <div class="bg-slate-800/70 border border-white/10 rounded-xl p-2.5">
-                            <div id="statWinPct" class="text-base font-bold text-white">—</div>
-                            <div class="text-[10px] text-slate-400">Win %</div>
-                        </div>
-                        <div class="bg-slate-800/70 border border-white/10 rounded-xl p-2.5">
-                            <div id="statOptimalPct" class="text-base font-bold text-white">—</div>
-                            <div class="text-[10px] text-slate-400">Avg % Optimal</div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2">Haptics (Vibration)</label>
+                        <div id="hapticsOptions" class="grid grid-cols-2 gap-2">
+                            <button data-haptics="on" class="haptics-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">On</button>
+                            <button data-haptics="off" class="haptics-opt py-2 px-3 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold transition">Off</button>
                         </div>
                     </div>
+                </div>
+
+                <!-- Lifetime Badges -->
+                <div class="pt-3 border-t border-white/10">
+                    <div class="text-xs font-semibold text-slate-300 mb-2">Your Stats</div>
+                    <div class="grid grid-cols-2 gap-2 mb-3 text-center">
+                        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2">
+                            <div id="statTotalGames" class="text-base font-extrabold text-white">0</div>
+                            <div class="text-[10px] text-slate-400">Games</div>
+                        </div>
+                        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2">
+                            <div id="statTotalHands" class="text-base font-extrabold text-white">0</div>
+                            <div class="text-[10px] text-slate-400">Hands</div>
+                        </div>
+                        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2">
+                            <div id="statWinPct" class="text-base font-extrabold text-emerald-300">—</div>
+                            <div class="text-[10px] text-slate-400">Win %</div>
+                        </div>
+                        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2">
+                            <div id="statOptimalPct" class="text-base font-extrabold text-amber-300">—</div>
+                            <div class="text-[10px] text-slate-400">Avg Optimal</div>
+                        </div>
+                    </div>
+                    <div class="text-xs font-semibold text-slate-300 mb-2">Badges</div>
+                    <div id="badgesGrid" class="grid grid-cols-2 gap-2"></div>
                 </div>
             </div>
         </div>
@@ -705,34 +741,58 @@
             speed: 'normal',
             handView: 'grouped',
             playAdvisor: true,
-            difficulty: 'hard' // 'easy' (25% mistakes) | 'medium' (15% mistakes) | 'hard' (0% mistakes)
+            difficulty: 'hard', // 'easy' (25% mistakes) | 'medium' (15% mistakes) | 'hard' (0% mistakes)
+            haptics: true
         };
 
-        // Persistent lifetime user stats (saved to localStorage)
-        const STATS_STORAGE_KEY = 'pinochle_user_stats_v1';
-        let userStats = loadUserStats();
-
-        function loadUserStats() {
+        // Subtle tactile vibration feedback on supported devices
+        function triggerHaptic(pattern = 10) {
+            if (!settings.haptics) return;
             try {
-                const raw = localStorage.getItem(STATS_STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    return {
-                        totalGames: Number(parsed.totalGames) || 0,
-                        wins: Number(parsed.wins) || 0,
-                        totalHands: Number(parsed.totalHands) || 0,
-                        totalDecisions: Number(parsed.totalDecisions) || 0,
-                        totalMistakes: Number(parsed.totalMistakes) || 0
-                    };
+                if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+                    navigator.vibrate(pattern);
                 }
             } catch (e) {}
-            return { totalGames: 0, wins: 0, totalHands: 0, totalDecisions: 0, totalMistakes: 0 };
         }
+
+        // Persistent lifetime stats & badges stored in localStorage
+        const STATS_STORAGE_KEY = 'pinochle_user_stats_v1';
+        const BADGE_DEFS = [
+            { key: 'doublePinochle', icon: '👑', label: 'Double Pinochle', desc: 'Meld a Double Pinochle' },
+            { key: 'comeback30',     icon: '🔥', label: '30-Pt Comeback',  desc: 'Win after trailing by 30+' },
+            { key: 'hand40',         icon: '⭐', label: '40+ Hand',        desc: 'Score over 40 in a hand' },
+            { key: 'hand50',         icon: '🌟', label: '50+ Hand',        desc: 'Score over 50 in a hand' },
+            { key: 'hand75',         icon: '💎', label: '75+ Hand',        desc: 'Score over 75 in a hand' },
+            { key: 'hand100',        icon: '🏆', label: '100+ Hand',       desc: 'Score over 100 in a hand' }
+        ];
+        let maxDeficitThisGame = 0;
+
+        function loadUserStats() {
+            const defaults = { totalGames: 0, totalHands: 0, wins: 0, totalDecisions: 0, totalMistakes: 0, badges: {} };
+            try {
+                const raw = localStorage.getItem(STATS_STORAGE_KEY);
+                if (!raw) return defaults;
+                const parsed = JSON.parse(raw);
+                return { ...defaults, ...parsed, badges: { ...(parsed.badges || {}) } };
+            } catch (e) {
+                return defaults;
+            }
+        }
+
+        let userStats = loadUserStats();
 
         function saveUserStats() {
             try {
                 localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(userStats));
             } catch (e) {}
+        }
+
+        function unlockBadge(key) {
+            if (!userStats.badges) userStats.badges = {};
+            if (!userStats.badges[key]) {
+                userStats.badges[key] = true;
+                saveUserStats();
+            }
         }
 
         function renderUserStatsUI() {
@@ -750,6 +810,47 @@
             optEl.textContent = userStats.totalDecisions > 0
                 ? `${Math.round(((userStats.totalDecisions - userStats.totalMistakes) / userStats.totalDecisions) * 100)}%`
                 : '—';
+
+            const badgesGrid = document.getElementById('badgesGrid');
+            if (badgesGrid) {
+                const badges = userStats.badges || {};
+                badgesGrid.innerHTML = BADGE_DEFS.map(b => {
+                    const earned = Boolean(badges[b.key]);
+                    return `
+                        <div class="rounded-xl p-2 border flex items-center gap-2 ${
+                            earned
+                                ? 'bg-slate-800/90 border-white/25 text-white'
+                                : 'bg-slate-900/50 border-white/5 text-slate-500 opacity-55'
+                        }" title="${b.desc}">
+                            <span class="text-lg leading-none ${earned ? '' : 'grayscale'}">${b.icon}</span>
+                            <div class="min-w-0 leading-tight">
+                                <div class="text-[11px] font-semibold truncate">${b.label}</div>
+                                <div class="text-[9px] text-slate-400 truncate">${earned ? 'Unlocked' : b.desc}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function launchConfetti() {
+            const colors = ['#fbbf24', '#38bdf8', '#f43f5e', '#34d399', '#a78bfa', '#ffffff'];
+            const count = 90;
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                const size = 6 + Math.random() * 6;
+                piece.style.width = `${size}px`;
+                piece.style.height = `${size * (Math.random() > 0.5 ? 1.4 : 0.7)}px`;
+                piece.style.left = `${Math.random() * 100}vw`;
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.setProperty('--confetti-drift', `${(Math.random() * 180 - 90).toFixed(0)}px`);
+                piece.style.setProperty('--confetti-rot', `${(360 + Math.random() * 720).toFixed(0)}deg`);
+                piece.style.setProperty('--confetti-dur', `${(2.2 + Math.random() * 1.6).toFixed(2)}s`);
+                piece.style.animationDelay = `${(Math.random() * 0.45).toFixed(2)}s`;
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 4400);
+            }
         }
 
         // Crisp standard emoji avatars for each seat
@@ -1104,6 +1205,7 @@
             if (resetScores) {
                 state.scores = [0, 0];
                 state.history = [];
+                maxDeficitThisGame = 0;
             }
             const deck = createDeck();
             state.hands = [[], [], [], []];
@@ -1234,7 +1336,7 @@
                 state.bidSpeech[seat] = `"${amount}!"`;
                 state.lastBid[seat] = `Bid ${amount}`;
             }
-
+            if (seat === mySeat) triggerHaptic(10);
             // Hide the speech bubble after 2 seconds
             const speechText = state.bidSpeech[seat];
             setTimeout(() => {
@@ -1308,7 +1410,7 @@
             sortHand(state.hands[toSeat]);
             sortHand(state.hands[fromSeat]);
             selectedPassCardIds = [];
-
+            if (fromSeat === mySeat) triggerHaptic(14);
             if (state.phase === 'passingToBidder') {
                 state.phase = 'passingBack';
                 state.turn = state.highBidder;
@@ -1350,6 +1452,18 @@
             state.meldCombos[seat] = chosen;
             state.meldSubmitted[seat] = true;
             state.message = `${state.seats[seat].name} declared ${state.melds[seat]} meld pts!`;
+            if (seat === mySeat) triggerHaptic([12, 30, 12]);
+            // Celebrate big melds with cascading confetti and check Double Pinochle badge
+            if (seat === mySeat) {
+                const hasAcesAround = chosen.some(o => o.label.includes('Aces Around'));
+                const hasRun = chosen.some(o => o.label.includes('Run'));
+                const hasDoublePinochle = chosen.some(o => o.label === 'Double Pinochle');
+                if (hasDoublePinochle) unlockBadge('doublePinochle');
+                if (hasAcesAround || hasRun || hasDoublePinochle) {
+                    launchConfetti();
+                }
+            }
+
             renderAll();
             pushState();
         }
@@ -1502,7 +1616,7 @@
             selectedPlayCardId = null;
             lastAnimatedCardId = card.id;
             state.trick.push({ seat, card });
-
+            if (seat === mySeat) triggerHaptic(10);
             if (state.trick.length < 4) {
                 state.turn = (state.turn + 1) % 4;
                 state.message = `${state.seats[state.turn].name}'s turn.`;
@@ -1521,6 +1635,7 @@
                 state.trickPoints[winTeam] += pts;
                 state.tricksWon[winTeam] += 1;
                 state.message = `${state.seats[winSeat].name} won the trick (+${pts} pt${pts === 1 ? '' : 's'})!`;
+                if (winSeat === mySeat) triggerHaptic([12, 40, 18]);
 
                 renderAll();
                 triggerAITrickReactions(winSeat, winTeam);
@@ -1601,7 +1716,20 @@
                 ? 'gameOver'
                 : 'roundEnd';
 
-            // Update lifetime stats
+            // Update lifetime stats & badges
+            const myTeam = SEAT_TEAMS[mySeat];
+            const oppTeam = 1 - myTeam;
+            const myHandPts = delta[myTeam];
+            if (myHandPts > 40) unlockBadge('hand40');
+            if (myHandPts > 50) unlockBadge('hand50');
+            if (myHandPts > 75) unlockBadge('hand75');
+            if (myHandPts > 100) unlockBadge('hand100');
+
+            const currentDeficit = state.scores[oppTeam] - state.scores[myTeam];
+            if (currentDeficit > maxDeficitThisGame) {
+                maxDeficitThisGame = currentDeficit;
+            }
+
             userStats.totalHands += 1;
             userStats.totalDecisions += totalDec;
             userStats.totalMistakes += mistakes;
@@ -1609,8 +1737,11 @@
                 userStats.totalGames += 1;
                 const bothCrossed = state.scores[0] >= WIN_SCORE && state.scores[1] >= WIN_SCORE;
                 const winnerTeam = bothCrossed ? bidTeam : (state.scores[0] >= WIN_SCORE ? 0 : 1);
-                if (winnerTeam === SEAT_TEAMS[mySeat]) {
+                if (winnerTeam === myTeam) {
                     userStats.wins += 1;
+                    if (maxDeficitThisGame >= 30) {
+                        unlockBadge('comeback30');
+                    }
                 }
             }
             saveUserStats();
@@ -1892,13 +2023,15 @@
                 const slot = document.getElementById(`trick${p}`);
                 if (slot) slot.innerHTML = '';
             });
+            const leadingTrickEntry = (settings.playAdvisor && state.trick.length > 0) ? getCurrentTrickWinner() : null;
             state.trick.forEach(({ seat, card }) => {
                 const m = seatMap.find(x => x.idx === seat);
                 if (!m) return;
                 const slot = document.getElementById(`trick${m.pos}`);
                 if (!slot) return;
                 const animClass = (card.id === lastAnimatedCardId) ? `trick-card-${m.pos.toLowerCase()}` : '';
-                slot.innerHTML = createCardHTML(card, false, false, animClass);
+                const glowClass = (leadingTrickEntry && leadingTrickEntry.card.id === card.id) ? 'trick-winner-glow' : '';
+                slot.innerHTML = createCardHTML(card, false, false, `${animClass} ${glowClass}`.trim());
             });
             lastAnimatedCardId = null;
 
@@ -2300,11 +2433,13 @@
                 const chosenTotal = opts
                     .filter(o => selectedMeldIds.includes(o.id))
                     .reduce((sum, o) => sum + o.points, 0);
+                const allMeldSelected = opts.length === 0 || opts.every(o => selectedMeldIds.includes(o.id));
+                const remainingCount = opts.filter(o => !selectedMeldIds.includes(o.id)).length;
 
                 manualPickerHTML = `
                     <div class="mt-4 pt-3 border-t border-white/10">
                         <div class="flex items-center justify-between gap-2 mb-2">
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Select Your Melds</h3>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Select All Your Melds</h3>
                             <span class="text-xs font-bold text-emerald-300">${chosenTotal} pts</span>
                         </div>
                         <div class="flex flex-wrap gap-1.5 mb-3">
@@ -2328,9 +2463,9 @@
                                     `;
                                 }).join('')}
                         </div>
-                        <button id="confirmMyMeldBtn" type="button"
-                            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-sm transition">
-                            Confirm Meld (${chosenTotal} pts)
+                        <button id="confirmMyMeldBtn" type="button" ${allMeldSelected ? '' : 'disabled'}
+                            class="w-full ${allMeldSelected ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 border border-white/10 text-slate-400 cursor-not-allowed'} font-bold py-2.5 rounded-xl text-sm transition">
+                            ${allMeldSelected ? `Confirm Meld (${chosenTotal} pts)` : `Select all meld to continue (${opts.length - remainingCount}/${opts.length})`}
                         </button>
                     </div>
                 `;
@@ -2482,6 +2617,13 @@
             document.querySelectorAll('.difficulty-opt').forEach(btn => {
                 const active = btn.getAttribute('data-difficulty') === settings.difficulty;
                 btn.className = `difficulty-opt py-2 px-2 rounded-xl border text-xs font-semibold transition ${
+                    active ? 'border-white/50 bg-white/15 text-white' : 'border-slate-700 bg-slate-800 text-slate-400 hover:border-slate-500'
+                }`;
+            });
+            document.querySelectorAll('.haptics-opt').forEach(btn => {
+                const isOn = btn.getAttribute('data-haptics') === 'on';
+                const active = isOn === settings.haptics;
+                btn.className = `haptics-opt py-2 px-3 rounded-xl border text-xs font-semibold transition ${
                     active ? 'border-white/50 bg-white/15 text-white' : 'border-slate-700 bg-slate-800 text-slate-400 hover:border-slate-500'
                 }`;
             });
@@ -2709,7 +2851,7 @@
             hintTimer = setTimeout(() => {
                 btn.classList.add('hidden');
                 hintTimer = null;
-            }, 2000);
+            }, 4000);
         }
 
         function sendReaction(emoji) {
@@ -2796,7 +2938,6 @@
             btn.addEventListener('click', () => {
                 settings.speed = btn.getAttribute('data-speed');
                 updateSettingsUI();
-                showToast(`Game speed set to ${btn.textContent}`);
             });
         });
 
@@ -2819,7 +2960,7 @@
                     document.getElementById('hintBtn')?.classList.add('hidden');
                 }
                 updateSettingsUI();
-                showToast(`Play Advisor turned ${settings.playAdvisor ? 'On' : 'Off'}`);
+                renderAll();
             });
         });
 
@@ -2827,11 +2968,18 @@
             btn.addEventListener('click', () => {
                 settings.difficulty = btn.getAttribute('data-difficulty');
                 updateSettingsUI();
-                showToast(`AI Difficulty set to ${btn.textContent}`);
             });
         });
 
-        document.getElementById('viewGroupedBtn').addEventListener('click', () => {
+        document.querySelectorAll('.haptics-opt').forEach(btn => {
+            btn.addEventListener('click', () => {
+                settings.haptics = btn.getAttribute('data-haptics') === 'on';
+                updateSettingsUI();
+                if (settings.haptics) triggerHaptic(10);
+            });
+        });
+
+        document.getElementById('viewGroupedBtn')?.addEventListener('click', () => {
             settings.handView = 'grouped';
             updateSettingsUI();
             renderAll();
