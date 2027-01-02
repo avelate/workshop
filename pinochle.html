@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#18181b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Pinochle">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Pinochle%22%2C%22short_name%22%3A%22Pinochle%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2318181b%22%2C%22theme_color%22%3A%22%2318181b%22%2C%22start_url%22%3A%22.%22%7D">
     <title>Pinochle</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -11,6 +16,10 @@
             color: #f8fafc;
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             overflow-x: hidden;
+            overscroll-behavior-y: contain;
+        }
+        button, .playing-card {
+            touch-action: manipulation;
         }
         .felt-table {
             background: radial-gradient(circle at center, #0e5a38 0%, #073822 100%);
@@ -632,6 +641,10 @@
                         <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Reactions</span>
                         <span id="cycleReactionsVal" class="text-xs font-bold text-emerald-300">On</span>
                     </button>
+                    <button id="cycleSoundBtn" type="button" class="flex flex-col items-start rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700/90 active:scale-[0.98] px-3 py-2 text-left transition">
+                        <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Sound</span>
+                        <span id="cycleSoundVal" class="text-xs font-bold text-emerald-300">On</span>
+                    </button>
                 </div>
 
                 <!-- Your Stats -->
@@ -1053,7 +1066,8 @@
             difficulty: 'hard',
             haptics: true,
             tableTheme: 'felt',
-            liveReactions: true
+            liveReactions: true,
+            sound: true
         };
 
         function loadSettings() {
@@ -1150,6 +1164,51 @@
             if (!settings.haptics) return;
             try {
                 if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(pattern);
+            } catch (e) {}
+        }
+
+        let audioCtx = null;
+        function playSound(type) {
+            if (!settings.sound) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'card') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(180, now + 0.055);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.start(now);
+                    osc.stop(now + 0.065);
+                } else if (type === 'win') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.07);
+                    osc.frequency.setValueAtTime(783.99, now + 0.14);
+                    gain.gain.setValueAtTime(0.07, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'set') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(160, now);
+                    osc.frequency.exponentialRampToValueAtTime(85, now + 0.22);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                }
             } catch (e) {}
         }
 
@@ -1263,12 +1322,28 @@
                 statusEl.className = 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-900/70 text-emerald-300 border border-emerald-500/30';
                 createBtn.disabled = false;
                 joinBtn.disabled = false;
+                checkInviteLink();
             } catch (err) {
                 console.warn('Cloud sync unavailable:', err);
                 statusEl.textContent = 'Offline';
                 createBtn.disabled = true;
                 joinBtn.disabled = true;
             }
+        }
+
+        function checkInviteLink() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const inviteCode = (params.get('room') || '').trim().toUpperCase();
+                if (!inviteCode) return;
+                const codeInput = document.getElementById('roomCodeInput');
+                if (codeInput) codeInput.value = inviteCode;
+                document.getElementById('lobbyMainView')?.classList.add('hidden');
+                document.getElementById('lobbyMultiplayerView')?.classList.remove('hidden');
+                if (db && user) {
+                    document.getElementById('joinRoomBtn')?.click();
+                }
+            } catch (e) {}
         }
 
         function getRoomDocRef(code) {
@@ -1312,6 +1387,38 @@
             }, (err) => {
                 console.error('Room listener error:', err);
             });
+        }
+
+        function getIllegalPlayReason(seat, card) {
+            const hand = state.hands[seat] || [];
+            if (state.trick.length === 0) return 'You cannot play that card right now.';
+            const leadSuit = state.trick[0].card.suit;
+            const leadSym = SUIT_SYMBOLS[leadSuit];
+            const trumpSym = state.trump ? SUIT_SYMBOLS[state.trump] : '';
+            const winCard = getCurrentTrickWinner().card;
+            const followCards = hand.filter(c => c.suit === leadSuit);
+
+            if (followCards.length > 0) {
+                if (card.suit !== leadSuit) {
+                    return `You must follow suit (${leadSym}).`;
+                }
+                if (winCard.suit === leadSuit && followCards.some(c => RANK_VALUE[c.rank] > RANK_VALUE[winCard.rank])) {
+                    return `You must play a higher ${leadSym} (beat ${cardLabel(winCard)}).`;
+                }
+                return `You must follow suit (${leadSym}).`;
+            }
+
+            const trumpCards = hand.filter(c => c.suit === state.trump);
+            if (trumpCards.length > 0) {
+                if (card.suit !== state.trump) {
+                    return `You're out of ${leadSym}, so you must play trump (${trumpSym}).`;
+                }
+                if (winCard.suit === state.trump && trumpCards.some(c => RANK_VALUE[c.rank] > RANK_VALUE[winCard.rank])) {
+                    return `You must play a higher trump (${trumpSym}) to beat ${cardLabel(winCard)}.`;
+                }
+                return `You must play trump (${trumpSym}).`;
+            }
+            return 'You cannot play that card right now.';
         }
 
         function secureRandomInt(max) {
@@ -1876,7 +1983,7 @@
             if (idx === -1) return;
             const card = state.hands[seat][idx];
             if (!legal.some(c => c.id === cardId)) {
-                showToast('You must follow suit / trump / head if possible!');
+                showToast(getIllegalPlayReason(seat, card));
                 return;
             }
 
@@ -1894,6 +2001,7 @@
             selectedPlayCardId = null;
             lastAnimatedCardId = card.id;
             state.trick.push({ seat, card });
+            playSound('card');
             if (seat === mySeat) triggerHaptic(10);
             if (state.trick.length < 4) {
                 state.turn = (state.turn + 1) % 4;
@@ -1913,7 +2021,10 @@
                 state.trickPoints[winTeam] += pts;
                 state.tricksWon[winTeam] += 1;
                 state.message = `${state.seats[winSeat].name} won the trick (+${pts} pt${pts === 1 ? '' : 's'})!`;
-                if (winSeat === mySeat) triggerHaptic([12, 40, 18]);
+                if (winSeat === mySeat) {
+                    triggerHaptic([12, 40, 18]);
+                    playSound('win');
+                }
 
                 renderAll();
                 triggerAITrickReactions(winSeat, winTeam);
@@ -2027,6 +2138,9 @@
             state.message = bidMade
                 ? `${bidTeam === 0 ? 'Team Blue' : 'Team Red'} made the bid of ${state.highBid}!`
                 : `${bidTeam === 0 ? 'Team Blue' : 'Team Red'} was set (-${state.highBid}).`;
+            if (!bidMade && bidTeam === SEAT_TEAMS[mySeat]) {
+                playSound('set');
+            }
 
             renderAll();
             pushState();
@@ -2519,7 +2633,8 @@
                     } else if (isPlayingMyTurn) {
                         if (settings.handView === 'fan') {
                             if (!playableIds.has(cardId)) {
-                                showToast('You must follow suit / trump / head if possible!');
+                                const tappedCard = myHand.find(c => c.id === cardId);
+                                showToast(tappedCard ? getIllegalPlayReason(mySeat, tappedCard) : 'You cannot play that card.');
                                 return;
                             }
                             if (selectedPlayCardId === cardId) {
@@ -2905,6 +3020,7 @@
             setVal('cycleHapticsVal', settings.haptics ? 'On' : 'Off', `text-xs font-bold ${settings.haptics ? 'text-emerald-300' : 'text-slate-400'}`);
             setVal('cycleThemeVal', themeLabels[settings.tableTheme] || 'Green Felt');
             setVal('cycleReactionsVal', settings.liveReactions ? 'On' : 'Off', `text-xs font-bold ${settings.liveReactions ? 'text-emerald-300' : 'text-slate-400'}`);
+            setVal('cycleSoundVal', settings.sound ? 'On' : 'Off', `text-xs font-bold ${settings.sound ? 'text-emerald-300' : 'text-slate-400'}`);
             applyTableTheme();
         }
 
@@ -3541,8 +3657,16 @@
             triggerHaptic(8);
         });
 
+        document.getElementById('cycleSoundBtn')?.addEventListener('click', () => {
+            settings.sound = !settings.sound;
+            saveSettings();
+            updateSettingsUI();
+            if (settings.sound) playSound('card');
+            triggerHaptic(8);
+        });
+
         document.getElementById('exitTopBtn')?.addEventListener('click', () => {
-            document.getElementById('exitConfirmModal').classList.remove('hidden');
+            document.getElementById('exitConfirmModal')?.classList.remove('hidden');
             updateAdvisorButtonVisibility();
         });
 
