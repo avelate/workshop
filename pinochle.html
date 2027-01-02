@@ -354,6 +354,15 @@
             border-radius: 2px;
             animation: confetti-fall var(--confetti-dur, 2.8s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
         }
+        .trophy-piece {
+            position: fixed;
+            top: -32px;
+            pointer-events: none;
+            z-index: 101;
+            line-height: 1;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+            animation: confetti-fall var(--confetti-dur, 3.0s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
         @keyframes advisor-bounce {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-10px); }
@@ -1058,6 +1067,7 @@
         const REACTION_EMOJIS = ['❤️', '😂', '😡'];
         let currentReactionEmoji = '❤️';
         let lastSeenReactionId = 0;
+        let lastSeenCelebrationId = 0;
 
         const SETTINGS_STORAGE_KEY = 'pinochle_settings_v1';
         const DEFAULT_SETTINGS = {
@@ -1304,6 +1314,23 @@
             }
         }
 
+        function launchTrophies() {
+            playSound('confetti');
+            for (let i = 0; i < 28; i++) {
+                const el = document.createElement('div');
+                el.className = 'trophy-piece';
+                el.textContent = '🏆';
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.fontSize = `${20 + Math.random() * 16}px`;
+                el.style.setProperty('--confetti-drift', `${(Math.random() * 140 - 70).toFixed(1)}px`);
+                el.style.setProperty('--confetti-rot', `${(Math.random() * 120 - 60).toFixed(0)}deg`);
+                el.style.setProperty('--confetti-dur', `${(2.6 + Math.random() * 1.4).toFixed(2)}s`);
+                el.style.animationDelay = `${(Math.random() * 0.7).toFixed(2)}s`;
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4800);
+            }
+        }
+
         function getAvatarSVG(seatIdx) {
             const emojis = ['🐼', '🧔', '👩', '👴'];
             return `<span class="flex items-center justify-center w-full h-full text-3xl leading-none">${emojis[seatIdx % emojis.length]}</span>`;
@@ -1349,6 +1376,7 @@
                 history: [],
                 lastSummary: null,
                 lastReaction: null,
+                lastCelebration: null,
                 message: 'Welcome to Pinochle!'
             };
         }
@@ -1449,6 +1477,13 @@
                     lastSeenReactionId = state.lastReaction.id;
                     spawnFloatingReaction(state.lastReaction.emoji);
                 }
+                if (state.lastCelebration && state.lastCelebration.id && state.lastCelebration.id !== lastSeenCelebrationId) {
+                    lastSeenCelebrationId = state.lastCelebration.id;
+                    if (state.lastCelebration.team === undefined || state.lastCelebration.team === SEAT_TEAMS[mySeat]) {
+                        if (state.lastCelebration.type === 'trophies') launchTrophies();
+                        else if (state.lastCelebration.type === 'confetti') launchConfetti();
+                    }
+                }
                 if (user) {
                     const idx = state.seats.findIndex(s => s.uid === user.uid);
                     if (idx !== -1) mySeat = idx;
@@ -1458,7 +1493,7 @@
                     renderRoomLobby();
                 } else {
                     document.getElementById('lobbyModal').classList.add('hidden');
-                    maybeTriggerAI();
+                    if (isHost) maybeTriggerAI();
                 }
             }, (err) => {
                 console.error('Room listener error:', err);
@@ -1779,7 +1814,7 @@
         function submitBid(seat, amount) {
             if (state.phase !== 'bidding' || state.turn !== seat) return;
 
-            if (seat === mySeat) {
+            if (mode !== 'online' && seat === mySeat) {
                 if (!handAdvisorStats.bidMistakeCounted) {
                     handAdvisorStats.totalDecisions += 1;
                 }
@@ -1858,7 +1893,7 @@
                 return;
             }
 
-            if (fromSeat === mySeat && (state.phase === 'passingToBidder' || state.phase === 'passingBack')) {
+            if (mode !== 'online' && fromSeat === mySeat && (state.phase === 'passingToBidder' || state.phase === 'passingBack')) {
                 handAdvisorStats.totalDecisions += 1;
                 const isPartnerToBidder = state.phase === 'passingToBidder';
                 const tip = evaluateSuboptimalPass(fromSeat, cardIds, isPartnerToBidder);
@@ -1927,6 +1962,9 @@
                 const hasDoublePinochle = chosen.some(o => o.label === 'Double Pinochle');
                 if (hasDoublePinochle) unlockBadge('doublePinochle');
                 if (hasAcesAround || hasRun || hasDoublePinochle) {
+                    const celId = Date.now() + Math.floor(Math.random() * 1000);
+                    lastSeenCelebrationId = celId;
+                    state.lastCelebration = { id: celId, type: 'confetti', team: SEAT_TEAMS[seat] };
                     launchConfetti();
                 }
             }
@@ -2066,7 +2104,7 @@
                 return;
             }
 
-            if (seat === mySeat && legal.length > 1) {
+            if (mode !== 'online' && seat === mySeat && legal.length > 1) {
                 handAdvisorStats.totalDecisions += 1;
                 const tip = evaluateSuboptimalPlay(seat, card, legal);
                 if (tip) {
@@ -2203,11 +2241,18 @@
             userStats.totalHands += 1;
             userStats.totalDecisions += totalDec;
             userStats.totalMistakes += mistakes;
+            let playerWonGame = false;
             if (state.phase === 'gameOver') {
                 userStats.totalGames += 1;
                 const bothCrossed = state.scores[0] >= WIN_SCORE && state.scores[1] >= WIN_SCORE;
                 const winnerTeam = bothCrossed ? bidTeam : (state.scores[0] >= WIN_SCORE ? 0 : 1);
+                if (mode === 'online') {
+                    const celId = Date.now() + Math.floor(Math.random() * 1000);
+                    lastSeenCelebrationId = celId;
+                    state.lastCelebration = { id: celId, type: 'trophies', team: winnerTeam };
+                }
                 if (winnerTeam === myTeam) {
+                    playerWonGame = true;
                     userStats.wins += 1;
                     if (maxDeficitThisGame >= 30) {
                         unlockBadge('comeback30');
@@ -2220,7 +2265,9 @@
                 ? `${bidTeam === 0 ? 'Team Blue' : 'Team Red'} made the bid of ${state.highBid}!`
                 : `${bidTeam === 0 ? 'Team Blue' : 'Team Red'} was set (-${state.highBid}).`;
             const myTeamMade = bidTeam === myTeam ? bidMade : (delta[myTeam] > delta[oppTeam]);
-            if (myTeamMade) {
+            if (playerWonGame) {
+                launchTrophies();
+            } else if (myTeamMade) {
                 playSound('handWin');
             } else {
                 playSound(!bidMade && bidTeam === myTeam ? 'set' : 'handLose');
@@ -2244,6 +2291,10 @@
                 return;
             }
             if (mode === 'online' && !isHost) return;
+            if (state.phase === 'playing' && state.trick.length >= 4) return;
+
+            const currentKey = `${state.phase}|${state.turn}|${state.trick.length}|${(state.hands[state.turn] || []).length}|${state.highBid}`;
+            if (aiTimer && aiTimerKey === currentKey) return;
 
             const baseBidDelay = SPEED_PRESETS[settings.speed]?.bid || 1500;
             const baseAiDelay = SPEED_PRESETS[settings.speed]?.ai || 750;
@@ -2255,8 +2306,10 @@
             }
 
             if (aiTimer) clearTimeout(aiTimer);
+            aiTimerKey = currentKey;
             aiTimer = setTimeout(() => {
                 aiTimer = null;
+                aiTimerKey = '';
                 if (!state.seats[state.turn]?.isAI) return;
                 if (state.phase === 'bidding') {
                     const best = evaluateAIBidStrength(state.turn);
@@ -2517,7 +2570,7 @@
                 const slot = document.getElementById(`trick${p}`);
                 if (slot) slot.innerHTML = '';
             });
-            const winningTrickCardId = (settings.playAdvisor && state.trick.length > 0)
+            const winningTrickCardId = (mode !== 'online' && settings.playAdvisor && state.trick.length > 0)
                 ? getCurrentTrickWinner().card.id
                 : null;
             state.trick.forEach(({ seat, card }) => {
@@ -2576,7 +2629,7 @@
                             <div class="font-extrabold text-white mt-1">Total: ${state.scores[1]}</div>
                         </div>
                     </div>
-                    ${typeof s.advisorGrade === 'number' ? `
+                    ${mode !== 'online' && typeof s.advisorGrade === 'number' ? `
                         <button id="advisorGradeBtn" type="button"
                             class="w-full text-left bg-slate-800/60 hover:bg-slate-800 active:scale-[0.99] border border-white/10 hover:border-white/25 rounded-xl p-3 flex items-center justify-between mt-1 transition cursor-pointer">
                             <div>
@@ -3375,7 +3428,7 @@
             }
 
             if (!btn) return;
-            const show = settings.playAdvisor && inGame;
+            const show = mode !== 'online' && settings.playAdvisor && inGame;
             btn.classList.toggle('hidden', !show);
             if (!show) {
                 btn.classList.remove('advisor-bounce');
@@ -3472,7 +3525,7 @@
         }
 
         function showSuboptimalHint(message) {
-            if (!settings.playAdvisor) return;
+            if (mode === 'online' || !settings.playAdvisor) return;
             lastHintMessage = message;
             const btn = document.getElementById('hintBtn');
             if (!btn) return;
