@@ -1208,11 +1208,84 @@
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
                     osc.start(now);
                     osc.stop(now + 0.25);
+                } else if (type === 'pass') {
+                    // Quick airy double-swish for passing 4 cards
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.exponentialRampToValueAtTime(640, now + 0.08);
+                    osc.frequency.setValueAtTime(380, now + 0.1);
+                    osc.frequency.exponentialRampToValueAtTime(720, now + 0.18);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.21);
+                } else if (type === 'handWin') {
+                    // Bright ascending fanfare chord for winning a hand
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.09);
+                    osc.frequency.setValueAtTime(783.99, now + 0.18);
+                    osc.frequency.setValueAtTime(1046.5, now + 0.27);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+                    osc.start(now);
+                    osc.stop(now + 0.58);
+                } else if (type === 'handLose') {
+                    // Gentle descending minor tone for losing a hand
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(392.0, now);
+                    osc.frequency.setValueAtTime(349.23, now + 0.12);
+                    osc.frequency.setValueAtTime(293.66, now + 0.24);
+                    gain.gain.setValueAtTime(0.07, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.48);
+                } else if (type === 'confetti') {
+                    // Sparkly rising arpeggio for confetti celebration
+                    osc.type = 'sine';
+                    [587.33, 739.99, 880.0, 1174.66, 1479.98].forEach((freq, i) => {
+                        osc.frequency.setValueAtTime(freq, now + i * 0.055);
+                    });
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                } else if (type === 'shuffle') {
+                    // Rhythmic riffle burst for shuffling/dealing
+                    osc.type = 'triangle';
+                    for (let i = 0; i < 6; i++) {
+                        const t = now + i * 0.045;
+                        osc.frequency.setValueAtTime(240 + (i % 2) * 140, t);
+                        osc.frequency.exponentialRampToValueAtTime(120, t + 0.03);
+                    }
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.32);
+                } else if (type === 'trickLose') {
+                    // Soft muted low step-down when losing a trick
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.exponentialRampToValueAtTime(195, now + 0.16);
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'advisor') {
+                    // Subtle two-note pop when the Advisor button bounces
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(659.25, now);
+                    osc.frequency.setValueAtTime(880.0, now + 0.06);
+                    gain.gain.setValueAtTime(0.055, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
                 }
             } catch (e) {}
         }
 
         function launchConfetti() {
+            playSound('confetti');
             const colors = ['#f59e0b', '#10b981', '#38bdf8', '#f43f5e', '#a855f7', '#fde047'];
             for (let i = 0; i < 65; i++) {
                 const el = document.createElement('div');
@@ -1340,8 +1413,9 @@
                 if (codeInput) codeInput.value = inviteCode;
                 document.getElementById('lobbyMainView')?.classList.add('hidden');
                 document.getElementById('lobbyMultiplayerView')?.classList.remove('hidden');
-                if (db && user) {
-                    document.getElementById('joinRoomBtn')?.click();
+                const nameInput = document.getElementById('playerNameInput');
+                if (nameInput && !nameInput.value.trim()) {
+                    nameInput.focus();
                 }
             } catch (e) {}
         }
@@ -1631,6 +1705,7 @@
 
             renderAll();
             pushState();
+            playSound('shuffle');
             playDealAnimation(state.dealer, () => {
                 if (state.phase !== 'dealing') return;
                 state.phase = 'bidding';
@@ -1799,6 +1874,7 @@
             sortHand(state.hands[toSeat]);
             sortHand(state.hands[fromSeat]);
             selectedPassCardIds = [];
+            playSound('pass');
             if (fromSeat === mySeat) triggerHaptic(14);
             if (state.phase === 'passingToBidder') {
                 state.phase = 'passingBack';
@@ -2024,6 +2100,8 @@
                 if (winSeat === mySeat) {
                     triggerHaptic([12, 40, 18]);
                     playSound('win');
+                } else if (winTeam !== SEAT_TEAMS[mySeat]) {
+                    playSound('trickLose');
                 }
 
                 renderAll();
@@ -2138,8 +2216,11 @@
             state.message = bidMade
                 ? `${bidTeam === 0 ? 'Team Blue' : 'Team Red'} made the bid of ${state.highBid}!`
                 : `${bidTeam === 0 ? 'Team Blue' : 'Team Red'} was set (-${state.highBid}).`;
-            if (!bidMade && bidTeam === SEAT_TEAMS[mySeat]) {
-                playSound('set');
+            const myTeamMade = bidTeam === myTeam ? bidMade : (delta[myTeam] > delta[oppTeam]);
+            if (myTeamMade) {
+                playSound('handWin');
+            } else {
+                playSound(!bidMade && bidTeam === myTeam ? 'set' : 'handLose');
             }
 
             renderAll();
@@ -2977,6 +3058,8 @@
                 `;
                 btn.onclick = async () => {
                     if (!user) return;
+                    const inputName = document.getElementById('playerNameInput')?.value.trim();
+                    if (inputName) myName = inputName;
                     state.seats.forEach((seat, idx) => {
                         if (seat.uid === user.uid) {
                             state.seats[idx] = { name: AI_NAMES[idx], isAI: true, uid: null, team: SEAT_TEAMS[idx] };
@@ -3352,6 +3435,7 @@
             if (hintTimer) clearTimeout(hintTimer);
             btn.classList.remove('hidden');
             btn.classList.add('advisor-bounce');
+            playSound('advisor');
             hintTimer = setTimeout(() => {
                 btn.classList.remove('advisor-bounce');
                 lastHintMessage = '';
