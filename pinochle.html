@@ -90,7 +90,7 @@
         }
         .hand-fan {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: flex-end;
             width: 100%;
             min-height: 112px;
@@ -522,7 +522,7 @@
             <div id="lobbyMainView" class="space-y-2.5">
                 <button id="startSoloBtn"
                     class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold py-3 rounded-xl transition">
-                    Play Solo
+                    Play solo
                 </button>
                 <button id="openMultiplayerBtn"
                     class="w-full bg-slate-800 hover:bg-slate-700 active:scale-[0.99] border border-white/10 text-slate-100 font-semibold py-3 rounded-xl transition">
@@ -540,7 +540,7 @@
                     <button id="backToMainLobbyBtn" type="button" class="text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-lg transition">
                         Back
                     </button>
-                    <span class="text-xs font-semibold uppercase tracking-wide text-slate-400">Online Room</span>
+                    <span class="text-xs font-semibold uppercase tracking-wide text-slate-400">Online room</span>
                     <span id="cloudStatus" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Checking...</span>
                 </div>
 
@@ -562,8 +562,8 @@
                     <div class="flex items-center justify-between gap-2 mb-2">
                         <span class="text-xs text-slate-300">Room: <strong id="lobbyRoomCode" class="text-amber-300 font-mono text-sm"></strong></span>
                         <div class="flex items-center gap-1.5">
-                            <button id="copyCodeBtn" type="button" class="text-[11px] bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded-lg">Copy Code</button>
-                            <button id="copyLinkBtn" type="button" class="text-[11px] bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-amber-200 px-2 py-1 rounded-lg">Copy Link</button>
+                            <button id="copyCodeBtn" type="button" class="text-[11px] bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded-lg">Copy code</button>
+                            <button id="copyLinkBtn" type="button" class="text-[11px] bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-amber-200 px-2 py-1 rounded-lg">Copy link</button>
                         </div>
                     </div>
                     <div id="seatGrid" class="grid grid-cols-2 gap-2 mb-3">
@@ -571,7 +571,7 @@
                     </div>
                     <button id="startOnlineGameBtn"
                         class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-sm transition">
-                        Start Game
+                        Start game
                     </button>
                 </div>
 
@@ -583,10 +583,10 @@
     <!-- Meld / Hand Summary Modal -->
     <div id="summaryModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-md p-5 shadow-2xl text-slate-100">
-            <h2 id="summaryTitle" class="text-xl font-extrabold text-white text-center mb-3">Hand Summary</h2>
+            <h2 id="summaryTitle" class="text-xl font-extrabold text-white text-center mb-3">Hand summary</h2>
             <div id="summaryContent" class="space-y-2 text-sm mb-4"></div>
             <button id="summaryNextBtn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl transition">
-                Next Hand
+                Next hand
             </button>
         </div>
     </div>
@@ -636,7 +636,7 @@
 
                 <!-- Your Stats -->
                 <div class="pt-4 border-t border-white/10">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Your Stats</h3>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Your stats</h3>
                     <div class="grid grid-cols-2 gap-2 text-center">
                         <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2">
                             <div class="text-[10px] text-slate-400">Games</div>
@@ -651,7 +651,7 @@
                             <div id="statWinPct" class="text-base font-extrabold text-emerald-300">0%</div>
                         </div>
                         <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2">
-                            <div class="text-[10px] text-slate-400">Avg Optimal</div>
+                            <div class="text-[10px] text-slate-400">Avg optimal</div>
                             <div id="statOptimalPct" class="text-base font-extrabold text-amber-300">100%</div>
                         </div>
                     </div>
@@ -669,7 +669,7 @@
     <!-- Exit Confirmation Modal -->
     <div id="exitConfirmModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-xs p-5 shadow-2xl text-slate-100 text-center">
-            <h2 class="text-lg font-extrabold text-white mb-2">Exit Game?</h2>
+            <h2 class="text-lg font-extrabold text-white mb-2">Exit game?</h2>
             <p class="text-xs text-slate-400 mb-4">Return to the main menu? You can resume solo play from the menu.</p>
             <div class="flex gap-2">
                 <button id="cancelExitBtn" type="button" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-sm transition">Cancel</button>
@@ -683,7 +683,7 @@
         <!-- Sticky Top Header -->
         <div class="shrink-0 flex items-center justify-between px-4 py-3 bg-black/30 border-b border-white/10">
             <div class="w-8"></div>
-            <h2 id="learnHeaderTitle" class="text-base font-extrabold text-white tracking-tight">Learn to Play</h2>
+            <h2 id="learnHeaderTitle" class="text-base font-extrabold text-white tracking-tight">Learn to play</h2>
             <button id="closeLearnBtn" type="button" aria-label="Close" title="Close"
                 class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold transition">
                 ✕
@@ -695,7 +695,7 @@
             <div class="max-w-md mx-auto space-y-4">
                 <!-- General Overview -->
                 <section class="bg-slate-900/90 border border-amber-400/25 rounded-2xl p-4 space-y-2">
-                    <h4 class="text-sm font-bold text-amber-300">The Big Picture</h4>
+                    <h4 class="text-sm font-bold text-amber-300">The big picture</h4>
                     <p class="text-xs text-slate-200 leading-relaxed">
                         Pinochle is a trick-taking card game played with a 48-card deck containing two copies each of nine through ace across four suits. Typically played in pairs, each round starts with players bidding on their expected score, and the highest bidder names the trump suit. Teams score points by laying down specific card combinations ("melds") and by capturing high-value cards during trick-taking.
                     </p>
@@ -704,8 +704,8 @@
                 <!-- 1. The Deck & Rank Order -->
                 <section class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 space-y-3">
                     <div class="flex items-center justify-between">
-                        <h4 class="text-sm font-bold text-white">1. The Deck &amp; Rank Order</h4>
-                        <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">48 Cards</span>
+                        <h4 class="text-sm font-bold text-white">1. The deck &amp; rank order</h4>
+                        <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">48 cards</span>
                     </div>
                     <p class="text-xs text-slate-300 leading-relaxed">
                         Pinochle uses <strong class="text-white">two copies</strong> of 9, J, Q, K, 10, and A in every suit. Watch out—<strong class="text-amber-300">10 beats King!</strong>
@@ -745,14 +745,14 @@
 
                 <!-- 2. How a Hand Flows -->
                 <section class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 space-y-3">
-                    <h4 class="text-sm font-bold text-white">2. How a Hand Flows</h4>
+                    <h4 class="text-sm font-bold text-white">2. How a hand flows</h4>
                     <div class="grid grid-cols-2 gap-2 text-xs">
                         <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2.5">
                             <div class="text-amber-300 font-bold mb-0.5">① Bid</div>
                             <p class="text-[11px] text-slate-300 leading-snug">Beat the highest bid or pass. Once everyone else passes, the highest bidder wins and declares trump.</p>
                         </div>
                         <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2.5">
-                            <div class="text-amber-300 font-bold mb-0.5">② Trump &amp; Pass</div>
+                            <div class="text-amber-300 font-bold mb-0.5">② Trump &amp; pass</div>
                             <p class="text-[11px] text-slate-300 leading-snug">Winner picks trump, then swaps 4 cards with their partner.</p>
                         </div>
                         <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2.5">
@@ -760,7 +760,7 @@
                             <p class="text-[11px] text-slate-300 leading-snug">Score bonus points for card combos before playing tricks.</p>
                         </div>
                         <div class="bg-slate-800/80 border border-white/10 rounded-xl p-2.5">
-                            <div class="text-amber-300 font-bold mb-0.5">④ Play 12 Tricks</div>
+                            <div class="text-amber-300 font-bold mb-0.5">④ Play 12 tricks</div>
                             <p class="text-[11px] text-slate-300 leading-snug">Win tricks containing A, 10, K (+1 for the last trick).</p>
                         </div>
                     </div>
@@ -768,7 +768,7 @@
 
                 <!-- 3. Meld Cheat Sheet -->
                 <section class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 space-y-2.5">
-                    <h4 class="text-sm font-bold text-white">3. Meld Cheat Sheet</h4>
+                    <h4 class="text-sm font-bold text-white">3. Meld cheat sheet</h4>
                     <div class="divide-y divide-white/10 text-xs">
                         <div class="flex items-center justify-between py-2">
                             <span class="text-slate-200 font-medium">9 of Trump</span>
@@ -818,7 +818,7 @@
 
                 <!-- 4. Trick Rules & Points -->
                 <section class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 space-y-2.5">
-                    <h4 class="text-sm font-bold text-white">4. Trick Rules &amp; Winning</h4>
+                    <h4 class="text-sm font-bold text-white">4. Trick rules &amp; winning</h4>
                     <ul class="space-y-1.5 text-xs text-slate-300 list-disc list-inside leading-relaxed">
                         <li><strong class="text-white">Follow suit</strong> if you can.</li>
                         <li><strong class="text-white">Beat the highest card</strong> on the table if able.</li>
@@ -830,7 +830,7 @@
 
                 <!-- 5. Scoring & Going Set -->
                 <section class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 space-y-2.5">
-                    <h4 class="text-sm font-bold text-white">5. Scoring &amp; Going Set</h4>
+                    <h4 class="text-sm font-bold text-white">5. Scoring &amp; going set</h4>
                     <ul class="space-y-1.5 text-xs text-slate-300 list-disc list-inside leading-relaxed">
                         <li><strong class="text-white">Hand total:</strong> Each team adds their <strong>meld + trick points</strong> together. (You must win at least <strong>1 trick</strong> to keep your meld.)</li>
                         <li><strong class="text-emerald-300">Making the bid:</strong> If the bidding team reaches or beats their bid, they <strong>add</strong> their full hand total to their score.</li>
@@ -841,7 +841,7 @@
 
                 <!-- Fun Fact -->
                 <section class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 space-y-1.5">
-                    <h4 class="text-sm font-bold text-amber-300">🤓 Fun Fact</h4>
+                    <h4 class="text-sm font-bold text-amber-300">🤓 Fun fact</h4>
                     <p class="text-xs text-slate-300 leading-relaxed">
                         Pinochle's name means "eyeglasses." The word pinochle comes from the German <em>Binokel</em> and the French <em>binocle</em>, which means "pince-nez" or "binoculars" (literally "two eyes").
                     </p>
@@ -897,7 +897,7 @@
                 </button>
                 <button id="learnNextBtn" type="button"
                     class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold py-3 rounded-xl text-sm transition">
-                    Take the Quiz
+                    Take the quiz
                 </button>
             </div>
         </div>
@@ -906,7 +906,7 @@
     <!-- Learn Exit Confirmation Modal -->
     <div id="learnExitConfirmModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[65] hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-xs p-5 shadow-2xl text-slate-100 text-center">
-            <h2 class="text-lg font-extrabold text-white mb-2">Exit Learn to Play?</h2>
+            <h2 class="text-lg font-extrabold text-white mb-2">Exit learn to play?</h2>
             <p class="text-xs text-slate-400 mb-4">Return to the main menu?</p>
             <div class="flex gap-2">
                 <button id="cancelLearnExitBtn" type="button" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-sm transition">Stay</button>
@@ -919,7 +919,7 @@
     <div id="historyModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-lg p-5 shadow-2xl text-slate-100 max-h-[85vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
-                <h2 class="text-lg font-extrabold text-white">Game History</h2>
+                <h2 class="text-lg font-extrabold text-white">Game history</h2>
                 <button id="closeHistoryBtn" type="button" aria-label="Close" title="Close"
                     class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold transition">
                     ✕
@@ -935,7 +935,7 @@
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-2xl p-5 shadow-2xl text-slate-100 max-h-[88vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
                 <div>
-                    <h2 class="text-lg font-extrabold text-white">Your Cards (Grouped by Suit)</h2>
+                    <h2 class="text-lg font-extrabold text-white">Your cards (grouped by suit)</h2>
                     <p id="zoomHandHint" class="text-xs text-slate-400">Tap any highlighted card to play it when it's your turn.</p>
                 </div>
                 <button id="closeZoomHandBtn" type="button" aria-label="Close" title="Close"
@@ -963,7 +963,7 @@
             <div class="flex items-center justify-between mb-2">
                 <h2 class="text-base font-extrabold text-white flex items-center gap-2">
                     <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 inline-flex items-center justify-center text-xs font-black">!</span>
-                    <span>Advisor Tip</span>
+                    <span>Advisor tip</span>
                 </h2>
                 <button id="closeHintBtn" type="button" aria-label="Close" title="Close"
                     class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold transition">
@@ -978,7 +978,7 @@
     <div id="advisorReviewModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-sm p-5 shadow-2xl text-slate-100 max-h-[82vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
-                <h2 class="text-base font-extrabold text-white">Hand Review</h2>
+                <h2 class="text-base font-extrabold text-white">Hand review</h2>
                 <button id="closeAdvisorReviewBtn" type="button" aria-label="Close" title="Close"
                     class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold transition">
                     ✕
@@ -2332,40 +2332,40 @@
                 }
                 document.getElementById('summaryTitle').textContent = state.phase === 'gameOver'
                     ? gameOverTitle
-                    : 'Hand Complete';
+                    : 'Hand complete';
                 const bidBadge = s
                     ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full ${s.bidMade ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-rose-500/20 text-rose-300 border border-rose-400/40'}">BID ${s.highBid} ${s.bidMade ? 'MADE' : 'SET'}</span>`
                     : '';
                 document.getElementById('summaryContent').innerHTML = s ? `
                     <div class="grid grid-cols-2 gap-2">
-                        <div class="bg-blue-950/60 border border-blue-500/30 rounded-xl p-2.5">
+                        <div class="bg-slate-800/60 border border-white/10 rounded-xl p-2.5">
                             <div class="flex flex-wrap items-center justify-between gap-1 font-bold text-blue-300">
                                 <span>Team Blue</span>
                                 ${s.bidTeam === 0 ? bidBadge : ''}
                             </div>
                             <div class="text-xs text-slate-300 mt-0.5">Meld: ${s.meldsByTeam[0]} • Tricks: ${s.trickPoints[0]}</div>
-                            <div class="font-extrabold text-amber-300 mt-1">Total: ${state.scores[0]}</div>
+                            <div class="font-extrabold text-white mt-1">Total: ${state.scores[0]}</div>
                         </div>
-                        <div class="bg-red-950/60 border border-red-500/30 rounded-xl p-2.5">
+                        <div class="bg-slate-800/60 border border-white/10 rounded-xl p-2.5">
                             <div class="flex flex-wrap items-center justify-between gap-1 font-bold text-red-300">
                                 <span>Team Red</span>
                                 ${s.bidTeam === 1 ? bidBadge : ''}
                             </div>
                             <div class="text-xs text-slate-300 mt-0.5">Meld: ${s.meldsByTeam[1]} • Tricks: ${s.trickPoints[1]}</div>
-                            <div class="font-extrabold text-amber-300 mt-1">Total: ${state.scores[1]}</div>
+                            <div class="font-extrabold text-white mt-1">Total: ${state.scores[1]}</div>
                         </div>
                     </div>
                     ${typeof s.advisorGrade === 'number' ? `
                         <button id="advisorGradeBtn" type="button"
-                            class="w-full text-left bg-slate-800/80 hover:bg-slate-800 active:scale-[0.99] border border-amber-400/30 hover:border-amber-400/60 rounded-xl p-3 flex items-center justify-between mt-1 transition cursor-pointer">
+                            class="w-full text-left bg-slate-800/60 hover:bg-slate-800 active:scale-[0.99] border border-white/10 hover:border-white/25 rounded-xl p-3 flex items-center justify-between mt-1 transition cursor-pointer">
                             <div>
-                                <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-                                    <span>Advisor Grade</span>
+                                <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                    <span>Advisor grade</span>
                                     <span class="text-[10px] font-medium text-slate-400">• Tap to review</span>
                                 </div>
                                 <div class="text-[11px] text-slate-400">${s.advisorMistakes === 0 ? 'Perfect play! Zero mistakes.' : `${s.advisorMistakes} suboptimal move${s.advisorMistakes === 1 ? '' : 's'} out of ${s.advisorDecisions} decision${s.advisorDecisions === 1 ? '' : 's'}.`}</div>
                             </div>
-                            <div class="text-2xl font-black ${s.advisorGrade === 100 ? 'text-emerald-400' : s.advisorGrade >= 80 ? 'text-amber-300' : 'text-rose-400'}">${s.advisorGrade}%</div>
+                            <div class="text-2xl font-black text-white">${s.advisorGrade}%</div>
                         </button>
                     ` : ''}
                 ` : '';
@@ -2388,7 +2388,7 @@
                         updateAdvisorButtonVisibility();
                     };
                 }
-                document.getElementById('summaryNextBtn').textContent = state.phase === 'gameOver' ? 'New Game' : 'Next Hand';
+                document.getElementById('summaryNextBtn').textContent = state.phase === 'gameOver' ? 'New game' : 'Next hand';
                 summaryModal.classList.remove('hidden');
             } else {
                 summaryModal.classList.add('hidden');
@@ -2423,7 +2423,7 @@
                 actionPanel.innerHTML = `
                     <button id="confirmPassBtn" ${selectedPassCardIds.length === 4 ? '' : 'disabled'}
                         class="bg-sky-500 disabled:bg-slate-700 disabled:text-slate-400 hover:bg-sky-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition">
-                        Pass Selected (${selectedPassCardIds.length}/4)
+                        Pass selected (${selectedPassCardIds.length}/4)
                     </button>
                 `;
                 const passBtn = document.getElementById('confirmPassBtn');
@@ -2460,8 +2460,18 @@
                 handEl.className = 'hand-grouped';
                 handEl.innerHTML = renderHandGroupedHTML(myHand, playableIds, selectedIds);
             } else {
-                const selectedCards = isPassing ? myHand.filter(c => selectedIds.has(c.id)) : [];
-                const remainingCards = isPassing ? myHand.filter(c => !selectedIds.has(c.id)) : myHand;
+                const suitOrder = [...SUITS].sort((a, b) => {
+                    const countA = myHand.filter(c => c.suit === a).length;
+                    const countB = myHand.filter(c => c.suit === b).length;
+                    if (countB !== countA) return countB - countA;
+                    return SUITS.indexOf(a) - SUITS.indexOf(b);
+                });
+                const sortedFanHand = [...myHand].sort((a, b) => {
+                    if (a.suit !== b.suit) return suitOrder.indexOf(a.suit) - suitOrder.indexOf(b.suit);
+                    return RANK_VALUE[a.rank] - RANK_VALUE[b.rank];
+                });
+                const selectedCards = isPassing ? sortedFanHand.filter(c => selectedIds.has(c.id)) : [];
+                const remainingCards = isPassing ? sortedFanHand.filter(c => !selectedIds.has(c.id)) : sortedFanHand;
 
                 if (isPassing) {
                     handEl.className = 'flex flex-col gap-1 w-full mt-1';
@@ -2473,7 +2483,7 @@
                     handEl.innerHTML = `${trayHTML}<div class="hand-fan hand-fan-tight">${remainingCards.map(c => createCardHTML(c, playableIds.has(c.id), false)).join('')}</div>`;
                 } else {
                     handEl.className = 'hand-fan';
-                    handEl.innerHTML = myHand.map(c => {
+                    handEl.innerHTML = sortedFanHand.map(c => {
                         const extra = (isPlayingMyTurn && c.id === selectedPlayCardId) ? 'selected-play' : '';
                         return createCardHTML(c, playableIds.has(c.id), false, extra);
                     }).join('');
@@ -2713,7 +2723,7 @@
                 manualPickerHTML = `
                     <div class="mt-4 pt-3 border-t border-white/10">
                         <div class="flex items-center justify-between gap-2 mb-2">
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Select All Your Melds</h3>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Select all your melds</h3>
                             <span class="text-xs font-bold text-emerald-300">${chosenTotal} pts</span>
                         </div>
                         <div class="flex flex-wrap gap-1.5 mb-3">
@@ -2739,7 +2749,7 @@
                         </div>
                         <button id="confirmMyMeldBtn" type="button" ${allMeldSelected ? '' : 'disabled'}
                             class="w-full ${allMeldSelected ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 border border-white/10 text-slate-400 cursor-not-allowed'} font-bold py-2.5 rounded-xl text-sm transition">
-                            ${allMeldSelected ? `Confirm Meld (${chosenTotal} pts)` : `Select all meld to continue (${opts.length - remainingCount}/${opts.length})`}
+                            ${allMeldSelected ? `Confirm meld (${chosenTotal} pts)` : `Select all meld to continue (${opts.length - remainingCount}/${opts.length})`}
                         </button>
                     </div>
                 `;
@@ -2785,17 +2795,17 @@
                         ${mathematicallyImpossible ? `
                             <button id="overlayGoSetBtn" type="button"
                                 class="w-full ${SEAT_TEAMS[mySeat] === bidTeam ? 'bg-red-700 hover:bg-red-600 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white'} font-bold py-3 rounded-xl text-sm transition">
-                                ${SEAT_TEAMS[mySeat] === bidTeam ? `Go Set (-${state.highBid})` : `Continue (${bidTeam === 0 ? 'Blue' : 'Red'} Set -${state.highBid})`}
+                                ${SEAT_TEAMS[mySeat] === bidTeam ? `Go set (-${state.highBid})` : `Continue (${bidTeam === 0 ? 'Blue' : 'Red'} set -${state.highBid})`}
                             </button>
                         ` : `
                             <button id="overlayStartTricksBtn" type="button" ${allSubmitted ? '' : 'disabled'}
                                 class="w-full ${allSubmitted ? 'bg-amber-500 hover:bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-500 cursor-not-allowed'} font-bold py-3 rounded-xl text-sm transition">
-                                ${allSubmitted ? 'Start Playing' : 'Confirm Your Meld First'}
+                                ${allSubmitted ? 'Start playing' : 'Confirm your meld first'}
                             </button>
                             ${SEAT_TEAMS[mySeat] === bidTeam ? `
                                 <button id="overlayGoSetBtn" type="button"
                                     class="w-full bg-white/10 hover:bg-red-700/80 text-rose-200 hover:text-white font-semibold py-2 rounded-xl text-xs transition">
-                                    Go Set (-${state.highBid})
+                                    Go set (-${state.highBid})
                                 </button>
                             ` : ''}
                         `}
@@ -3368,7 +3378,7 @@
             const scoreBanner = `
                 <div class="bg-slate-900/90 border border-amber-400/25 rounded-2xl p-3.5 flex items-center justify-between">
                     <div>
-                        <div class="text-sm font-extrabold text-amber-300">Beginner Scenarios Quiz</div>
+                        <div class="text-sm font-extrabold text-amber-300">Beginner scenarios quiz</div>
                         <div class="text-[11px] text-slate-400">${answeredCount}/${LEARN_QUIZ_QUESTIONS.length} answered</div>
                     </div>
                     <div class="text-right">
@@ -3421,7 +3431,7 @@
             }).join('');
 
             const retryBtn = answeredCount === LEARN_QUIZ_QUESTIONS.length
-                ? `<button id="retryQuizBtn" type="button" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm transition">Retry Quiz</button>`
+                ? `<button id="retryQuizBtn" type="button" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm transition">Retry quiz</button>`
                 : '';
 
             box.innerHTML = questionsHTML + scoreBanner + retryBtn;
@@ -3582,7 +3592,7 @@
                 if (nextBtn) {
                     nextBtn.classList.remove('flex-1');
                     nextBtn.classList.add('w-full');
-                    nextBtn.textContent = 'Take the Quiz';
+                    nextBtn.textContent = 'Take the quiz';
                 }
                 if (guide) guide.scrollTop = 0;
             } else if (step === 'quiz') {
@@ -3592,7 +3602,7 @@
                 if (nextBtn) {
                     nextBtn.classList.remove('w-full');
                     nextBtn.classList.add('flex-1');
-                    nextBtn.textContent = 'Meet the Advisor';
+                    nextBtn.textContent = 'Meet the advisor';
                 }
                 if (quiz) quiz.scrollTop = 0;
             } else if (step === 'advisor') {
@@ -3601,7 +3611,7 @@
                 if (nextBtn) {
                     nextBtn.classList.remove('w-full');
                     nextBtn.classList.add('flex-1');
-                    nextBtn.textContent = 'Start Playing';
+                    nextBtn.textContent = 'Start playing';
                 }
                 if (advisor) advisor.scrollTop = 0;
             }
