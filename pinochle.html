@@ -595,7 +595,7 @@
 
                 <p id="lobbyError" class="text-xs text-rose-400 mt-2 text-center hidden"></p>
             </div>
-            <div class="text-center mt-5 text-[10px] font-medium text-slate-500 tracking-wide select-none">v2.02</div>
+            <div class="text-center mt-5 text-[10px] font-medium text-slate-500 tracking-wide select-none">v2.03</div>
         </div>
     </div>
 
@@ -606,6 +606,29 @@
             <div id="summaryContent" class="space-y-2 text-sm mb-4"></div>
             <button id="summaryNextBtn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl transition">
                 Next hand
+            </button>
+        </div>
+    </div>
+
+    <!-- Donation Modal (shown every 2nd game won) -->
+    <div id="donationModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
+        <div class="relative bg-slate-900 border border-amber-400/25 rounded-3xl w-full max-w-sm p-6 shadow-2xl text-slate-100 text-center">
+            <button id="closeDonationBtn" type="button" aria-label="Return to Home" title="Return to Home"
+                class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold transition">
+                ✕
+            </button>
+            <div class="text-3xl mb-2">❤️</div>
+            <h2 class="text-xl font-extrabold text-white mb-3">Support Pinochle</h2>
+            <p class="text-sm text-slate-300 leading-relaxed mb-5">
+                I made this game in dedication to my grandma Jackie, the best pinochle player I know. I work on projects like this in my free time. Please consider a donation to help me keep the game free, ad-free, and cover my server costs!
+            </p>
+            <a href="https://ko-fi.com/dh1212" target="_blank" rel="noopener noreferrer"
+                class="block w-full bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-slate-950 font-bold py-3 rounded-xl text-sm transition mb-2.5">
+                ☕ Donate on Ko-fi
+            </a>
+            <button id="donationContinueBtn" type="button"
+                class="w-full bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 font-semibold py-2.5 rounded-xl text-sm transition">
+                Maybe later
             </button>
         </div>
     </div>
@@ -1104,7 +1127,7 @@
         const STATS_STORAGE_KEY = 'pinochle_user_stats_v1';
         const BADGE_DEFS = [
             { id: 'doublePinochle', label: 'Double Pinochle', emoji: '💎' },
-            { id: 'comeback30',     label: '30-Pt Comeback',  emoji: '🔥' },
+            { id: 'comeback30',     label: '50-Pt Comeback',  emoji: '🔥' },
             { id: 'hand40',         label: '40+ Hand',        emoji: '⭐' },
             { id: 'hand50',         label: '50+ Hand',        emoji: '🌟' },
             { id: 'hand75',         label: '75+ Hand',        emoji: '🏅' },
@@ -2255,7 +2278,7 @@
                 if (winnerTeam === myTeam) {
                     playerWonGame = true;
                     userStats.wins += 1;
-                    if (maxDeficitThisGame >= 30) {
+                    if (maxDeficitThisGame >= 50) {
                         unlockBadge('comeback30');
                     }
                 }
@@ -3406,6 +3429,7 @@
             const overlayIds = [
                 'meldShowcase',
                 'summaryModal',
+                'donationModal',
                 'settingsModal',
                 'exitConfirmModal',
                 'learnExitConfirmModal',
@@ -4127,7 +4151,39 @@
             document.getElementById('summaryModal').classList.add('hidden');
             updateAdvisorButtonVisibility();
             const isGameOver = state.phase === 'gameOver';
+            if (isGameOver) {
+                const s = state.lastSummary;
+                const bothCrossed = state.scores[0] >= WIN_SCORE && state.scores[1] >= WIN_SCORE;
+                const winnerTeam = bothCrossed && s
+                    ? s.bidTeam
+                    : (state.scores[0] >= WIN_SCORE ? 0 : 1);
+                const playerWon = winnerTeam === SEAT_TEAMS[mySeat];
+                if (playerWon && userStats.wins > 0 && userStats.wins % 2 === 0) {
+                    document.getElementById('donationModal')?.classList.remove('hidden');
+                    updateAdvisorButtonVisibility();
+                    return;
+                }
+            }
             startNewHand(isGameOver);
+        });
+
+        document.getElementById('closeDonationBtn')?.addEventListener('click', () => {
+            document.getElementById('donationModal')?.classList.add('hidden');
+            if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; aiTimerKey = ''; }
+            if (trickTimer) { clearTimeout(trickTimer); trickTimer = null; }
+            if (dealTimer) { clearTimeout(dealTimer); dealTimer = null; }
+            state.phase = 'lobby';
+            document.getElementById('resumeGameBtn')?.classList.add('hidden');
+            document.getElementById('lobbyMainView')?.classList.remove('hidden');
+            document.getElementById('lobbyMultiplayerView')?.classList.add('hidden');
+            document.getElementById('lobbyModal')?.classList.remove('hidden');
+            updateAdvisorButtonVisibility();
+        });
+
+        document.getElementById('donationContinueBtn')?.addEventListener('click', () => {
+            document.getElementById('donationModal')?.classList.add('hidden');
+            updateAdvisorButtonVisibility();
+            startNewHand(true);
         });
 
         (() => {
