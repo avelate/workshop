@@ -2283,8 +2283,8 @@
                 }
             }, delay);
         }
-
-        function getAIMistakeRate() {
+        function getAIMistakeRate(seat) {
+            if (state.seats[seat]?.name === 'Clara') return 0.05;
             if (settings.difficulty === 'easy') return 0.40;
             if (settings.difficulty === 'medium') return 0.25;
             return 0.05;
@@ -2295,7 +2295,7 @@
 
             const optimalCards = legal.filter(c => !evaluateSuboptimalPlay(seat, c, legal));
             const suboptimalCards = legal.filter(c => Boolean(evaluateSuboptimalPlay(seat, c, legal)));
-            const mistakeRate = getAIMistakeRate();
+            const mistakeRate = getAIMistakeRate(seat);
 
             const shouldMakeMistake = mistakeRate > 0 && suboptimalCards.length > 0 && Math.random() < mistakeRate;
             if (shouldMakeMistake) {
