@@ -595,7 +595,7 @@
 
                 <p id="lobbyError" class="text-xs text-rose-400 mt-2 text-center hidden"></p>
             </div>
-            <div class="text-center mt-5 text-[10px] font-medium text-slate-500 tracking-wide select-none">v2.01</div>
+            <div class="text-center mt-5 text-[10px] font-medium text-slate-500 tracking-wide select-none">v2.02</div>
         </div>
     </div>
 
@@ -3185,6 +3185,8 @@
             setVal('cycleThemeVal', themeLabels[settings.tableTheme] || 'Green Felt');
             setVal('cycleReactionsVal', settings.liveReactions ? 'On' : 'Off', `text-xs font-bold ${settings.liveReactions ? 'text-emerald-300' : 'text-slate-400'}`);
             setVal('cycleSoundVal', settings.sound ? 'On' : 'Off', `text-xs font-bold ${settings.sound ? 'text-emerald-300' : 'text-slate-400'}`);
+            document.getElementById('cycleAdvisorBtn')?.classList.toggle('hidden', mode === 'online');
+            document.getElementById('cycleReactionsBtn')?.classList.toggle('hidden', mode !== 'online');
             applyTableTheme();
         }
 
