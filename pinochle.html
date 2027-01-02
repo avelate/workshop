@@ -1049,6 +1049,7 @@
         let selectedMeldIds = [];
         let lastMeldHandKey = '';
         let lastAnimatedCardId = null;
+        let lockedSuitOrder = null;
 
         let lastHintMessage = '';
         let hintTimer = null;
@@ -1411,6 +1412,7 @@
                 if (!inviteCode) return;
                 const codeInput = document.getElementById('roomCodeInput');
                 if (codeInput) codeInput.value = inviteCode;
+                document.getElementById('createRoomBtn')?.classList.add('hidden');
                 document.getElementById('lobbyMainView')?.classList.add('hidden');
                 document.getElementById('lobbyMultiplayerView')?.classList.remove('hidden');
                 const nameInput = document.getElementById('playerNameInput');
@@ -1693,6 +1695,7 @@
             selectedPlayCardId = null;
             selectedMeldIds = [];
             lastMeldHandKey = '';
+            lockedSuitOrder = null;
             handAdvisorStats = { totalDecisions: 0, mistakes: 0, bidMistakeCounted: false, details: [] };
             state.trick = [];
             state.trickPoints = [0, 0];
@@ -2344,35 +2347,55 @@
             return best;
         }
 
-        // ============================================================
-        // RENDERING
-        // ============================================================
-        function createCardHTML(card, isPlayable = false, isSelected = false, extraClass = '') {
+        function createCardHTML(card, playable = false, selected = false, extraClass = '') {
             const color = SUIT_COLORS[card.suit];
             const sym = SUIT_SYMBOLS[card.suit];
+            const selClass = selected ? 'selected-pass' : '';
+            const playClass = playable ? 'playable' : 'disabled';
             return `
-                <div data-card-id="${card.id}"
-                    class="playing-card w-12 h-16 sm:w-14 sm:h-20 shrink-0 ${isPlayable ? 'playable' : 'disabled'} ${isSelected ? 'selected-pass' : ''} ${extraClass}">
-                    <div class="flex justify-between items-start leading-none ${color} font-extrabold text-[11px] sm:text-xs">
-                        <span>${card.rank}</span>
-                        <span>${sym}</span>
+                <div data-card-id="${card.id}" class="playing-card w-11 h-16 sm:w-12 sm:h-[70px] ${color} ${playClass} ${selClass} ${extraClass}">
+                    <div class="flex flex-col items-start leading-none">
+                        <span class="text-xs sm:text-sm font-extrabold">${card.rank}</span>
+                        <span class="text-xs sm:text-sm -mt-0.5">${sym}</span>
                     </div>
-                    <div class="text-center text-lg sm:text-xl leading-none ${color}">${sym}</div>
-                    <div class="flex justify-between items-end leading-none ${color} font-extrabold text-[10px] rotate-180">
-                        <span>${card.rank}</span>
-                        <span>${sym}</span>
-                    </div>
+                    <div class="self-end text-sm sm:text-base font-black leading-none opacity-85">${sym}</div>
                 </div>
             `;
         }
 
-        function renderHandGroupedHTML(hand, playableIds, selectedIds) {
-            const orderedSuits = [...SUITS].sort((a, b) => {
-                const countA = hand.filter(c => c.suit === a).length;
-                const countB = hand.filter(c => c.suit === b).length;
-                if (countB !== countA) return countB - countA;
+        function getLockedSuitOrder(hand) {
+            if (lockedSuitOrder && lockedSuitOrder.length === 4) {
+                return lockedSuitOrder;
+            }
+            if (!hand || hand.length === 0) return [...SUITS];
+
+            const isRed = (s) => s === 'hearts' || s === 'diamonds';
+            const counts = {};
+            SUITS.forEach(s => { counts[s] = hand.filter(c => c.suit === s).length; });
+
+            const byCount = [...SUITS].sort((a, b) => {
+                if (counts[b] !== counts[a]) return counts[b] - counts[a];
                 return SUITS.indexOf(a) - SUITS.indexOf(b);
             });
+
+            const first = byCount[0];
+            const firstIsRed = isRed(first);
+            const oppColor = byCount.filter(s => isRed(s) !== firstIsRed);
+            const sameColor = byCount.filter(s => s !== first && isRed(s) === firstIsRed);
+
+            const order = [first];
+            if (oppColor[0]) order.push(oppColor[0]);
+            if (sameColor[0]) order.push(sameColor[0]);
+            if (oppColor[1]) order.push(oppColor[1]);
+
+            if (hand.length >= 12) {
+                lockedSuitOrder = order;
+            }
+            return order;
+        }
+
+        function renderHandGroupedHTML(hand, playableIds, selectedIds) {
+            const orderedSuits = getLockedSuitOrder(hand);
             return orderedSuits.map(suit => {
                 const cards = hand.filter(c => c.suit === suit);
                 if (cards.length === 0) return '';
@@ -2658,12 +2681,7 @@
                 handEl.className = 'hand-grouped';
                 handEl.innerHTML = renderHandGroupedHTML(myHand, playableIds, selectedIds);
             } else {
-                const suitOrder = [...SUITS].sort((a, b) => {
-                    const countA = myHand.filter(c => c.suit === a).length;
-                    const countB = myHand.filter(c => c.suit === b).length;
-                    if (countB !== countA) return countB - countA;
-                    return SUITS.indexOf(a) - SUITS.indexOf(b);
-                });
+                const suitOrder = getLockedSuitOrder(myHand);
                 const sortedFanHand = [...myHand].sort((a, b) => {
                     if (a.suit !== b.suit) return suitOrder.indexOf(a.suit) - suitOrder.indexOf(b.suit);
                     return RANK_VALUE[a.rank] - RANK_VALUE[b.rank];
@@ -3046,18 +3064,24 @@
             grid.innerHTML = '';
             state.seats.forEach((s, i) => {
                 const isMine = user && s.uid === user.uid;
+                const isClaimedByOther = !s.isAI && s.uid && (!user || s.uid !== user.uid);
                 const justArrived = !s.isAI && s.uid && s.uid !== prevSeatUids[i];
                 const teamLabel = SEAT_TEAMS[i] === 0 ? 'Team Blue' : 'Team Red';
                 const btn = document.createElement('button');
+                btn.disabled = isClaimedByOther;
                 btn.className = `p-2.5 rounded-xl border text-left text-xs transition ${
-                    isMine ? 'border-amber-400 bg-amber-500/20' : 'border-slate-700 bg-slate-900/70 hover:border-slate-500'
+                    isMine
+                        ? 'border-amber-400 bg-amber-500/20'
+                        : isClaimedByOther
+                            ? 'border-slate-800 bg-slate-900/40 opacity-60 cursor-not-allowed'
+                            : 'border-slate-700 bg-slate-900/70 hover:border-slate-500'
                 }${justArrived ? ' seat-arrive' : ''}`;
                 btn.innerHTML = `
                     <div class="font-bold ${SEAT_TEAMS[i] === 0 ? 'text-blue-300' : 'text-red-300'}">${teamLabel}</div>
-                    <div class="text-slate-200 truncate mt-0.5">${s.isAI ? `${s.name} (AI)` : s.name}</div>
+                    <div class="text-slate-200 truncate mt-0.5">${s.isAI ? `${s.name} (AI)` : (isClaimedByOther ? `${s.name} (Taken)` : s.name)}</div>
                 `;
                 btn.onclick = async () => {
-                    if (!user) return;
+                    if (!user || isClaimedByOther) return;
                     const inputName = document.getElementById('playerNameInput')?.value.trim();
                     if (inputName) myName = inputName;
                     state.seats.forEach((seat, idx) => {
@@ -3878,6 +3902,7 @@
             mode = 'solo';
             roomCode = null;
             prevSeatUids = [null, null, null, null];
+            document.getElementById('createRoomBtn')?.classList.remove('hidden');
             document.getElementById('roomLobbyPanel')?.classList.add('hidden');
             document.getElementById('roomControlsRow')?.classList.remove('hidden');
             document.getElementById('lobbyMultiplayerView')?.classList.add('hidden');
