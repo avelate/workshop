@@ -3828,6 +3828,43 @@
             }
         }
 
+        document.getElementById('openLearnBtn')?.addEventListener('click', () => {
+            quizAnswers = [];
+            setLearnStep('guide');
+            document.getElementById('learnModal')?.classList.remove('hidden');
+            updateAdvisorButtonVisibility();
+        });
+
+        document.getElementById('closeLearnBtn')?.addEventListener('click', () => {
+            document.getElementById('learnExitConfirmModal')?.classList.remove('hidden');
+        });
+
+        document.getElementById('cancelLearnExitBtn')?.addEventListener('click', () => {
+            document.getElementById('learnExitConfirmModal')?.classList.add('hidden');
+        });
+
+        document.getElementById('confirmLearnExitBtn')?.addEventListener('click', () => {
+            document.getElementById('learnExitConfirmModal')?.classList.add('hidden');
+            document.getElementById('learnModal')?.classList.add('hidden');
+            updateAdvisorButtonVisibility();
+        });
+
+        document.getElementById('learnBackBtn')?.addEventListener('click', () => {
+            if (learnStep === 'advisor') setLearnStep('quiz');
+            else if (learnStep === 'quiz') setLearnStep('guide');
+        });
+
+        document.getElementById('learnNextBtn')?.addEventListener('click', () => {
+            if (learnStep === 'guide') {
+                setLearnStep('quiz');
+            } else if (learnStep === 'quiz') {
+                setLearnStep('advisor');
+            } else {
+                document.getElementById('learnModal')?.classList.add('hidden');
+                document.getElementById('startSoloBtn')?.click();
+            }
+        });
+
         document.getElementById('openMultiplayerBtn')?.addEventListener('click', () => {
             document.getElementById('lobbyMainView')?.classList.add('hidden');
             document.getElementById('lobbyMultiplayerView')?.classList.remove('hidden');
