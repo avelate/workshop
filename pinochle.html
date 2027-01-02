@@ -2785,7 +2785,7 @@
         }
 
         function triggerAITrickReactions(winSeat, winTeam) {
-            if (!settings.liveReactions) return;
+            if (mode !== 'online' || !settings.liveReactions) return;
             state.seats.forEach((s, idx) => {
                 if (!s.isAI) return;
                 let emoji = null;
@@ -3255,6 +3255,7 @@
             const byRankAsc = [...legal].sort((a, b) => RANK_VALUE[a.rank] - RANK_VALUE[b.rank]);
             const lowestLegal = byRankAsc[0];
             const isDeclarerTeam = SEAT_TEAMS[state.highBidder] === myTeam;
+            const partnerTookBid = isDeclarerTeam && state.highBidder !== seat;
             const isFirstLead = state.hands[seat].length === 12;
 
             if (state.trick.length === 0) {
@@ -3262,7 +3263,17 @@
                 const offAces = legal.filter(c => !isTrump(c) && c.rank === 'A');
 
                 if (isFirstLead && isDeclarerTeam && trumpAces.length > 0 && !isTrump(playedCard)) {
-                    return `As declarer, leading your ${cardLabel(trumpAces[0])} (Ace of trump) first is best to pull opponents' trump before playing side suits.`;
+                    return partnerTookBid
+                        ? `Your partner took the bid—leading your ${cardLabel(trumpAces[0])} (Ace of trump) first pulls opponents' trump so your team can keep maximum points.`
+                        : `As declarer, leading your ${cardLabel(trumpAces[0])} (Ace of trump) first is best to pull opponents' trump before playing side suits.`;
+                }
+
+                // When your partner took the bid, lead a low trump to help draw out opponents' trump if you have a non-point trump and no trump Ace
+                if (partnerTookBid && isFirstLead && trumpAces.length === 0 && offAces.length === 0) {
+                    const lowTrumps = legal.filter(c => isTrump(c) && !isCounter(c));
+                    if (lowTrumps.length > 0 && !isTrump(playedCard)) {
+                        return `Your partner took the bid—leading a low trump (${cardLabel(lowTrumps[0])}) helps pull opponents' trump so your partner's winning cards can collect maximum points.`;
+                    }
                 }
 
                 // Lead a singleton off-suit Ace so it isn't killed by its twin later
@@ -3306,7 +3317,9 @@
                     .sort((a, b) => RANK_VALUE[b.rank] - RANK_VALUE[a.rank]);
                 if (feedablePointers.length > 0) {
                     const bestPointer = feedablePointers[0];
-                    return `Your partner is likely winning this trick—giving them a pointer like ${cardLabel(bestPointer)} helps your team score extra points.`;
+                    return partnerTookBid
+                        ? `Your partner took the bid and is likely winning this trick—feeding them ${cardLabel(bestPointer)} helps your team maximize points to make the bid.`
+                        : `Your partner is likely winning this trick—giving them a pointer like ${cardLabel(bestPointer)} helps your team score extra points.`;
                 }
             }
 
@@ -3354,7 +3367,7 @@
             const inGame = state.phase !== 'lobby' && !anyOverlayOpen;
 
             if (reactionContainer) {
-                const showReactions = inGame && settings.liveReactions;
+                const showReactions = inGame && mode === 'online' && settings.liveReactions;
                 reactionContainer.classList.toggle('hidden', !showReactions);
                 if (!showReactions) {
                     document.getElementById('reactionPicker')?.classList.add('hidden');
@@ -3409,10 +3422,13 @@
                 const isTrump = (c) => c.suit === state.trump;
                 const isCounter = (c) => TRICK_POINTS[c.rank] > 0;
                 const myTeam = SEAT_TEAMS[mySeat];
+                const partnerTookBid = SEAT_TEAMS[state.highBidder] === myTeam && state.highBidder !== mySeat;
 
                 if (state.trick.length === 0) {
                     if (isTrump(pick) && pick.rank === 'A') {
-                        return `Play ${cardLabel(pick)} — pulls opponents' trump and keeps control.`;
+                        return partnerTookBid
+                            ? `Play ${cardLabel(pick)} — your partner took the bid, so pulling trump helps your team keep maximum points.`
+                            : `Play ${cardLabel(pick)} — pulls opponents' trump and keeps control.`;
                     }
                     if (!isTrump(pick) && pick.rank === 'A') {
                         const loneAce = (state.hands[mySeat] || []).filter(c => c.suit === pick.suit).length === 1;
@@ -3421,7 +3437,9 @@
                             : `Play ${cardLabel(pick)} — safely wins the trick with the top card.`;
                     }
                     if (!isCounter(pick)) {
-                        return `Play ${cardLabel(pick)} — safe low lead that protects your point cards.`;
+                        return partnerTookBid && isTrump(pick)
+                            ? `Play ${cardLabel(pick)} — helps your partner pull opponents' trump to maximize team points.`
+                            : `Play ${cardLabel(pick)} — safe low lead that protects your point cards.`;
                     }
                     return `Play ${cardLabel(pick)} — your strongest legal lead for keeping control.`;
                 }
@@ -3438,7 +3456,9 @@
                     return `Play ${cardLabel(pick)} — lowest card that wins the trick, saving stronger ones.`;
                 }
                 if (partnerWinning && isCounter(pick)) {
-                    return `Play ${cardLabel(pick)} — feeds points to your winning partner.`;
+                    return partnerTookBid
+                        ? `Play ${cardLabel(pick)} — feeds extra points to your partner to help make the bid.`
+                        : `Play ${cardLabel(pick)} — feeds points to your winning partner.`;
                 }
                 if (partnerWinning && !isCounter(pick)) {
                     return `Play ${cardLabel(pick)} — dumps a low card while your partner wins.`;
