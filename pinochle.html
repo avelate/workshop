@@ -1977,7 +1977,7 @@
         }
 
         function playCard(seat, cardId) {
-            if (state.phase !== 'playing' || state.turn !== seat) return;
+            if (state.phase !== 'playing' || state.turn !== seat || state.trick.length >= 4) return;
             const legal = getLegalCards(seat);
             const idx = state.hands[seat].findIndex(c => c.id === cardId);
             if (idx === -1) return;
@@ -2330,9 +2330,12 @@
             const scoreBEl = document.getElementById('scoreTeamB');
             if (scoreAEl) scoreAEl.textContent = state.scores[0];
             if (scoreBEl) scoreBEl.textContent = state.scores[1];
-            document.getElementById('currentBidDisplay').textContent = state.phase === 'lobby' ? '—' : `${state.highBid} (${state.seats[state.highBidder]?.name || ''})`;
-            document.getElementById('trumpDisplay').textContent = state.trump ? SUIT_SYMBOLS[state.trump] : '—';
-            document.getElementById('phaseDisplay').textContent = state.phase;
+            const bidEl = document.getElementById('currentBidDisplay');
+            if (bidEl) bidEl.textContent = state.phase === 'lobby' ? '—' : `${state.highBid} (${state.seats[state.highBidder]?.name || ''})`;
+            const trumpEl = document.getElementById('trumpDisplay');
+            if (trumpEl) trumpEl.textContent = state.trump ? SUIT_SYMBOLS[state.trump] : '—';
+            const phaseEl = document.getElementById('phaseDisplay');
+            if (phaseEl) phaseEl.textContent = state.phase;
 
             const trumpWatermark = document.getElementById('tableTrumpWatermark');
             if (trumpWatermark) {
@@ -3751,63 +3754,15 @@
                 roomUnsubscribe();
                 roomUnsubscribe = null;
             }
+            mode = 'solo';
             roomCode = null;
             prevSeatUids = [null, null, null, null];
             document.getElementById('roomLobbyPanel')?.classList.add('hidden');
             document.getElementById('roomControlsRow')?.classList.remove('hidden');
             document.getElementById('lobbyMultiplayerView')?.classList.add('hidden');
             document.getElementById('lobbyMainView')?.classList.remove('hidden');
-        });
-
-        document.getElementById('openLearnBtn')?.addEventListener('click', () => {
-            document.getElementById('lobbyModal')?.classList.add('hidden');
-            setLearnStep('guide');
-            document.getElementById('learnModal')?.classList.remove('hidden');
-            updateAdvisorButtonVisibility();
-        });
-
-        document.getElementById('closeLearnBtn')?.addEventListener('click', () => {
-            document.getElementById('learnExitConfirmModal')?.classList.remove('hidden');
-            updateAdvisorButtonVisibility();
-        });
-
-        document.getElementById('cancelLearnExitBtn')?.addEventListener('click', () => {
-            document.getElementById('learnExitConfirmModal')?.classList.add('hidden');
-            updateAdvisorButtonVisibility();
-        });
-
-        document.getElementById('confirmLearnExitBtn')?.addEventListener('click', () => {
-            document.getElementById('learnExitConfirmModal')?.classList.add('hidden');
-            document.getElementById('learnModal')?.classList.add('hidden');
-            document.getElementById('lobbyModal')?.classList.remove('hidden');
-            updateAdvisorButtonVisibility();
-        });
-
-        document.getElementById('learnBackBtn')?.addEventListener('click', () => {
-            if (learnStep === 'quiz') setLearnStep('guide');
-            else if (learnStep === 'advisor') setLearnStep('quiz');
-        });
-
-        document.getElementById('learnNextBtn')?.addEventListener('click', () => {
-            if (learnStep === 'guide') {
-                setLearnStep('quiz');
-            } else if (learnStep === 'quiz') {
-                setLearnStep('advisor');
-            } else if (learnStep === 'advisor') {
-                settings.playAdvisor = true;
-                settings.difficulty = 'medium';
-                saveSettings();
-                updateSettingsUI();
-                document.getElementById('learnModal')?.classList.add('hidden');
-                myName = document.getElementById('playerNameInput').value.trim() || 'You';
-                mode = 'solo';
-                isHost = true;
-                mySeat = 0;
-                roomCode = null;
-                if (roomUnsubscribe) roomUnsubscribe();
-                state = createEmptyState();
-                state.seats[0].name = myName;
-                startNewHand(true);
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState({}, document.title, window.location.pathname);
             }
         });
 
